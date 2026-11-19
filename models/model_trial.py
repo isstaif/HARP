@@ -172,6 +172,274 @@ def get_model_dumpModel(num_blocks=1, SL=1):
     return dumpModel, SL, num_blocks
 
 
+RESNET_CONFIGS = {
+    # depth: (block_type, blocks per stage)
+    18:  ("basic",      [2, 2, 2, 2]),
+    34:  ("basic",      [3, 4, 6, 3]),
+    50:  ("bottleneck", [3, 4, 6, 3]),
+    101: ("bottleneck", [3, 4, 23, 3]),
+    152: ("bottleneck", [3, 8, 36, 3]),
+}
+
+# def get_model_resnet(depth=50, IMG=224, num_classes=1000):
+
+def get_model_resnet(depth=18, IMG=224, num_classes=10, lora_rank=8, cifar=False, lora_stages=(1, 2, 3, 4)):
+
+    """
+    ResNet mapped onto HARP:
+      conv (+BN+ReLU)  -> "fc"        ANALOG: crossbar weights (K=k*k*C_in) x (N=C_out),
+                                      analog_rows = H_out*W_out MVMs (one per output pixel)
+      residual add     -> "residual"  ACIM PPUs, (C,), analog_rows = H*W
+      maxpool/avgpool  -> "layernorm" digital, (H*W, C) rows owned by the layer (fixed_rows)
+      classifier       -> "fc"        ANALOG, (C,) -> (num_classes,)
+      LoRA (lora_rank > 0) -> on every residual-block conv (incl. proj) of the stages in lora_stages (1-4),
+                              never on the stem or classifier:
+                              A "gemm" (M,K)->(M,r), B "gemm" (M,r)->(M,C_out) on the digital units,
+                              merge "LoRAresidual" (M = H_out*W_out pixels)
+    Stem:
+      cifar=False (ImageNet): 7x7/2 conv + 3x3/2 maxpool  (224x224 -> 56x56 into stage 1)
+      cifar=True  (CIFAR)   : 3x3/1 conv, no maxpool      (32x32  -> 32x32 into stage 1)
+    SL is returned as 1; per-layer analog_rows scales analog latency instead.
+    """
+    if depth not in RESNET_CONFIGS:
+        raise ValueError(f"Unsupported ResNet depth {depth}; choose from {list(RESNET_CONFIGS)}")
+
+    block_type, stage_blocks = RESNET_CONFIGS[depth]
+    expansion = 4 if block_type == "bottleneck" else 1
+    resnet = Model(f"ResNet{depth}")
+
+    def down(x, s):  # spatial size after a padded conv/pool with stride s
+        return (x + s - 1) // s
+
+    def conv_analog(name, H_in, C_in, C_out, k, s):
+        """Conv k x k / stride s as an analog fc layer. Returns (layer, H_out).
+        Name gets an "fc_" prefix: the scheduler identifies analog layers by name."""
+        H_out = down(H_in, s)
+        L = Layer(f"fc_{name}", "fc", (k * k * C_in,), (C_out,))
+        L.analog_rows = H_out * H_out
+        return L, H_out
+
+    def add_conv(conv, src, use_lora=True):
+        """Add an analog conv; if lora_rank > 0 attach a digital LoRA branch
+        (A: K -> r, B: r -> C_out, merged with the conv output). Returns the output node name."""
+        resnet.add_layer(conv, [src])
+        if lora_rank <= 0 or not use_lora:
+            return conv.name
+        out = _add_lora(resnet, conv, src, conv.input_shape[0], conv.output_shape[0], lora_rank)
+        M = conv.analog_rows                         # output pixels H_out*W_out
+        for sfx in ("_loraA", "_loraB", "_lora"):   # same number of pixels as the conv
+            resnet.graph.nodes[conv.name + sfx]['layer'].analog_rows = M
+        # LoRA A/B run as regular digital GEMMs over all pixels (PMCA GEMM cost model,
+        # TCDM splitting, parallel splits across units), instead of the fixed LoRA latency:
+        #   A: (M, K) x (K, r) -> (M, r)      B: (M, r) x (r, C_out) -> (M, C_out)
+        for sfx in ("_loraA", "_loraB"):
+            L = resnet.graph.nodes[conv.name + sfx]['layer']
+            (d_in,), (d_out,) = L.input_shape, L.output_shape
+            L.type         = "gemm"
+            L.input_shape  = (M, d_in)
+            L.output_shape = (M, d_out)
+            L.fixed_rows   = True    # rows are pixels, not SL: don't re-chunk
+            L.lora         = True    # still identifiable as LoRA
+        return out
+
+    # --- Stem ---
+    if cifar:
+        # conv 3x3/1 (+BN+ReLU), no maxpool
+        conv1, H = conv_analog("conv1", IMG, 3, 64, k=3, s=1)
+        resnet.add_layer(conv1, [])
+        prev_input = conv1.name
+    else:
+        # conv 7x7/2 (+BN+ReLU) -> maxpool 3x3/2
+        conv1, H = conv_analog("conv1", IMG, 3, 64, k=7, s=2)
+        H_pool   = down(H, 2)
+        maxpool  = Layer("maxpool", "layernorm", (H * H, 64), (H_pool * H_pool, 64))
+        maxpool.fixed_rows = True
+
+        resnet.add_layer(conv1,   [])
+        resnet.add_layer(maxpool, [conv1.name])
+        prev_input = maxpool.name
+        H = H_pool
+
+    C_in = 64
+    num_blocks = 0
+
+    # --- Residual Stages ---
+    stage_channels = [64, 128, 256, 512]
+    stage_strides  = [1, 2, 2, 2]
+
+    for s, (n_blocks, C, stride0) in enumerate(zip(stage_blocks, stage_channels, stage_strides)):
+        use_lora = (s + 1) in lora_stages        # stages numbered 1-4
+        for b in range(n_blocks):
+            suf    = f"_b{num_blocks}"   # global block index: scheduler groups nodes by _b<N>
+            stride = stride0 if b == 0 else 1
+            C_out  = C * expansion
+
+            # define all layers in this block (BN/ReLU folded into each conv)
+            if block_type == "basic":
+                # 3x3 (stride) -> 3x3
+                conv_a, H_out = conv_analog(f"conv_a{suf}", H,     C_in, C, k=3, s=stride)
+                conv_b, _     = conv_analog(f"conv_b{suf}", H_out, C,    C, k=3, s=1)
+                convs = [conv_a, conv_b]
+            else:
+                # 1x1 -> 3x3 (stride) -> 1x1 (expand x4)
+                conv_a, _     = conv_analog(f"conv_a{suf}", H,     C_in, C,     k=1, s=1)
+                conv_b, H_out = conv_analog(f"conv_b{suf}", H,     C,    C,     k=3, s=stride)
+                conv_c, _     = conv_analog(f"conv_c{suf}", H_out, C,    C_out, k=1, s=1)
+                convs = [conv_a, conv_b, conv_c]
+
+            # projection shortcut when shape changes (1x1 conv, stride)
+            needs_proj = (stride != 1) or (C_in != C_out)
+            proj = conv_analog(f"proj{suf}", H, C_in, C_out, k=1, s=stride)[0] if needs_proj else None
+
+            res = Layer(f"residual{suf}", "residual", (C_out,), (C_out,))
+            res.analog_rows = H_out * H_out
+
+            # add to graph: chain convs from prev_input (each with an optional LoRA branch)
+            x = prev_input
+            for conv in convs:
+                x = add_conv(conv, x, use_lora)
+            shortcut = add_conv(proj, prev_input, use_lora) if proj else prev_input
+            resnet.add_layer(res, [x, shortcut])
+
+            # prepare for next block
+            prev_input = res.name
+            H, C_in = H_out, C_out
+            num_blocks += 1
+
+    # --- Head ---
+    avgpool = Layer("avgpool", "layernorm", (H * H, C_in), (1, C_in))
+    avgpool.fixed_rows = True
+    fc      = Layer("fc",      "fc",        (C_in,),       (num_classes,))
+
+    resnet.add_layer(avgpool, [prev_input])
+    resnet.add_layer(fc,      [avgpool.name])
+
+    return resnet, 1, num_blocks
+
+# ============================================================
+# CCT: Compact Convolutional Transformer (Hassani et al., 2021)
+# ============================================================
+# variant: (num_layers, num_heads, mlp_ratio, embedding_dim)
+CCT_CONFIGS = {
+    2:  (2,  2, 1, 128),
+    4:  (4,  2, 1, 128),
+    6:  (6,  4, 2, 256),
+    7:  (7,  4, 2, 256),
+    14: (14, 6, 3, 384),
+}
+
+
+def get_model_cct(variant=7, IMG=32, num_classes=10, kernel=3, n_conv=1, lora_rank=8, lora_blocks=None):
+    """
+    CCT-<variant>/<kernel>x<n_conv> mapped onto HARP.
+      Conv tokenizer (n_conv x [conv k x k (+ReLU) -> maxpool 3x3/2]):
+        conv     -> "fc"        ANALOG, weights (k*k*C_in) x C_out; analog_rows = pixels / SL so the
+                                chunked scheduler runs pixels MVMs in total
+        maxpool  -> "layernorm" digital, (pixels, C), fixed_rows (one node, not chunked)
+      Transformer encoder (pre-norm, as in the CCT code), per block b:
+        layernorm0 -> fc1/fc2/fc3 (Q,K,V) -> atten -> fc4 (proj) -> residual1 (+ block input)
+        -> layernorm1 -> fc5 -> gelu -> fc6 -> residual2 (+ layernorm1 output)
+      Sequence pooling + head:
+        layernorm_final -> fc_attpool (dim -> 1 per token, analog) -> softmax_pool over tokens (digital)
+        -> seqpool gemm (1 x SL) x (SL x dim) (digital) -> fc classifier (analog, 1 MVM)
+      LoRA (lora_rank > 0): on Q, K, V and the attention projection of the blocks in lora_blocks
+        (default: all blocks). A/B are digital gemms (SL, d_in)->(SL, r)->(SL, d_out) merged by a
+        "LoRAresidual", like ResNet. Tokenizer, MLP and head get no LoRA.
+      Positional embedding and dropout are omitted (negligible cost).
+    Returns (model, SL, num_blocks) with SL = number of tokens after the tokenizer.
+    """
+    if variant not in CCT_CONFIGS:
+        raise ValueError(f"Unsupported CCT variant {variant}; choose from {list(CCT_CONFIGS)}")
+    num_layers, num_heads, mlp_ratio, dim = CCT_CONFIGS[variant]
+    head_dim = dim // num_heads
+    hidden = dim * mlp_ratio
+    lora_blocks = set(range(num_layers)) if lora_blocks is None else set(lora_blocks)
+
+    model = Model(f"CCT{variant}_{kernel}x{n_conv}")
+
+    # --- tokenizer geometry (CCT: stride = max(1, k//2 - 1), padding = max(1, k//2)) ---
+    stride, pad = max(1, kernel // 2 - 1), max(1, kernel // 2)
+    conv_out = lambda h: (h + 2 * pad - kernel) // stride + 1
+    pool_out = lambda h: (h + 2 * 1 - 3) // 2 + 1
+    chans = [3] + [64] * (n_conv - 1) + [dim]
+    sizes, H = [], IMG
+    for i in range(n_conv):
+        Hc = conv_out(H); Hp = pool_out(Hc)
+        sizes.append((H, Hc, Hp)); H = Hp
+    SL = H * H                                   # tokens
+
+    # --- Conv tokenizer ---
+    prev = None
+    for i, (H_in, Hc, Hp) in enumerate(sizes):
+        conv = Layer(f"fc_tok_conv{i}", "fc", (kernel * kernel * chans[i],), (chans[i + 1],))
+        conv.analog_rows = (Hc * Hc) / SL        # scheduler multiplies by chunk size (sum over chunks = SL)
+        pool = Layer(f"tok_pool{i}", "layernorm", (Hc * Hc, chans[i + 1]), (Hp * Hp, chans[i + 1]))
+        pool.fixed_rows = True
+        model.add_layer(conv, [prev] if prev else [])
+        model.add_layer(pool, [conv.name])
+        prev = pool.name
+
+    def lora(base, src, d_in, d_out, use):
+        """Add `base` (analog fc); optionally attach a digital-GEMM LoRA branch. Returns output name."""
+        model.add_layer(base, [src])
+        if lora_rank <= 0 or not use:
+            return base.name
+        out = _add_lora(model, base, src, d_in, d_out, lora_rank)
+        for sfx in ("_loraA", "_loraB"):
+            L = model.graph.nodes[base.name + sfx]['layer']
+            (a,), (c,) = L.input_shape, L.output_shape
+            L.type, L.input_shape, L.output_shape = "gemm", (SL, a), (SL, c)
+            L.lora = True
+        return out
+
+    # --- Transformer encoder ---
+    for b in range(num_layers):
+        suf = f"_b{b}"
+        use = b in lora_blocks
+        ln0   = Layer(f"layernorm0{suf}", "layernorm", (SL, dim), (SL, dim))
+        fc1   = Layer(f"fc1{suf}", "fc", (dim,), (dim,))      # Q
+        fc2   = Layer(f"fc2{suf}", "fc", (dim,), (dim,))      # K
+        fc3   = Layer(f"fc3{suf}", "fc", (dim,), (dim,))      # V
+        atten = Layer(f"atten{suf}", "atten", (SL, head_dim), (SL, head_dim * num_heads))
+        fc4   = Layer(f"fc4{suf}", "fc", (dim,), (dim,))      # attention projection
+        res1  = Layer(f"residual1{suf}", "residual", (dim,), (dim,))
+        ln1   = Layer(f"layernorm1{suf}", "layernorm", (SL, dim), (SL, dim))
+        fc5   = Layer(f"fc5{suf}", "fc", (dim,), (hidden,))
+        gelu  = Layer(f"gelu{suf}", "gelu", (SL, hidden), (SL, hidden))
+        fc6   = Layer(f"fc6{suf}", "fc", (hidden,), (dim,))
+        res2  = Layer(f"residual2{suf}", "residual", (dim,), (dim,))
+
+        model.add_layer(ln0, [prev])
+        q = lora(fc1, ln0.name, dim, dim, use)
+        k = lora(fc2, ln0.name, dim, dim, use)
+        v = lora(fc3, ln0.name, dim, dim, use)
+        model.add_layer(atten, [q, k, v])
+        o = lora(fc4, atten.name, dim, dim, use)
+        model.add_layer(res1, [o, prev])
+        model.add_layer(ln1,  [res1.name])
+        model.add_layer(fc5,  [ln1.name])
+        model.add_layer(gelu, [fc5.name])
+        model.add_layer(fc6,  [gelu.name])
+        model.add_layer(res2, [fc6.name, ln1.name])
+        prev = res2.name
+
+    # --- Sequence pooling + classifier ---
+    ln_f    = Layer("layernorm_final", "layernorm", (SL, dim), (SL, dim))
+    attpool = Layer("fc_attpool", "fc", (dim,), (1,))
+    smax    = Layer("softmax_pool", "softmax", (1, SL), (1, SL))
+    seqpool = Layer("seqpool", "gemm", (1, SL), (1, dim))
+    seqpool.fixed_rows = True
+    fc      = Layer("fc", "fc", (dim,), (num_classes,))
+    fc.analog_rows = 1 / SL                      # one pooled vector, not SL tokens
+
+    model.add_layer(ln_f,    [prev])
+    model.add_layer(attpool, [ln_f.name])
+    model.add_layer(smax,    [attpool.name])
+    model.add_layer(seqpool, [smax.name, ln_f.name])
+    model.add_layer(fc,      [seqpool.name])
+
+    return model, SL, num_layers
+
 def get_model_mobileBERT(num_blocks=24, SL=128):
     mobileBERT = Model("MobileBERT")
     prev_fc15  = None
@@ -269,6 +537,104 @@ def get_model_mobileBERT(num_blocks=24, SL=128):
 
     return mobileBERT, SL, num_blocks
 
+def _add_lora(model, base, src, d_in, d_out, r):
+    """Attach a LoRA branch (A: d_in->r, B: r->d_out) in parallel with `base`.
+    Returns the name of the merged output (base(x) + B(A(x)))."""
+    A     = Layer(f"{base.name}_loraA", "LoRAfc",       (d_in,),  (r,))
+    B     = Layer(f"{base.name}_loraB", "LoRAfc",       (r,),     (d_out,))
+    merge = Layer(f"{base.name}_lora",  "LoRAresidual", (d_out,), (d_out,))
+    model.add_layer(A,     [src])
+    model.add_layer(B,     [A.name])
+    model.add_layer(merge, [base.name, B.name])
+    return merge.name
+
+
+def get_model_mobileBERT_LORA(num_blocks=24, SL=128, lora_rank=8):
+    mobileBERT = Model("MobileBERTLoRA")
+    r = lora_rank
+    # num_blocks = 2
+
+    # --- Embedding Layers ---
+    emb_word = Layer("emb_word", "embedding", (SL,), (128,))
+    emb_pos  = Layer("emb_pos",  "embedding", (SL,), (512,))
+    emb_seg  = Layer("emb_seg",  "embedding", (SL,), (512,))
+    emb_lin  = Layer("emb_lin",  "fc",        (384,), (512,))
+
+    mobileBERT.add_layer(emb_word, [])
+    mobileBERT.add_layer(emb_pos,  [])
+    mobileBERT.add_layer(emb_seg,  [])
+    mobileBERT.add_layer(emb_lin,  [emb_word.name, emb_pos.name, emb_seg.name])
+    mobileBERT.add_layer(emb_lin,  [])
+
+
+    prev_input = emb_lin.name
+
+    # --- Encoder Blocks ---
+    for b in range(num_blocks):
+        suf = f"_b{b}"
+        fc1   = Layer(f"fc1{suf}",   "fc",       (512,), (128,))
+        fc2   = Layer(f"fc2{suf}",   "fc",       (512,), (128,))
+        fc3   = Layer(f"fc3{suf}",   "fc",       (128,), (128,))   # Q
+        fc4   = Layer(f"fc4{suf}",   "fc",       (128,), (128,))   # K
+        fc5   = Layer(f"fc5{suf}",   "fc",       (512,), (128,))   # V
+        atten = Layer(f"atten{suf}", "atten",    (SL,32), (SL,32*4))
+        fc6   = Layer(f"fc6{suf}",   "fc",       (128,), (128,))   # output proj
+        res1  = Layer(f"residual1{suf}","residual",(128,), (128,))
+        fc7   = Layer(f"fc7{suf}",   "fc",       (128,), (512,))
+        fc8   = Layer(f"fc8{suf}",   "fc",       (512,), (128,))
+        res2  = Layer(f"residual2{suf}","residual",(128,), (128,))
+        fc9   = Layer(f"fc9{suf}",   "fc",       (128,), (512,))
+        fc10  = Layer(f"fc10{suf}",  "fc",       (512,), (128,))
+        res3  = Layer(f"residual3{suf}","residual",(128,), (128,))
+        fc11  = Layer(f"fc11{suf}",  "fc",       (128,), (512,))
+        fc12  = Layer(f"fc12{suf}",  "fc",       (512,), (128,))
+        res4  = Layer(f"residual4{suf}","residual",(128,), (128,))
+        fc13  = Layer(f"fc13{suf}",  "fc",       (128,), (512,))
+        fc14  = Layer(f"fc14{suf}",  "fc",       (512,), (128,))
+        res5  = Layer(f"residual5{suf}","residual",(128,), (128,))
+        fc15  = Layer(f"fc15{suf}",  "fc",       (128,), (512,))
+
+        # bottlenecks
+        mobileBERT.add_layer(fc1, [prev_input])
+        mobileBERT.add_layer(fc2, [prev_input])
+
+        # Q, K, V + LoRA
+        mobileBERT.add_layer(fc3, [fc2.name])
+        q = _add_lora(mobileBERT, fc3, fc2.name,   128, 128, r)
+        mobileBERT.add_layer(fc4, [fc2.name])
+        k = _add_lora(mobileBERT, fc4, fc2.name,   128, 128, r)
+        mobileBERT.add_layer(fc5, [prev_input])
+        v = _add_lora(mobileBERT, fc5, prev_input, 512, 128, r)
+
+        # attention on LoRA-adapted Q, K, V
+        mobileBERT.add_layer(atten, [q, k, v])
+        # mobileBERT.add_layer(atten, [fc3.name, fc4.name, fc5.name])
+
+        # output projection + LoRA
+        mobileBERT.add_layer(fc6, [atten.name])
+        o = _add_lora(mobileBERT, fc6, atten.name, 128, 128, r)
+
+        mobileBERT.add_layer(res1, [fc1.name, o])
+        # mobileBERT.add_layer(res1, [fc1.name, fc6.name])
+
+        # FFN stack (unchanged)
+        mobileBERT.add_layer(fc7,  [res1.name])
+        mobileBERT.add_layer(fc8,  [fc7.name])
+        mobileBERT.add_layer(res2, [res1.name, fc8.name])
+        mobileBERT.add_layer(fc9,  [res2.name])
+        mobileBERT.add_layer(fc10, [fc9.name])
+        mobileBERT.add_layer(res3, [res2.name, fc10.name])
+        mobileBERT.add_layer(fc11, [res3.name])
+        mobileBERT.add_layer(fc12, [fc11.name])
+        mobileBERT.add_layer(res4, [res3.name, fc12.name])
+        mobileBERT.add_layer(fc13, [res4.name])
+        mobileBERT.add_layer(fc14, [fc13.name])
+        mobileBERT.add_layer(res5, [res4.name, fc14.name])
+        mobileBERT.add_layer(fc15, [res5.name])
+
+        prev_input = fc15.name
+
+    return mobileBERT, SL, num_blocks
 
 def get_model_BERT_B(num_blocks=12, SL=128):
     BERT_B = Model("BERT_B")
