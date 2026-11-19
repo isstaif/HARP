@@ -43,6 +43,21 @@ class LayerSplitter:
                     splits.extend([sub2, sub1])
                 else:
                     raise RuntimeError(f"Cannot split layer {current.name} further to fit in TCDM.")
+            elif current.type == "gemm" and (in_r >= 2 or out_c >= 2):
+                # CNN conv-as-GEMM (e.g. conv_a_b2): rows = H*W can be large and weights K*N too,
+                # so halve whichever dimension is larger until it fits.
+                if in_r >= 2 and (in_r >= out_c or out_c < 2):
+                    new_r = in_r // 2
+                    halves = [((new_r, in_c), (new_r, out_c), "r0"),
+                              ((in_r - new_r, in_c), (in_r - new_r, out_c), "r1")]
+                else:
+                    new_c = out_c // 2
+                    halves = [((in_r, in_c), (out_r, new_c), "c0"),
+                              ((in_r, in_c), (out_r, out_c - new_c), "c1")]
+                subs = [type(current)(name=f"{current.name}_fit_{tag}", input_shape=i,
+                                      output_shape=o, layer_type=current.type)
+                        for i, o, tag in halves]
+                splits.extend(reversed(subs))
             else:
                 if in_r >= 2:
                     new_r = in_r // 2

@@ -142,7 +142,9 @@ class GeneralAnalogTilePool:
             if layer_name not in group:
                 group.insert(0,layer_name)
             # 2) only carve if *none* of them is already placed
-            if group and not any(g in self.layer_map for g in group):
+            # (skip when a group member has no block-0 counterpart, e.g. CNN layers that only exist in some blocks)
+            if group and not any(g in self.layer_map for g in group) \
+                    and all(base_block0(g) in self.layer_input_shape for g in group):
                 # 3) each member has identical sub-blocks layout
                 group_blocks = self.split_layer(in_rows, out_cols)
 
@@ -156,6 +158,10 @@ class GeneralAnalogTilePool:
                 for k in range(blk-1, -1, -1):
                     base = f"{prefix}_b{k}"
                     if base not in self.layer_map:
+                        continue
+                    # only reuse the layout of a prior block whose layer has the same shape
+                    # (always true for transformers; CNN stages change shapes)
+                    if self.layer_input_shape.get(base) != (in_rows, out_cols):
                         continue
                     prior_slots = self.layer_map[base]   # list of (t,tier,br,er,bc,ec)
                     if len(prior_slots) != len(group_blocks):
@@ -179,8 +185,9 @@ class GeneralAnalogTilePool:
 
                         # b) if rows didn't fit, slide along columns but keep original rows (pr_br..pr_er)
                         if not placed:
-                            for bc in range(0, TILE_COLS - g_cols + 1, 16):
-                                if tier.has_space_for(pr_br, pr_er, bc, bc + g_cols):
+                            span = max(g_cols, w)   # == g_cols for transformers; guards CNN shape changes
+                            for bc in range(0, TILE_COLS - span + 1, 16):
+                                if tier.has_space_for(pr_br, pr_er, bc, bc + span):
                                     cand.append((t0, tier0, pr_br, pr_er, bc, bc + w))
                                     placed = True
                                     break

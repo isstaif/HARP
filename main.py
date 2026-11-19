@@ -70,6 +70,11 @@ def main():
     DISPLAY_PLOTS     = args.display_plots              #True / False: set to False to disable plots and capture correct runtime
     DIGITAL_OPT       = args.digital_opt                #options: "latency", "power"
     DUMPLAYER_SIZE    = args.dumplayer_size             #int, default 128
+    LORA_RANK         = args.lora_rank                  #int, ResNet only (0 = no LoRA)
+    LORA_BLOCKS       = None if args.lora_blocks == "all" else tuple(int(x) for x in args.lora_blocks.split(",") if x.strip())  #CCT only
+    LORA_STAGES       = tuple(int(x) for x in args.lora_stages.split(",") if x.strip())  #ResNet only, e.g. (3, 4)
+    DATASET           = args.dataset                    #ResNet only: "cifar10", "cifar100", "imagenet"
+    NUM_CLASSES       = args.num_classes or {"cifar10": 10, "cifar100": 100, "imagenet": 1000}[DATASET]
 
 
     NUM_TILES = ACIM_TILE_CONFIG["num_tiles"]
@@ -90,6 +95,26 @@ def main():
     # ------------------ Model Loading ------------------
     if MODEL == "MobileBERT":
         model_i, SL, num_blocks = get_model_mobileBERT(num_blocks=24, SL=SL_ARG)
+        AUTOREGRESSIVE = False
+    elif MODEL == "MobileBERTLoRA":
+        model_i, SL, num_blocks = get_model_mobileBERT_LORA(num_blocks=24, SL=SL_ARG, lora_rank=8)
+        AUTOREGRESSIVE = False
+    elif MODEL.startswith("ResNet"):
+        depth = int(MODEL[len("ResNet"):] or 18)       # "ResNet" alone = ResNet18
+        cifar = DATASET.startswith("cifar")
+        model_i, SL, num_blocks = get_model_resnet(depth=depth, IMG=32 if cifar else 224,
+                                                   num_classes=NUM_CLASSES, lora_rank=LORA_RANK, cifar=cifar,
+                                                   lora_stages=LORA_STAGES)
+        AUTOREGRESSIVE = False
+    elif MODEL.startswith("CCT"):
+        variant = int(MODEL[len("CCT"):] or 7)          # "CCT" alone = CCT-7
+        if DATASET.startswith("cifar"):                 # CCT-x/3x1 (6, 7) or /3x2 (2, 4) at 32x32
+            img, kernel, n_conv = 32, 3, (2 if variant in (2, 4) else 1)
+        else:                                           # CCT-x/7x2 at 224x224
+            img, kernel, n_conv = 224, 7, 2
+        model_i, SL, num_blocks = get_model_cct(variant=variant, IMG=img, num_classes=NUM_CLASSES,
+                                                kernel=kernel, n_conv=n_conv, lora_rank=LORA_RANK,
+                                                lora_blocks=LORA_BLOCKS)
         AUTOREGRESSIVE = False
     elif MODEL == "BERT_B":
         model_i, SL, num_blocks = get_model_BERT_B(num_blocks=12, SL=SL_ARG)
@@ -177,11 +202,11 @@ def main():
     #Starting execution
     start_time = time.time()
 
-    #Save attention information
-    if MODEL not in ("dumpLayer", "dumpModel", "T5_decoder") : #and MODEL != "T5_encoder":
+    #Save attention information (models without attention, e.g. ResNet, use the dumpLayer defaults)
+    if "atten_b0" in G.nodes:
         sl_full_tot, head_dim = G.nodes["atten_b0"]['layer'].input_shape
         _,hidden_size_tot = G.nodes["atten_b0"]['layer'].output_shape
-    elif MODEL == "T5_decoder" : #or MODEL == "T5_encoder":
+    elif "atten0_b0" in G.nodes:  # T5_decoder
         sl_full_tot, head_dim = G.nodes["atten0_b0"]['layer'].input_shape
         _,hidden_size_tot = G.nodes["atten0_b0"]['layer'].output_shape
     else:

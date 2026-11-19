@@ -392,6 +392,8 @@ def build_chunked_graph(original_graph, chunk_size, SL, chunkable_types=None,
             t = L.type
             if not any(t in base for t in chunkable_types):             
                 continue
+            if getattr(L, "fixed_rows", False):   # CNN layers own their rows (H*W), not chunked by SL
+                continue
 
             exp_rows, exp_cols = expected_rows_cols_original(L, SL)
 
@@ -543,12 +545,16 @@ def build_chunked_graph(original_graph, chunk_size, SL, chunkable_types=None,
                 L.intra_layer_splits = LayerSplitter.split_sublayer_to_fit_tcdm(L, cap_kb)
 
 
+    def is_chunked(L):
+        # CNN-style layers (fixed_rows) own their row count (pixels), so they are one node, not SL chunks
+        return L.type in chunkable_types and not getattr(L, "fixed_rows", False)
+
     # ---------- 1) create chunked nodes ----------
     for node in nx.topological_sort(original_graph):
         layer = original_graph.nodes[node]['layer']
         name = layer.name
 
-        if layer.type in chunkable_types:
+        if is_chunked(layer):
             node_chunks[node] = []
             for i in range(num_chunks):
                 this_len = chunk_size if i < num_chunks - 1 else SL - chunk_size * (num_chunks - 1)
@@ -556,8 +562,8 @@ def build_chunked_graph(original_graph, chunk_size, SL, chunkable_types=None,
                 chunk_layer = copy.deepcopy(layer)
                 chunk_name = f"{name}_chunk{i}"
 
-                if layer.type in ("gelu", "layernorm", "gemm"):
-                    # adjust shapes for digital chunk
+                if layer.type in ("gelu", "layernorm", "gemm") and not getattr(layer, "fixed_rows", False):
+                    # adjust shapes for digital chunk (skipped for CNN layers whose rows are H*W, not SL)
                     r, c = chunk_layer.input_shape
                     chunk_layer.input_shape = (this_len, c)
                     if hasattr(chunk_layer, "output_shape"):
@@ -628,14 +634,14 @@ def build_chunked_graph(original_graph, chunk_size, SL, chunkable_types=None,
                     for v in expand(dst_chunk):
                         chunked_graph.add_edge(u, v)
 
-        elif src_layer.type in chunkable_types and dst_layer.type in chunkable_types:
+        elif is_chunked(src_layer) and is_chunked(dst_layer):
             # chunk i -> chunk i (expand to splits if present)
             for i in range(num_chunks):
                 for u in expand(src_chunks[i]):
                     for v in expand(dst_chunks[i]):
                         chunked_graph.add_edge(u, v)
 
-        elif dst_layer.type in chunkable_types and src_layer.type not in chunkable_types:
+        elif is_chunked(dst_layer) and not is_chunked(src_layer):
             # broadcast scalar/full to all chunks (and their splits)
             for dst_chunk in dst_chunks:
                 for u in expand(src_layer.name):
@@ -644,9 +650,13 @@ def build_chunked_graph(original_graph, chunk_size, SL, chunkable_types=None,
 
         else:
             # default single edge
-            for u in expand(src_layer.name if src_layer.type not in chunkable_types else src_chunks[0]):
-                for v in expand(dst_layer.name if dst_layer.type not in chunkable_types else dst_chunks[0]):
-                    chunked_graph.add_edge(u, v)
+            # chunked src -> single (non-chunked) dst, e.g. a pooling layer or a LoRA merge:
+            # the dst needs the whole src output, so wait for every chunk
+            srcs = src_chunks if is_chunked(src_layer) else [src_layer.name]
+            for u_base in srcs:
+                for u in expand(u_base):
+                    for v in expand(dst_layer.name if not is_chunked(dst_layer) else dst_chunks[0]):
+                        chunked_graph.add_edge(u, v)
 
     # ---------- 4) your inter_block barrier logic ----------
     if not inter_block:
@@ -811,6 +821,22 @@ def schedule_acim_pmca_pipelined_blocks(
         return best 
 
     def pick_digital_accelerator(layer, t_ready, accel_instances, pipelining=None, parallelism=None, inter_layer_chunk_size=None, latency_cache=None, chunk_ready_time_cache=None, model_name="default", chunk_idx=None, digital_opt="latency"):
+        if "LoRA" in  layer.type: # inter-layer pipelining path
+            # print("LoRA:",accel_instances[0].name)
+            cands = [a for a in accel_instances if not dechip(a.name).startswith("Link[") ]
+            cands = [cand for cand in cands if "PMCA_RED" in cand.name]
+            scored_cands = []
+            for acc in cands:
+                # latency = latencies_by_type[acc.name]
+                latency = 0.1 / 3
+                # latency = random.choice ([0.05,0.1,0.12])
+                start_time = find_earliest_non_overlapping_start(acc.schedule, t_ready, t_ready, latency)
+                end_time = start_time + latency
+                power = acc.estimate_power(layer)
+                scored_cands.append((end_time, power, latency, acc))
+
+            best_end_time, best_power, latency, best_accel = pick_best(scored_cands,digital_opt)
+            return best_accel, latency, 0
         cands = [a for a in accel_instances if a.can_run(layer) and not dechip(a.name).startswith("Link[")]
 
         if latency_cache is None:
@@ -1021,7 +1047,7 @@ def schedule_acim_pmca_pipelined_blocks(
                             # both must be analog-placed
                             for shared_node in sm[name]:
                                 #if name_pred in sm:
-                                if shared_node+chunk_suffix in transfer_cache:  #and mapping_summary[name]["tiles_used"]==mapping_summary[shared_node]["tiles_used"]:
+                                if chunk_suffix and (shared_node+chunk_suffix in transfer_cache):  #and mapping_summary[name]["tiles_used"]==mapping_summary[shared_node]["tiles_used"]:
                                     if name.startswith("residual") and pred.startswith("fc"):
                                         continue
                                     logger.info(f"[LINK] skip shared-input {pred}->{name}.")
@@ -1074,9 +1100,9 @@ def schedule_acim_pmca_pipelined_blocks(
                                 else:
                                     xfer_dur = 0.0
                             else:
-                                xfer_dur = link_inst.estimate_cost(graph.nodes[pred]['layer'], SL_scale=SL)
+                                xfer_dur = link_inst.estimate_cost(graph.nodes[pred]['layer'], SL_scale=SL * getattr(graph.nodes[pred]['layer'], "analog_rows", 1))
                         else:
-                            xfer_dur = link_inst.estimate_cost(graph.nodes[pred]['layer'], SL_scale=chunk)
+                            xfer_dur = link_inst.estimate_cost(graph.nodes[pred]['layer'], SL_scale=chunk * getattr(graph.nodes[pred]['layer'], "analog_rows", 1))
 
                     busy = sorted([(st, st+dur) for (_, st, dur) in link_inst.schedule], key=lambda x: x[0])
                     t = prod_finish
@@ -1089,7 +1115,7 @@ def schedule_acim_pmca_pipelined_blocks(
                     # optional: record it
                     if node.startswith("atten"):
                         p = re.search(r'_chunk(\d+)$', pred)
-                        pred_prefix= pred[:p.start()]
+                        pred_prefix= pred[:p.start()] if p else pred   # non-chunked pred (e.g. LoRA merge)
                         link_inst.schedule.append((f"{pred_prefix}->{node}", start, xfer_dur))
                         schedule_dict[link_inst.name].append((f"{pred_prefix if pred_prefix else pred}->{node}", start, xfer_dur))
                         logger.info(f"[LINK] transfer {pred_prefix if pred_prefix else pred}->{node} on {link_inst.name} @ {start:.6f} ms, dur={xfer_dur:.3f} ms")
@@ -1116,9 +1142,14 @@ def schedule_acim_pmca_pipelined_blocks(
 
         # -------- Intra-layer split handling (already preprocessed) --------
         if hasattr(layer, "intra_layer_splits"):
+            # CNN pooling (fixed_rows): row splits are independent -> all ready at t_ready,
+            # so they spread over the free digital units. Other layers stay serial.
+            parallel_splits = getattr(layer, "fixed_rows", False)
             cur_time = t_ready
+            end_time = t_ready
             for sub in layer.intra_layer_splits:
-                best, dur, ready_time = pick_digital_accelerator(sub, cur_time, accel_instances, 
+                sub_ready = t_ready if parallel_splits else cur_time
+                best, dur, ready_time = pick_digital_accelerator(sub, sub_ready, accel_instances, 
                                                                  pipelining=pipelining, 
                                                                  parallelism=parallelism,
                                                                  latency_cache=latency_cache,
@@ -1128,15 +1159,16 @@ def schedule_acim_pmca_pipelined_blocks(
                                                                  chunk_idx=chunk_idx,
                                                                  digital_opt=digital_opt
                                                                  )   
-                start = find_earliest_non_overlapping_start(best.schedule, cur_time, cur_time, dur)
+                start = find_earliest_non_overlapping_start(best.schedule, sub_ready, sub_ready, dur)
                 best.available_time = start + dur
                 best.schedule.append((sub.name, start, dur))
                 schedule_dict[best.name].append((sub.name, start, dur))
                 cur_time = start + dur
+                end_time = max(end_time, cur_time)
                 logger.info(f"Scheduled layer split {sub.name:6s} on {best.name:20s} @ {start:.6f} dur={dur:.6f}")
             
-            scheduled[node] = (t_ready, cur_time - t_ready, best.name)
-            logger.info(f"Scheduled {name:6s} on {best.name:20s} @ {t_ready:.6f} dur={cur_time - t_ready:.6f}")
+            scheduled[node] = (t_ready, end_time - t_ready, best.name)
+            logger.info(f"Scheduled {name:6s} on {best.name:20s} @ {t_ready:.6f} dur={end_time - t_ready:.6f}")
             continue
 
         if layer.type in ("fc", "relu", "batch_norm"):
@@ -1149,7 +1181,7 @@ def schedule_acim_pmca_pipelined_blocks(
             elif layer.attention_type == "cross" and prefill > 1:
                 dur = 0.0
             else:
-                dur = scale_analog_latency(base_dur, chunk)
+                dur = scale_analog_latency(base_dur, chunk * getattr(layer, "analog_rows", 1))
             start = t_ready
             
             while True:
@@ -1241,7 +1273,7 @@ def schedule_acim_pmca_pipelined_blocks(
                             else:
                                 xfer_dur = link_inst.estimate_cost(graph.nodes[chunk_suffix_pred[0]]['layer'], SL_scale=graph.nodes[chunk_suffix_pred[0]]['layer'].input_shape[0]) # chunk
                         else:
-                            xfer_dur   = link_inst.estimate_cost(graph.nodes[chunk_suffix_pred[0]]['layer'], SL_scale=chunk)
+                            xfer_dur   = link_inst.estimate_cost(graph.nodes[chunk_suffix_pred[0]]['layer'], SL_scale=chunk * getattr(graph.nodes[chunk_suffix_pred[0]]['layer'], "analog_rows", 1))
 
                         
                         busy = sorted([(st, st+dur) for (_, st, dur) in link_inst.schedule], key=lambda x: x[0])
@@ -1267,7 +1299,7 @@ def schedule_acim_pmca_pipelined_blocks(
 
                 # Estimate latency using GeneralAnalogTilePool API
                 latency = analog_pool.estimate_latency_residual(
-                    layer_size=layer.input_shape[0], SL=chunk, ext_tile_acc=ext_tile_acc, not_from_analog=not_from_analog
+                    layer_size=layer.input_shape[0], SL=chunk * getattr(layer, "analog_rows", 1), ext_tile_acc=ext_tile_acc, not_from_analog=not_from_analog
                 )
 
                 start = t_ready
@@ -1334,7 +1366,7 @@ def schedule_acim_pmca_pipelined_blocks(
 
     return schedule_dict, max(ends) - min(starts)
 
-
+import random
 
 def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelining=None, parallelism=None, model_name="default", analog_pool=None, use_link=False, digital_opt="latency", SL_CROSS=None, prefill = None):
     # --- setup logger ---
@@ -1441,6 +1473,23 @@ def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelin
         return best 
     
     def pick_digital_accelerator(layer, t_ready, accel_instances, pipelining=None, parallelism=None, latency_cache=None, model_name="default",digital_opt="latency"):
+        if "LoRA" in  layer.type: # sequential path
+            # print("LoRA:",accel_instances[0].name)
+            cands = [a for a in accel_instances if not dechip(a.name).startswith("Link[") ]
+            cands = [cand for cand in cands if "PMCA_RED" in cand.name]
+            scored_cands = []
+            for acc in cands:
+                # latency = latencies_by_type[acc.name]
+                latency = 0.1 / 3
+                # latency = random.choice ([0.05,0.1,0.12])
+                start_time = find_earliest_non_overlapping_start(acc.schedule, t_ready, t_ready, latency)
+                end_time = start_time + latency
+                power = acc.estimate_power(layer)
+                scored_cands.append((end_time, power, latency, acc))
+
+            best_end_time, best_power, latency, best_accel = pick_best(scored_cands,digital_opt)
+            return best_accel, latency            
+            return accel_instances[0], 0.1
         cands = [a for a in accel_instances if a.can_run(layer) and not dechip(a.name).startswith("Link[") ]
 
         if latency_cache is None:
@@ -1613,7 +1662,7 @@ def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelin
                             else:
                                 xfer_dur = 0.0
                         else:
-                            xfer_dur = link_inst.estimate_cost(graph.nodes[pred]['layer'],SL_scale=SL)
+                            xfer_dur = link_inst.estimate_cost(graph.nodes[pred]['layer'], SL_scale=SL * getattr(graph.nodes[pred]['layer'], "analog_rows", 1))
 
                     # schedule it--must wait both for prod_finish and link availability
                     xfer_start = max(prod_finish, link_inst.available_time)
@@ -1642,18 +1691,24 @@ def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelin
 
         # -------- Intra-layer split handling (already preprocessed) --------
         if hasattr(layer, "intra_layer_splits"):
+            # CNN pooling (fixed_rows): row splits are independent -> all ready at t_ready,
+            # so they spread over the free digital units. Other layers stay serial.
+            parallel_splits = getattr(layer, "fixed_rows", False)
             cur_time = t_ready
+            end_time = t_ready
             for sub in layer.intra_layer_splits:
-                best, dur = pick_digital_accelerator(sub, cur_time, accel_instances, pipelining, parallelism, latency_cache, model_name, digital_opt=digital_opt)
-                start = find_earliest_non_overlapping_start(best.schedule, cur_time, cur_time, dur)
+                sub_ready = t_ready if parallel_splits else cur_time
+                best, dur = pick_digital_accelerator(sub, sub_ready, accel_instances, pipelining, parallelism, latency_cache, model_name, digital_opt=digital_opt)
+                start = find_earliest_non_overlapping_start(best.schedule, sub_ready, sub_ready, dur)
                 best.available_time = start + dur
                 best.schedule.append((sub.name, start, dur))
                 schedule_dict[best.name].append((sub.name, start, dur))
                 cur_time = start + dur
+                end_time = max(end_time, cur_time)
                 logger.info(f"Scheduled layer split {sub.name:6s} on {best.name:20s} @ {start:.3f} dur={dur:.6f}")
             
-            scheduled[node] = (t_ready, cur_time - t_ready, best.name)
-            logger.info(f"Scheduled {name:6s} on {best.name:20s} @ {t_ready:.3f} dur={cur_time - t_ready:.6f}")
+            scheduled[node] = (t_ready, end_time - t_ready, best.name)
+            logger.info(f"Scheduled {name:6s} on {best.name:20s} @ {t_ready:.3f} dur={end_time - t_ready:.6f}")
             continue
 
         # ================= Handle Standard (non-parallel) scheduling =================
@@ -1669,7 +1724,7 @@ def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelin
             elif layer.attention_type == "cross" and prefill > 1:
                 dur = 0.0
             else:
-                dur = scale_analog_latency(base_dur, SL)
+                dur = scale_analog_latency(base_dur, SL * getattr(layer, "analog_rows", 1))
 
 
             start = t_ready
@@ -1741,9 +1796,9 @@ def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelin
                                 logger.info(f"[LINK] skip splitted layer {src}->{name}.")
                                 break
                             else:
-                                xfer_dur   = link_inst.estimate_cost(graph.nodes[src]['layer'], SL_scale=SL)
+                                xfer_dur   = link_inst.estimate_cost(graph.nodes[src]['layer'], SL_scale=SL * getattr(graph.nodes[src]['layer'], "analog_rows", 1))
                         else:
-                            xfer_dur   = link_inst.estimate_cost(graph.nodes[src]['layer'], SL_scale=SL)
+                            xfer_dur   = link_inst.estimate_cost(graph.nodes[src]['layer'], SL_scale=SL * getattr(graph.nodes[src]['layer'], "analog_rows", 1))
 
                         xfer_start = max(prod_finish, link_inst.available_time)
                         link_inst.available_time = xfer_start + xfer_dur
@@ -1764,7 +1819,7 @@ def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelin
 
                 # Estimate latency using GeneralAnalogTilePool API
                 latency = analog_pool.estimate_latency_residual(
-                    layer_size=layer.input_shape[0], SL=SL, ext_tile_acc=ext_tile_acc, not_from_analog=not_from_analog
+                    layer_size=layer.input_shape[0], SL=SL * getattr(layer, "analog_rows", 1), ext_tile_acc=ext_tile_acc, not_from_analog=not_from_analog
                 )
 
                 start = local_ready
@@ -1977,7 +2032,25 @@ def schedule_block_level_pipeline(
         return best 
 
     def pick_digital_accelerator(layer, t_ready, accel_instances, pipelining=None, parallelism=None, inter_layer_chunk_size=None, latency_cache=None, chunk_ready_time_cache=None, model_name="default", chunk_idx=None, digital_opt="latency"):
-        cands = [a for a in accel_instances if a.can_run(layer) and not dechip(a.name).startswith("Link[") and not dechip(a.name).startswith("ACIM")]
+        if "LoRA" in  layer.type: # inter-block pipelining path
+            # print("LoRA:",accel_instances[0].name)
+            cands = [a for a in accel_instances if not dechip(a.name).startswith("Link[") ]
+            cands = [cand for cand in cands if "PMCA_RED" in cand.name]
+            # scored_cands = []
+            # for acc in cands:
+            #     # latency = latencies_by_type[acc.name]
+            #     latency = 0.1
+            #     # latency = random.choice ([0.05,0.1,0.12])
+            #     start_time = find_earliest_non_overlapping_start(acc.schedule, t_ready, t_ready, latency)
+            #     end_time = start_time + latency
+            #     power = acc.estimate_power(layer)
+            #     scored_cands.append((end_time, power, latency, acc))
+
+            # best_end_time, best_power, latency, best_accel = pick_best(scored_cands,digital_opt)
+            # return best_accel, latency, 0
+            # return accel_instances[0], 0.1
+        else:
+            cands = [a for a in accel_instances if a.can_run(layer) and not dechip(a.name).startswith("Link[") and not dechip(a.name).startswith("ACIM")]
 
         if latency_cache is None:
             latency_cache = {}
@@ -1991,11 +2064,35 @@ def schedule_block_level_pipeline(
             acc_type = dechip(acc.name).split('[')[0]
             latency_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size, layer.input_shape, layer.output_shape, layer.attention_type)
             chunk_ready_time_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size)
+            print(latency_key)
 
 
             if latency_key not in latency_cache:
-                print(f"Latency estimation for the {acc.type_tag} accelerator type: (chunk_size={inter_layer_chunk_size})")
-                result = acc.estimate_cost(layer, pipelining=pipelining, parallelism=parallelism, inter_layer_chunk_size=inter_layer_chunk_size)
+                print(f"Latency estimation for the {acc.type_tag}, accelerator type: (chunk_size={inter_layer_chunk_size})")
+                if "LoRA" in  layer.type: # inter-block pipelining path
+                    values = defaultdict(float, {
+                        0: 0.0023899357,
+                        1: 0.0044602426,
+                        2: 0.0065305496,
+                        3: 0.0086008566,
+                        4: 0.0106711636,
+                        5: 0.0127414706,
+                        6: 0.0148117775,
+                        7: 0.0168820845,
+                        8: 0.0189523915,
+                        9: 0.0210226985,
+                        10: 0.0230930055,
+                        11: 0.0251633125,
+                        12: 0.0272336194,
+                        13: 0.0293039264,
+                        14: 0.0313742334,
+                        15: 0.0333333333,
+                    })
+
+                    total = 0.0333333333
+                    result = (total, values)
+                else:
+                    result = acc.estimate_cost(layer, pipelining=pipelining, parallelism=parallelism, inter_layer_chunk_size=inter_layer_chunk_size)
 
                 if isinstance(result, tuple):
                     latency, chunk_ready_times = result
@@ -2020,6 +2117,9 @@ def schedule_block_level_pipeline(
             latencies_by_type[acc.name] = latency_cache[latency_key]
             chunk_ready_times_by_type[acc.name] = chunk_ready_time_cache.get(chunk_ready_time_key, {})
 
+        print(latencies_by_type)
+        print(chunk_ready_times_by_type)
+
         scored_cands = []
         for acc in cands:
             latency = latencies_by_type[acc.name]
@@ -2032,6 +2132,7 @@ def schedule_block_level_pipeline(
             scored_cands.append((end_time, power, latency, acc, ready_time))
 
         best_end_time, best_power, latency, best_accel, ready_time = pick_best(scored_cands,digital_opt)
+        print(latency, ready_time)
         return best_accel, latency, ready_time
     
     def compute_ready_time(node, scheduled, graph, chunk_ready_time_cache=None, chunk_size=None, link=0):
@@ -2254,12 +2355,12 @@ def schedule_block_level_pipeline(
                                 else:
                                     xfer_dur = 0.0
                             else:
-                                xfer_dur = link_inst.estimate_cost(chunked_graph.nodes[pred]['layer'],SL_scale=SL)
+                                xfer_dur = link_inst.estimate_cost(chunked_graph.nodes[pred]['layer'], SL_scale=SL * getattr(chunked_graph.nodes[pred]['layer'], "analog_rows", 1))
                         else:
                             if pred.startswith("KV_load"):
                                 xfer_dur = 0.0
                             else:
-                                xfer_dur = link_inst.estimate_cost(chunked_graph.nodes[pred]['layer'], SL_scale=chunk)
+                                xfer_dur = link_inst.estimate_cost(chunked_graph.nodes[pred]['layer'], SL_scale=chunk * getattr(chunked_graph.nodes[pred]['layer'], "analog_rows", 1))
 
                     busy = sorted([(st, st+dur) for (_, st, dur) in link_inst.schedule], key=lambda x: x[0])
                     t = prod_finish
@@ -2270,17 +2371,18 @@ def schedule_block_level_pipeline(
                     start = t
                     end = start + xfer_dur
                     # optional: record it
-                    if node.startswith("atten"):
-                        #p = re.search(r'_chunk(\d+)$', pred) ###TODO in schedule_acim_pmca_pipelined_blocks
-                        p = re.search(r'_chunk(\d+)(?:_split\d+)?$', pred)
-                        pred_prefix= pred[:p.start()]
-                        link_inst.schedule.append((f"{pred_prefix}->{node}", start, xfer_dur))
-                        schedule_dict[link_inst.name].append((f"{pred_prefix if pred_prefix else pred}->{node}", start, xfer_dur))
-                        logger.info(f"[LINK] transfer {pred_prefix if pred_prefix else pred}->{node} on {link_inst.name} @ {start:.6f} ms, dur={xfer_dur:.6f} ms")
-                    else:
-                        link_inst.schedule.append((f"{pred}->{node}", start, xfer_dur))
-                        schedule_dict[link_inst.name].append((f"{pred}->{node}", start, xfer_dur))
-                        logger.info(f"[LINK] transfer {pred}->{node} on {link_inst.name} @ {start:.6f} ms, dur={xfer_dur:.6f} ms")
+                    # if node.startswith("atten"):
+                    #     #p = re.search(r'_chunk(\d+)$', pred) ###TODO in schedule_acim_pmca_pipelined_blocks
+                    #     p = re.search(r'_chunk(\d+)(?:_split\d+)?$', pred)
+                    #     print(pred, p)
+                    #     pred_prefix= pred[:p.start()]
+                    #     link_inst.schedule.append((f"{pred_prefix}->{node}", start, xfer_dur))
+                    #     schedule_dict[link_inst.name].append((f"{pred_prefix if pred_prefix else pred}->{node}", start, xfer_dur))
+                    #     logger.info(f"[LINK] transfer {pred_prefix if pred_prefix else pred}->{node} on {link_inst.name} @ {start:.6f} ms, dur={xfer_dur:.6f} ms")
+                    # else:
+                    link_inst.schedule.append((f"{pred}->{node}", start, xfer_dur))
+                    schedule_dict[link_inst.name].append((f"{pred}->{node}", start, xfer_dur))
+                    logger.info(f"[LINK] transfer {pred}->{node} on {link_inst.name} @ {start:.6f} ms, dur={xfer_dur:.6f} ms")
                     # bump t_ready so compute only starts after the last transfer
                     t_ready = max(t_ready,end)#, xfer_start + xfer_dur)
                     if node not in transfer_cache or t_ready != transfer_cache[node]:
@@ -2292,9 +2394,14 @@ def schedule_block_level_pipeline(
 
         # -------- Intra-layer split handling (already preprocessed) --------
         if hasattr(layer, "intra_layer_splits"):
+            # CNN pooling (fixed_rows): row splits are independent -> all ready at t_ready,
+            # so they spread over the free digital units. Other layers stay serial.
+            parallel_splits = getattr(layer, "fixed_rows", False)
             cur_time = t_ready
+            end_time = t_ready
             for sub in layer.intra_layer_splits:
-                best, dur, ready_time = pick_digital_accelerator(sub, cur_time, accel_instances, 
+                sub_ready = t_ready if parallel_splits else cur_time
+                best, dur, ready_time = pick_digital_accelerator(sub, sub_ready, accel_instances, 
                                                                  pipelining=pipelining, 
                                                                  parallelism=parallelism,
                                                                  latency_cache=latency_cache,
@@ -2304,15 +2411,16 @@ def schedule_block_level_pipeline(
                                                                  chunk_idx=chunk_idx,
                                                                  digital_opt=digital_opt
                                                                  )   
-                start = find_earliest_non_overlapping_start(best.schedule, cur_time, cur_time, dur)
+                start = find_earliest_non_overlapping_start(best.schedule, sub_ready, sub_ready, dur)
                 best.available_time = start + dur
                 best.schedule.append((sub.name, start, dur))
                 schedule_dict[best.name].append((sub.name, start, dur))
                 cur_time = start + dur
+                end_time = max(end_time, cur_time)
                 logger.info(f"Scheduled layer split {sub.name:6s} on {best.name:20s} @ {start:.3f} dur={dur:.6f}")
             
-            scheduled[node] = (t_ready, cur_time - t_ready, best.name)
-            logger.info(f"Scheduled {name:6s} on {best.name:20s} @ {t_ready:.3f} dur={cur_time - t_ready:.6f}")
+            scheduled[node] = (t_ready, end_time - t_ready, best.name)
+            logger.info(f"Scheduled {name:6s} on {best.name:20s} @ {t_ready:.3f} dur={end_time - t_ready:.6f}")
             continue
 
         if layer.type in ("fc", "relu", "batch_norm"):
@@ -2325,7 +2433,7 @@ def schedule_block_level_pipeline(
             elif layer.attention_type == "cross" and prefill > 1:
                 dur = 0.0
             else:
-                dur = scale_analog_latency(base_dur, chunk)
+                dur = scale_analog_latency(base_dur, chunk * getattr(layer, "analog_rows", 1))
 
             start = t_ready
             while True:
@@ -2412,7 +2520,7 @@ def schedule_block_level_pipeline(
                             else:
                                 xfer_dur = link_inst.estimate_cost(chunked_graph.nodes[chunk_suffix_pred[0]]['layer'], SL_scale=chunked_graph.nodes[chunk_suffix_pred[0]]['layer'].input_shape[0]) # chunk
                         else:
-                            xfer_dur   = link_inst.estimate_cost(chunked_graph.nodes[chunk_suffix_pred[0]]['layer'], SL_scale=chunk)
+                            xfer_dur   = link_inst.estimate_cost(chunked_graph.nodes[chunk_suffix_pred[0]]['layer'], SL_scale=chunk * getattr(chunked_graph.nodes[chunk_suffix_pred[0]]['layer'], "analog_rows", 1))
 
                         busy = sorted([(st, st+dur) for (_, st, dur) in link_inst.schedule], key=lambda x: x[0])
                         t = prod_finish
@@ -2437,7 +2545,7 @@ def schedule_block_level_pipeline(
 
                 # Estimate latency using GeneralAnalogTilePool API
                 latency = analog_pool.estimate_latency_residual(
-                    layer_size=layer.input_shape[0], SL=chunk, ext_tile_acc=ext_tile_acc, not_from_analog=not_from_analog
+                    layer_size=layer.input_shape[0], SL=chunk * getattr(layer, "analog_rows", 1), ext_tile_acc=ext_tile_acc, not_from_analog=not_from_analog
                 )
 
                 start = t_ready
