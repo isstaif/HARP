@@ -35,7 +35,7 @@ def parse_args():
 
     parser.add_argument(
         '--model',
-        choices=['MobileBERT', 'BERT_B', 'BERT_L', 'NanoGPT', 'GPT2_small', 'dumpLayer', 'dumpModel', 'T5_encoder', 'T5_decoder', 'ALBERT_B'],
+        choices=['MobileBERT', 'MobileBERTLoRA', 'ResNet', 'ResNet18', 'ResNet34', 'ResNet50', 'ResNet101', 'ResNet152', 'CCT', 'CCT2', 'CCT4', 'CCT6', 'CCT7', 'CCT14', 'BERT_B', 'BERT_L', 'NanoGPT', 'GPT2_small', 'dumpLayer', 'dumpModel', 'T5_encoder', 'T5_decoder', 'ALBERT_B'],
         default='MobileBERT',
         help='Model to use (default: MobileBERT)'
     )
@@ -154,6 +154,42 @@ def parse_args():
         choices=['latency', 'power'],
         default='latency',
         help='Optimization level (default: latency)'
+    )
+
+    parser.add_argument(
+        '--lora_rank',
+        type=int,
+        default=8,
+        help="LoRA rank for ResNet and CCT models; 0 disables LoRA (default: 8)"
+    )
+
+    parser.add_argument(
+        '--num_classes',
+        type=int,
+        default=None,
+        help='Number of output classes for ResNet models (default: from --dataset)'
+    )
+
+    parser.add_argument(
+        '--lora_stages',
+        type=str,
+        default='1,2,3,4',
+        help='ResNet stages (1-4) whose convs get LoRA, comma-separated, e.g. "4" or "3,4" (default: 1,2,3,4)'
+    )
+
+    parser.add_argument(
+        '--lora_blocks',
+        type=str,
+        default='all',
+        help='CCT transformer blocks (0-based) whose Q/K/V/proj get LoRA, e.g. "5,6" (default: all)'
+    )
+
+    parser.add_argument(
+        '--dataset',
+        choices=['cifar10', 'cifar100', 'imagenet'],
+        default='cifar10',
+        help='ResNet input layout: cifar10/cifar100 = 32x32, 3x3 stem, no maxpool; '
+             'imagenet = 224x224, 7x7 stem + maxpool (default: cifar10)'
     )
 
     return parser.parse_args()
