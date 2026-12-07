@@ -15,7 +15,8 @@ Block b1 is drawn as a lighter tint of the same colour so the overlap
 of consecutive blocks under pipelining is visible.
 
 Usage:
-    python plot_fig10_trace_timeline.py
+    python plot_fig10_trace_timeline.py            # blocks b0 and b1
+    python plot_fig10_trace_timeline.py --blocks 0 # single block b0
     python plot_fig10_trace_timeline.py --results ~/HARP/results --out ~/HARP/results/paper_figures
 """
 import argparse
@@ -140,7 +141,7 @@ B1_TINT = 0.55   # how far b1 is blended toward white
 
 def colour(o):
     c = to_rgb(COL.get(o["cat"], COL["other"]))
-    if o["blk"] == BLOCKS[1]:
+    if len(BLOCKS) > 1 and o["blk"] == BLOCKS[1]:
         c = tuple(x + (1 - x) * B1_TINT for x in c)
     return c
 
@@ -151,7 +152,11 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap.add_argument("--results", default=os.path.dirname(here))
     ap.add_argument("--out", default=here)
+    ap.add_argument("--blocks", default="0,1",
+                    help="comma-separated blocks to show, e.g. 0 or 0,1 (default 0,1)")
     a = ap.parse_args()
+    global BLOCKS
+    BLOCKS = tuple(int(b) for b in a.blocks.split(","))
 
     def f(model, mode):
         tag = "nochunk" if mode == "SEQ" else "intra_layer_parall_inter_block_chunk"
@@ -202,7 +207,7 @@ def main():
                 ax.axvline(s, color="#5d6b78", lw=0.5, ls=(0, (2, 2)), zorder=4)
                 ax.text(s, 1.0, f" b{b}", transform=ax.get_xaxis_transform(),
                         ha="left", va="bottom", fontsize=6.8, color=TXT)
-            end = info[BLOCKS[1]][1]
+            end = info[BLOCKS[-1]][1]
             ax.axvline(end, color="#c4441a", lw=0.7, zorder=4)
             ax.text(end, 1.0, f"{end:.2f} ms ", transform=ax.get_xaxis_transform(),
                     ha="right" if ci == 0 or end > xmax * 0.8 else "left",
@@ -222,14 +227,15 @@ def main():
     used = {o["cat"] for v in data.values() for o in v}
     h = [Patch(color=c, label=l) for k, l, c in CATS if k in used]
     grey = to_rgb("#5d6b78")
-    h += [Patch(color=grey, label="block b0"),
-          Patch(color=tuple(x + (1 - x) * B1_TINT for x in grey), label="block b1 (lighter)")]
+    if len(BLOCKS) > 1:
+        h += [Patch(color=grey, label=f"block b{BLOCKS[0]}"),
+              Patch(color=tuple(x + (1 - x) * B1_TINT for x in grey), label=f"block b{BLOCKS[1]} (lighter)")]
     fig.subplots_adjust(top=0.84)
-    fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=5,
+    fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=5 if len(h) > 8 else 4,
                frameon=False, handlelength=1.2, columnspacing=1.2)
 
     os.makedirs(a.out, exist_ok=True)
-    name = "fig10_trace_timeline_b0_b1"
+    name = "fig10_trace_timeline_" + "_".join(f"b{b}" for b in BLOCKS)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(a.out, f"{name}.{ext}"), bbox_inches="tight")
     print("wrote", os.path.join(a.out, name + ".{pdf,png}"))
