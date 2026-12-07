@@ -1,0 +1,87 @@
+Selected configuration:
+MODEL: ResNet50
+DUMPLAYER_SIZE: 128
+SL: 128
+AUTOREGRESSIVE: False
+PREFILL_SIZE: 512
+OPT_LEVEL: latency
+PARALL_TYPE: intra_layer
+PIPE_TYPE: inter_block
+FLASH_ATTENTION: False
+SL_WARP: 64
+AUTO_TUNE_SL_WARP: False
+CHUNK_OPT: False
+CHUNK_SIZE_D: 8
+USE_TRANSFER_LINK: True
+DISPLAY_PLOTS: False
+DIGITAL_OPT: latency
+LORA_RANK: 0
+NUM_CLASSES: None
+LORA_STAGES: 1,2,3,4
+LORA_BLOCKS: all
+DATASET: cifar10
+
+Saved: Plots/Model_graphs/ResNet50_graph.html
+Debug saved to outputs/AnalogLayerMapping/ResNet50_AnalogLayerMappingDebug_latency.txt
+Summary saved to outputs/AnalogLayerMapping/ResNet50_AnalogLayerMappingSummary_latency_opt.txt
+[CHECK] All row/column coverage checks passed.
+BEST chunk: 1
+Wrote schedule to outputs/Scheduling/schedule_detailed_ResNet50_1_latency_opt_intra_layer_parall_inter_block_chunk.log
+ === Total latency: 6.433119 ms === 
+Analog energy:                 0.158936 mJ
+Digital Accelerators energy:    0.008231 mJ
+Total energy:                  0.167167 mJ
+Total avg power:               0.025985 W
+Total area:                    25.92 mm²
+----------------------------------------------------------------------
+Total ACIM tiles used for single tier:   16 / 16
+Total ACIM tiles used:   104 / 128
+Total PMCA_RED used: 1 / 8
+Total PMCA used: 0 / 0
+Total DA used: 0 / 0
+Total SRAM usage: 0 MiB. SRAM tiles (of 1 MiB) required: 0
+TDP:   3.272450 W
+----------------------------------------------------------------------
+Throughput: 155.446 Inf/s
+Energy efficiency: 5982.034 Inf/s/W
+----------------------------------------------------------------------
+
+------------------ Latency Breakdown ------------------
+Embedding                    : 0.000000
+Attention                    : 0.000000
+FC                           : 6.289534
+KV_load                      : 0.000000
+Other digitals               : 0.000000
+Latency without embeddings   : 6.433119
+-------------------------------------------------------
+
+------------------Energy Breakdown by Type ------------------
+PMCA_RED    Energy: 0.007 mJ,  Avg Power: 0.001 W
+ACIMTile    Energy: 0.159 mJ,  Avg Power: 0.025 W
+Link        Energy: 0.001 mJ,  Avg Power: 0.000 W
+---------------------------------------------------------------
+
+
+------------------------ Usage Summary (%) ------------------------
+
+
+---------Latency Breakdown (busy-time; util):---------
+  ACIM   : 6.317 ms  (util=98.2%)
+  DAs    : 0.026 ms  (util=0.4%)
+  Link   : 0.107 ms  (util=1.7%)
+Average concurrency     : 1.57
+Overlap ACIM<->DAs    : 0.000 ms
+Overlap ACIM<->Link       : 0.000 ms
+----------------------------------------------------------------------
+
+
+---------Energy Breakdown Higher Level---------
+  ACIM   : 0.159 mJ  (95.1%)
+  DAs    : 0.007 mJ  (4.1%)
+  Link   : 0.001 mJ  (0.8%)
+  Total  : 0.167 mJ | Avg Power over T: 0.026 W
+------------------------------------------------
+
+
+=== Execution time: 2.93 seconds ===
+
