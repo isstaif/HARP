@@ -1,0 +1,90 @@
+Selected configuration:
+MODEL: MobileBERTLoRA
+DUMPLAYER_SIZE: 128
+SL: 128
+AUTOREGRESSIVE: False
+PREFILL_SIZE: 512
+OPT_LEVEL: latency
+PARALL_TYPE: none
+PIPE_TYPE: none
+FLASH_ATTENTION: False
+SL_WARP: 64
+AUTO_TUNE_SL_WARP: False
+CHUNK_OPT: False
+CHUNK_SIZE_D: 8
+USE_TRANSFER_LINK: True
+DISPLAY_PLOTS: False
+DIGITAL_OPT: latency
+LORA_RANK: 8
+NUM_CLASSES: None
+LORA_STAGES: 1,2,3,4
+LORA_BLOCKS: all
+DATASET: cifar10
+
+Saved: Plots/Model_graphs/MobileBERTLoRA_graph.html
+Debug saved to outputs/AnalogLayerMapping/MobileBERTLoRA_AnalogLayerMappingDebug_latency.txt
+Summary saved to outputs/AnalogLayerMapping/MobileBERTLoRA_AnalogLayerMappingSummary_latency_opt.txt
+BEST chunk: None
+Wrote schedule to outputs/Scheduling/schedule_detailed_MobileBERTLoRA_128_latency_opt_nochunk.log
+ === Total latency: 27.974588 ms === 
+Analog energy:                 0.297875 mJ
+Digital Accelerators energy:    5.253393 mJ
+Total energy:                  5.551268 mJ
+Total avg power:               0.198440 W
+Total area:                    29.76 mm²
+----------------------------------------------------------------------
+Total ACIM tiles used for single tier:   16 / 16
+Total ACIM tiles used:   84 / 128
+Total PMCA_RED used: 3 / 8
+Total PMCA used: 0 / 0
+Total DA used: 0 / 0
+Total SRAM usage: 0 MiB. SRAM tiles (of 1 MiB) required: 0
+TDP:   3.272450 W
+----------------------------------------------------------------------
+Throughput: 35.747 Inf/s
+Energy efficiency: 180.139 Inf/s/W
+----------------------------------------------------------------------
+
+------------------ Latency Breakdown ------------------
+Embedding                    : 0.237733
+Attention                    : 9.029399
+FC                           : 18.232320
+KV_load                      : 0.000000
+Other digitals               : 0.000000
+Latency without embeddings   : 27.736855
+-------------------------------------------------------
+
+------------------Energy Breakdown by Type ------------------
+PMCA_RED    Energy: 4.806 mJ,  Avg Power: 0.172 W
+ACIMTile    Energy: 0.298 mJ,  Avg Power: 0.011 W
+DDR         Energy: 0.439 mJ,  Avg Power: 0.016 W
+Link        Energy: 0.008 mJ,  Avg Power: 0.000 W
+---------------------------------------------------------------
+
+
+------------------------ Usage Summary (%) ------------------------
+
+
+---------Latency Breakdown (busy-time; util):---------
+  ACIM   : 15.932 ms  (util=57.0%)
+  DAs    : 14.667 ms  (util=52.4%)
+  Link   : 0.581 ms  (util=2.1%)
+  DDR    : 0.176 ms  (util=0.6%)
+Average concurrency     : 1.26
+Overlap ACIM<->DAs    : 2.624 ms
+Overlap ACIM<->Link       : 0.000 ms
+Overlap DDR<->DAs     : 0.000 ms
+----------------------------------------------------------------------
+
+
+---------Energy Breakdown Higher Level---------
+  ACIM   : 0.298 mJ  (5.4%)
+  DAs    : 4.806 mJ  (86.6%)
+  Link   : 0.008 mJ  (0.1%)
+  DDR    : 0.439 mJ  (7.9%)
+  Total  : 5.551 mJ | Avg Power over T: 0.198 W
+------------------------------------------------
+
+
+=== Execution time: 6.82 seconds ===
+
