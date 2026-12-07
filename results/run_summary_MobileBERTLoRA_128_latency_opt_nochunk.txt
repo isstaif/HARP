@@ -1,0 +1,2027 @@
+[Scheduler] Using 8 PMCA_RED and 0 PMCA and 0 DA0
+Scheduled emb_word on Chip0/DDR[0]         @ 0.000 dur=0.019531
+Scheduled emb_pos on Chip0/DDR[0]         @ 0.020 dur=0.078125
+Scheduled emb_seg on Chip0/DDR[0]         @ 0.098 dur=0.078125
+[LINK] transfer emb_word->emb_lin on Chip0/Link[0] @ 0.020 ms, dur=0.000512 ms
+[LINK] transfer emb_pos->emb_lin on Chip0/Link[0] @ 0.098 ms, dur=0.002048 ms
+[LINK] transfer emb_seg->emb_lin on Chip0/Link[0] @ 0.176 ms, dur=0.002048 ms
+Scheduled emb_lin on Chip0/ACIMTile[0,0]  @ 0.178 dur=0.061952
+[LINK] transfer emb_lin->fc1_b0 on Chip0/Link[0] @ 0.240 ms, dur=0.002048 ms
+Scheduled fc1_b0 on Chip0/ACIMTile[1,0]  @ 0.242 dur=0.049664
+[LINK] skip shared-input emb_lin->fc2_b0.
+Scheduled fc2_b0 on Chip0/ACIMTile[1,0]  @ 0.242 dur=0.049664
+[LINK] skip shared-input emb_lin->fc5_b0.
+Scheduled fc5_b0 on Chip0/ACIMTile[1,0]  @ 0.242 dur=0.049664
+[LINK] skip shared-input emb_lin->fc5_b0_loraA.
+Scheduled fc5_b0_loraA on Chip0/PMCA_RED[0]    @ 0.242 dur=0.033333
+[LINK] transfer fc2_b0->fc3_b0 on Chip0/Link[0] @ 0.291 ms, dur=0.000512 ms
+Scheduled fc3_b0 on Chip0/ACIMTile[2,0]  @ 0.292 dur=0.049664
+[LINK] skip shared-input fc2_b0->fc3_b0_loraA.
+Scheduled fc3_b0_loraA on Chip0/PMCA_RED[0]    @ 0.292 dur=0.033333
+[LINK] skip shared-input fc2_b0->fc4_b0.
+Scheduled fc4_b0 on Chip0/ACIMTile[2,0]  @ 0.292 dur=0.049664
+[LINK] skip shared-input fc2_b0->fc4_b0_loraA.
+Scheduled fc4_b0_loraA on Chip0/PMCA_RED[1]    @ 0.292 dur=0.033333
+[LINK] transfer fc5_b0_loraA->fc5_b0_loraB on Chip0/Link[0] @ 0.292 ms, dur=0.000032 ms
+Scheduled fc5_b0_loraB on Chip0/PMCA_RED[2]    @ 0.292 dur=0.033333
+[LINK] transfer fc3_b0_loraA->fc3_b0_loraB on Chip0/Link[0] @ 0.325 ms, dur=0.000032 ms
+Scheduled fc3_b0_loraB on Chip0/PMCA_RED[0]    @ 0.325 dur=0.033333
+[LINK] transfer fc4_b0_loraA->fc4_b0_loraB on Chip0/Link[0] @ 0.325 ms, dur=0.000032 ms
+Scheduled fc4_b0_loraB on Chip0/PMCA_RED[1]    @ 0.325 dur=0.033333
+[LINK] transfer fc5_b0->fc5_b0_lora on Chip0/Link[0] @ 0.325 ms, dur=0.000512 ms
+[LINK] transfer fc5_b0_loraB->fc5_b0_lora on Chip0/Link[0] @ 0.326 ms, dur=0.000512 ms
+Scheduled fc5_b0_lora on Chip0/PMCA_RED[2]    @ 0.326 dur=0.033333
+[LINK] transfer fc3_b0->fc3_b0_lora on Chip0/Link[0] @ 0.342 ms, dur=0.000512 ms
+[LINK] transfer fc3_b0_loraB->fc3_b0_lora on Chip0/Link[0] @ 0.359 ms, dur=0.000512 ms
+Scheduled fc3_b0_lora on Chip0/PMCA_RED[0]    @ 0.359 dur=0.033333
+[LINK] transfer fc4_b0->fc4_b0_lora on Chip0/Link[0] @ 0.359 ms, dur=0.000512 ms
+[LINK] transfer fc4_b0_loraB->fc4_b0_lora on Chip0/Link[0] @ 0.360 ms, dur=0.000512 ms
+Scheduled fc4_b0_lora on Chip0/PMCA_RED[1]    @ 0.360 dur=0.033333
+[LINK] transfer fc3_b0_lora->atten_b0 on Chip0/Link[0] @ 0.393 ms, dur=0.000512 ms
+[LINK] transfer fc4_b0_lora->atten_b0 on Chip0/Link[0] @ 0.394 ms, dur=0.000512 ms
+[LINK] transfer fc5_b0_lora->atten_b0 on Chip0/Link[0] @ 0.394 ms, dur=0.000512 ms
+Scheduled atten_b0 on Chip0/PMCA_RED[0]    @ 0.395 dur=0.376225
+[LINK] transfer atten_b0->fc6_b0 on Chip0/Link[0] @ 0.771 ms, dur=0.000512 ms
+Scheduled fc6_b0 on Chip0/ACIMTile[3,0]  @ 0.771 dur=0.049664
+[LINK] skip shared-input atten_b0->fc6_b0_loraA.
+Scheduled fc6_b0_loraA on Chip0/PMCA_RED[0]    @ 0.771 dur=0.033333
+[LINK] transfer fc6_b0_loraA->fc6_b0_loraB on Chip0/Link[0] @ 0.805 ms, dur=0.000032 ms
+Scheduled fc6_b0_loraB on Chip0/PMCA_RED[0]    @ 0.805 dur=0.033333
+[LINK] transfer fc6_b0->fc6_b0_lora on Chip0/Link[0] @ 0.821 ms, dur=0.000512 ms
+[LINK] transfer fc6_b0_loraB->fc6_b0_lora on Chip0/Link[0] @ 0.838 ms, dur=0.000512 ms
+Scheduled fc6_b0_lora on Chip0/PMCA_RED[0]    @ 0.839 dur=0.033333
+[PPU Residual] Processing residual1_b0
+[LINK] transfer fc6_b0_lora->residual1_b0 on Chip0/Link[0] @ 0.872 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b0->residual1_b0 on Chip0/ACIMTile[1,0]
+Scheduled residual residual1_b0 on Chip0/ACIMTile[1,0] @ 0.872 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b0->fc7_b0 on Chip0/Link[0] @ 0.873 ms, dur=0.000512 ms
+Scheduled fc7_b0 on Chip0/ACIMTile[4,0]  @ 0.874 dur=0.061952
+[LINK] transfer fc7_b0->fc8_b0 on Chip0/Link[0] @ 0.936 ms, dur=0.002048 ms
+Scheduled fc8_b0 on Chip0/ACIMTile[5,0]  @ 0.938 dur=0.049664
+[LINK] skip shared-input residual1_b0->residual2_b0.
+[PPU Residual] Processing residual2_b0
+[LINK] skip ext-tile-acc fc8_b0->residual2_b0 on Chip0/ACIMTile[5,0]
+Scheduled residual residual2_b0 on Chip0/ACIMTile[5,0] @ 0.987 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b0->fc9_b0 on Chip0/Link[0] @ 0.988 ms, dur=0.000512 ms
+Scheduled fc9_b0 on Chip0/ACIMTile[6,0]  @ 0.989 dur=0.061952
+[LINK] transfer fc9_b0->fc10_b0 on Chip0/Link[0] @ 1.051 ms, dur=0.002048 ms
+Scheduled fc10_b0 on Chip0/ACIMTile[7,0]  @ 1.053 dur=0.049664
+[LINK] skip shared-input residual2_b0->residual3_b0.
+[PPU Residual] Processing residual3_b0
+[LINK] skip ext-tile-acc fc10_b0->residual3_b0 on Chip0/ACIMTile[7,0]
+Scheduled residual residual3_b0 on Chip0/ACIMTile[7,0] @ 1.102 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b0->fc11_b0 on Chip0/Link[0] @ 1.103 ms, dur=0.000512 ms
+Scheduled fc11_b0 on Chip0/ACIMTile[8,0]  @ 1.104 dur=0.061952
+[LINK] transfer fc11_b0->fc12_b0 on Chip0/Link[0] @ 1.166 ms, dur=0.002048 ms
+Scheduled fc12_b0 on Chip0/ACIMTile[9,0]  @ 1.168 dur=0.049664
+[LINK] skip shared-input residual3_b0->residual4_b0.
+[PPU Residual] Processing residual4_b0
+[LINK] skip ext-tile-acc fc12_b0->residual4_b0 on Chip0/ACIMTile[9,0]
+Scheduled residual residual4_b0 on Chip0/ACIMTile[9,0] @ 1.217 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b0->fc13_b0 on Chip0/Link[0] @ 1.218 ms, dur=0.000512 ms
+Scheduled fc13_b0 on Chip0/ACIMTile[10,0] @ 1.219 dur=0.061952
+[LINK] transfer fc13_b0->fc14_b0 on Chip0/Link[0] @ 1.280 ms, dur=0.002048 ms
+Scheduled fc14_b0 on Chip0/ACIMTile[11,0] @ 1.283 dur=0.049664
+[LINK] skip shared-input residual4_b0->residual5_b0.
+[PPU Residual] Processing residual5_b0
+[LINK] skip ext-tile-acc fc14_b0->residual5_b0 on Chip0/ACIMTile[11,0]
+Scheduled residual residual5_b0 on Chip0/ACIMTile[11,0] @ 1.332 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b0->fc15_b0 on Chip0/Link[0] @ 1.333 ms, dur=0.000512 ms
+Scheduled fc15_b0 on Chip0/ACIMTile[12,0] @ 1.333 dur=0.061952
+[LINK] transfer fc15_b0->fc1_b1 on Chip0/Link[0] @ 1.395 ms, dur=0.002048 ms
+Scheduled fc1_b1 on Chip0/ACIMTile[13,0] @ 1.397 dur=0.049664
+[LINK] skip shared-input fc15_b0->fc2_b1.
+Scheduled fc2_b1 on Chip0/ACIMTile[13,0] @ 1.397 dur=0.049664
+[LINK] skip shared-input fc15_b0->fc5_b1.
+Scheduled fc5_b1 on Chip0/ACIMTile[13,0] @ 1.397 dur=0.049664
+[LINK] skip shared-input fc15_b0->fc5_b1_loraA.
+Scheduled fc5_b1_loraA on Chip0/PMCA_RED[0]    @ 1.397 dur=0.033333
+[LINK] transfer fc2_b1->fc3_b1 on Chip0/Link[0] @ 1.447 ms, dur=0.000512 ms
+Scheduled fc3_b1 on Chip0/ACIMTile[2,0]  @ 1.448 dur=0.049664
+[LINK] skip shared-input fc2_b1->fc3_b1_loraA.
+Scheduled fc3_b1_loraA on Chip0/PMCA_RED[0]    @ 1.448 dur=0.033333
+[LINK] skip shared-input fc2_b1->fc4_b1.
+Scheduled fc4_b1 on Chip0/ACIMTile[2,0]  @ 1.448 dur=0.049664
+[LINK] skip shared-input fc2_b1->fc4_b1_loraA.
+Scheduled fc4_b1_loraA on Chip0/PMCA_RED[1]    @ 1.448 dur=0.033333
+[LINK] transfer fc5_b1_loraA->fc5_b1_loraB on Chip0/Link[0] @ 1.448 ms, dur=0.000032 ms
+[LINK] transfer fc15_b0->fc5_b1_loraB on Chip0/Link[0] @ 1.448 ms, dur=0.002048 ms
+Scheduled fc5_b1_loraB on Chip0/PMCA_RED[2]    @ 1.450 dur=0.033333
+[LINK] transfer fc3_b1_loraA->fc3_b1_loraB on Chip0/Link[0] @ 1.481 ms, dur=0.000032 ms
+Scheduled fc3_b1_loraB on Chip0/PMCA_RED[0]    @ 1.481 dur=0.033333
+[LINK] transfer fc4_b1_loraA->fc4_b1_loraB on Chip0/Link[0] @ 1.481 ms, dur=0.000032 ms
+Scheduled fc4_b1_loraB on Chip0/PMCA_RED[1]    @ 1.481 dur=0.033333
+[LINK] transfer fc5_b1->fc5_b1_lora on Chip0/Link[0] @ 1.481 ms, dur=0.000512 ms
+[LINK] transfer fc5_b1_loraB->fc5_b1_lora on Chip0/Link[0] @ 1.483 ms, dur=0.000512 ms
+[LINK] transfer fc15_b0->fc5_b1_lora on Chip0/Link[0] @ 1.484 ms, dur=0.002048 ms
+Scheduled fc5_b1_lora on Chip0/PMCA_RED[2]    @ 1.486 dur=0.033333
+[LINK] transfer fc3_b1->fc3_b1_lora on Chip0/Link[0] @ 1.497 ms, dur=0.000512 ms
+[LINK] transfer fc3_b1_loraB->fc3_b1_lora on Chip0/Link[0] @ 1.514 ms, dur=0.000512 ms
+Scheduled fc3_b1_lora on Chip0/PMCA_RED[0]    @ 1.515 dur=0.033333
+[LINK] transfer fc4_b1->fc4_b1_lora on Chip0/Link[0] @ 1.515 ms, dur=0.000512 ms
+[LINK] transfer fc4_b1_loraB->fc4_b1_lora on Chip0/Link[0] @ 1.515 ms, dur=0.000512 ms
+Scheduled fc4_b1_lora on Chip0/PMCA_RED[1]    @ 1.516 dur=0.033333
+[LINK] transfer fc3_b1_lora->atten_b1 on Chip0/Link[0] @ 1.548 ms, dur=0.000512 ms
+[LINK] transfer fc4_b1_lora->atten_b1 on Chip0/Link[0] @ 1.549 ms, dur=0.000512 ms
+[LINK] transfer fc5_b1_lora->atten_b1 on Chip0/Link[0] @ 1.550 ms, dur=0.000512 ms
+Scheduled atten_b1 on Chip0/PMCA_RED[0]    @ 1.550 dur=0.376225
+[LINK] transfer atten_b1->fc6_b1 on Chip0/Link[0] @ 1.926 ms, dur=0.000512 ms
+Scheduled fc6_b1 on Chip0/ACIMTile[3,0]  @ 1.927 dur=0.049664
+[LINK] skip shared-input atten_b1->fc6_b1_loraA.
+Scheduled fc6_b1_loraA on Chip0/PMCA_RED[0]    @ 1.927 dur=0.033333
+[LINK] transfer fc6_b1_loraA->fc6_b1_loraB on Chip0/Link[0] @ 1.960 ms, dur=0.000032 ms
+Scheduled fc6_b1_loraB on Chip0/PMCA_RED[0]    @ 1.960 dur=0.033333
+[LINK] transfer fc6_b1->fc6_b1_lora on Chip0/Link[0] @ 1.977 ms, dur=0.000512 ms
+[LINK] transfer fc6_b1_loraB->fc6_b1_lora on Chip0/Link[0] @ 1.994 ms, dur=0.000512 ms
+Scheduled fc6_b1_lora on Chip0/PMCA_RED[0]    @ 1.994 dur=0.033333
+[PPU Residual] Processing residual1_b1
+[LINK] transfer fc6_b1_lora->residual1_b1 on Chip0/Link[0] @ 2.027 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b1->residual1_b1 on Chip0/ACIMTile[13,0]
+Scheduled residual residual1_b1 on Chip0/ACIMTile[13,0] @ 2.028 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b1->fc7_b1 on Chip0/Link[0] @ 2.029 ms, dur=0.000512 ms
+Scheduled fc7_b1 on Chip0/ACIMTile[4,0]  @ 2.029 dur=0.061952
+[LINK] transfer fc7_b1->fc8_b1 on Chip0/Link[0] @ 2.091 ms, dur=0.002048 ms
+Scheduled fc8_b1 on Chip0/ACIMTile[5,0]  @ 2.093 dur=0.049664
+[LINK] skip shared-input residual1_b1->residual2_b1.
+[PPU Residual] Processing residual2_b1
+[LINK] skip ext-tile-acc fc8_b1->residual2_b1 on Chip0/ACIMTile[5,0]
+Scheduled residual residual2_b1 on Chip0/ACIMTile[5,0] @ 2.143 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b1->fc9_b1 on Chip0/Link[0] @ 2.144 ms, dur=0.000512 ms
+Scheduled fc9_b1 on Chip0/ACIMTile[6,0]  @ 2.144 dur=0.061952
+[LINK] transfer fc9_b1->fc10_b1 on Chip0/Link[0] @ 2.206 ms, dur=0.002048 ms
+Scheduled fc10_b1 on Chip0/ACIMTile[7,0]  @ 2.208 dur=0.049664
+[LINK] skip shared-input residual2_b1->residual3_b1.
+[PPU Residual] Processing residual3_b1
+[LINK] skip ext-tile-acc fc10_b1->residual3_b1 on Chip0/ACIMTile[7,0]
+Scheduled residual residual3_b1 on Chip0/ACIMTile[7,0] @ 2.258 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b1->fc11_b1 on Chip0/Link[0] @ 2.259 ms, dur=0.000512 ms
+Scheduled fc11_b1 on Chip0/ACIMTile[8,0]  @ 2.259 dur=0.061952
+[LINK] transfer fc11_b1->fc12_b1 on Chip0/Link[0] @ 2.321 ms, dur=0.002048 ms
+Scheduled fc12_b1 on Chip0/ACIMTile[9,0]  @ 2.323 dur=0.049664
+[LINK] skip shared-input residual3_b1->residual4_b1.
+[PPU Residual] Processing residual4_b1
+[LINK] skip ext-tile-acc fc12_b1->residual4_b1 on Chip0/ACIMTile[9,0]
+Scheduled residual residual4_b1 on Chip0/ACIMTile[9,0] @ 2.373 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b1->fc13_b1 on Chip0/Link[0] @ 2.374 ms, dur=0.000512 ms
+Scheduled fc13_b1 on Chip0/ACIMTile[10,0] @ 2.374 dur=0.061952
+[LINK] transfer fc13_b1->fc14_b1 on Chip0/Link[0] @ 2.436 ms, dur=0.002048 ms
+Scheduled fc14_b1 on Chip0/ACIMTile[11,0] @ 2.438 dur=0.049664
+[LINK] skip shared-input residual4_b1->residual5_b1.
+[PPU Residual] Processing residual5_b1
+[LINK] skip ext-tile-acc fc14_b1->residual5_b1 on Chip0/ACIMTile[11,0]
+Scheduled residual residual5_b1 on Chip0/ACIMTile[11,0] @ 2.488 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b1->fc15_b1 on Chip0/Link[0] @ 2.489 ms, dur=0.000512 ms
+Scheduled fc15_b1 on Chip0/ACIMTile[12,0] @ 2.489 dur=0.061952
+[LINK] transfer fc15_b1->fc1_b2 on Chip0/Link[0] @ 2.551 ms, dur=0.002048 ms
+Scheduled fc1_b2 on Chip0/ACIMTile[14,0] @ 2.553 dur=0.049664
+[LINK] skip shared-input fc15_b1->fc2_b2.
+Scheduled fc2_b2 on Chip0/ACIMTile[14,0] @ 2.553 dur=0.049664
+[LINK] skip shared-input fc15_b1->fc5_b2.
+Scheduled fc5_b2 on Chip0/ACIMTile[14,0] @ 2.553 dur=0.049664
+[LINK] skip shared-input fc15_b1->fc5_b2_loraA.
+Scheduled fc5_b2_loraA on Chip0/PMCA_RED[0]    @ 2.553 dur=0.033333
+[LINK] transfer fc2_b2->fc3_b2 on Chip0/Link[0] @ 2.603 ms, dur=0.000512 ms
+Scheduled fc3_b2 on Chip0/ACIMTile[2,0]  @ 2.603 dur=0.049664
+[LINK] skip shared-input fc2_b2->fc3_b2_loraA.
+Scheduled fc3_b2_loraA on Chip0/PMCA_RED[0]    @ 2.603 dur=0.033333
+[LINK] skip shared-input fc2_b2->fc4_b2.
+Scheduled fc4_b2 on Chip0/ACIMTile[2,0]  @ 2.603 dur=0.049664
+[LINK] skip shared-input fc2_b2->fc4_b2_loraA.
+Scheduled fc4_b2_loraA on Chip0/PMCA_RED[1]    @ 2.603 dur=0.033333
+[LINK] transfer fc5_b2_loraA->fc5_b2_loraB on Chip0/Link[0] @ 2.603 ms, dur=0.000032 ms
+[LINK] transfer fc15_b1->fc5_b2_loraB on Chip0/Link[0] @ 2.603 ms, dur=0.002048 ms
+Scheduled fc5_b2_loraB on Chip0/PMCA_RED[2]    @ 2.605 dur=0.033333
+[LINK] transfer fc3_b2_loraA->fc3_b2_loraB on Chip0/Link[0] @ 2.637 ms, dur=0.000032 ms
+Scheduled fc3_b2_loraB on Chip0/PMCA_RED[0]    @ 2.637 dur=0.033333
+[LINK] transfer fc4_b2_loraA->fc4_b2_loraB on Chip0/Link[0] @ 2.637 ms, dur=0.000032 ms
+Scheduled fc4_b2_loraB on Chip0/PMCA_RED[1]    @ 2.637 dur=0.033333
+[LINK] transfer fc5_b2->fc5_b2_lora on Chip0/Link[0] @ 2.637 ms, dur=0.000512 ms
+[LINK] transfer fc5_b2_loraB->fc5_b2_lora on Chip0/Link[0] @ 2.639 ms, dur=0.000512 ms
+[LINK] transfer fc15_b1->fc5_b2_lora on Chip0/Link[0] @ 2.639 ms, dur=0.002048 ms
+Scheduled fc5_b2_lora on Chip0/PMCA_RED[2]    @ 2.641 dur=0.033333
+[LINK] transfer fc3_b2->fc3_b2_lora on Chip0/Link[0] @ 2.653 ms, dur=0.000512 ms
+[LINK] transfer fc3_b2_loraB->fc3_b2_lora on Chip0/Link[0] @ 2.670 ms, dur=0.000512 ms
+Scheduled fc3_b2_lora on Chip0/PMCA_RED[0]    @ 2.670 dur=0.033333
+[LINK] transfer fc4_b2->fc4_b2_lora on Chip0/Link[0] @ 2.670 ms, dur=0.000512 ms
+[LINK] transfer fc4_b2_loraB->fc4_b2_lora on Chip0/Link[0] @ 2.671 ms, dur=0.000512 ms
+Scheduled fc4_b2_lora on Chip0/PMCA_RED[1]    @ 2.671 dur=0.033333
+[LINK] transfer fc3_b2_lora->atten_b2 on Chip0/Link[0] @ 2.704 ms, dur=0.000512 ms
+[LINK] transfer fc4_b2_lora->atten_b2 on Chip0/Link[0] @ 2.705 ms, dur=0.000512 ms
+[LINK] transfer fc5_b2_lora->atten_b2 on Chip0/Link[0] @ 2.705 ms, dur=0.000512 ms
+Scheduled atten_b2 on Chip0/PMCA_RED[0]    @ 2.706 dur=0.376225
+[LINK] transfer atten_b2->fc6_b2 on Chip0/Link[0] @ 3.082 ms, dur=0.000512 ms
+Scheduled fc6_b2 on Chip0/ACIMTile[3,0]  @ 3.083 dur=0.049664
+[LINK] skip shared-input atten_b2->fc6_b2_loraA.
+Scheduled fc6_b2_loraA on Chip0/PMCA_RED[0]    @ 3.083 dur=0.033333
+[LINK] transfer fc6_b2_loraA->fc6_b2_loraB on Chip0/Link[0] @ 3.116 ms, dur=0.000032 ms
+Scheduled fc6_b2_loraB on Chip0/PMCA_RED[0]    @ 3.116 dur=0.033333
+[LINK] transfer fc6_b2->fc6_b2_lora on Chip0/Link[0] @ 3.132 ms, dur=0.000512 ms
+[LINK] transfer fc6_b2_loraB->fc6_b2_lora on Chip0/Link[0] @ 3.149 ms, dur=0.000512 ms
+Scheduled fc6_b2_lora on Chip0/PMCA_RED[0]    @ 3.150 dur=0.033333
+[PPU Residual] Processing residual1_b2
+[LINK] transfer fc6_b2_lora->residual1_b2 on Chip0/Link[0] @ 3.183 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b2->residual1_b2 on Chip0/ACIMTile[14,0]
+Scheduled residual residual1_b2 on Chip0/ACIMTile[14,0] @ 3.184 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b2->fc7_b2 on Chip0/Link[0] @ 3.184 ms, dur=0.000512 ms
+Scheduled fc7_b2 on Chip0/ACIMTile[4,0]  @ 3.185 dur=0.061952
+[LINK] transfer fc7_b2->fc8_b2 on Chip0/Link[0] @ 3.247 ms, dur=0.002048 ms
+Scheduled fc8_b2 on Chip0/ACIMTile[5,0]  @ 3.249 dur=0.049664
+[LINK] skip shared-input residual1_b2->residual2_b2.
+[PPU Residual] Processing residual2_b2
+[LINK] skip ext-tile-acc fc8_b2->residual2_b2 on Chip0/ACIMTile[5,0]
+Scheduled residual residual2_b2 on Chip0/ACIMTile[5,0] @ 3.299 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b2->fc9_b2 on Chip0/Link[0] @ 3.299 ms, dur=0.000512 ms
+Scheduled fc9_b2 on Chip0/ACIMTile[6,0]  @ 3.300 dur=0.061952
+[LINK] transfer fc9_b2->fc10_b2 on Chip0/Link[0] @ 3.362 ms, dur=0.002048 ms
+Scheduled fc10_b2 on Chip0/ACIMTile[7,0]  @ 3.364 dur=0.049664
+[LINK] skip shared-input residual2_b2->residual3_b2.
+[PPU Residual] Processing residual3_b2
+[LINK] skip ext-tile-acc fc10_b2->residual3_b2 on Chip0/ACIMTile[7,0]
+Scheduled residual residual3_b2 on Chip0/ACIMTile[7,0] @ 3.414 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b2->fc11_b2 on Chip0/Link[0] @ 3.414 ms, dur=0.000512 ms
+Scheduled fc11_b2 on Chip0/ACIMTile[8,0]  @ 3.415 dur=0.061952
+[LINK] transfer fc11_b2->fc12_b2 on Chip0/Link[0] @ 3.477 ms, dur=0.002048 ms
+Scheduled fc12_b2 on Chip0/ACIMTile[9,0]  @ 3.479 dur=0.049664
+[LINK] skip shared-input residual3_b2->residual4_b2.
+[PPU Residual] Processing residual4_b2
+[LINK] skip ext-tile-acc fc12_b2->residual4_b2 on Chip0/ACIMTile[9,0]
+Scheduled residual residual4_b2 on Chip0/ACIMTile[9,0] @ 3.528 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b2->fc13_b2 on Chip0/Link[0] @ 3.529 ms, dur=0.000512 ms
+Scheduled fc13_b2 on Chip0/ACIMTile[10,0] @ 3.530 dur=0.061952
+[LINK] transfer fc13_b2->fc14_b2 on Chip0/Link[0] @ 3.592 ms, dur=0.002048 ms
+Scheduled fc14_b2 on Chip0/ACIMTile[11,0] @ 3.594 dur=0.049664
+[LINK] skip shared-input residual4_b2->residual5_b2.
+[PPU Residual] Processing residual5_b2
+[LINK] skip ext-tile-acc fc14_b2->residual5_b2 on Chip0/ACIMTile[11,0]
+Scheduled residual residual5_b2 on Chip0/ACIMTile[11,0] @ 3.643 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b2->fc15_b2 on Chip0/Link[0] @ 3.644 ms, dur=0.000512 ms
+Scheduled fc15_b2 on Chip0/ACIMTile[12,0] @ 3.645 dur=0.061952
+[LINK] transfer fc15_b2->fc1_b3 on Chip0/Link[0] @ 3.707 ms, dur=0.002048 ms
+Scheduled fc1_b3 on Chip0/ACIMTile[15,0] @ 3.709 dur=0.049664
+[LINK] skip shared-input fc15_b2->fc2_b3.
+Scheduled fc2_b3 on Chip0/ACIMTile[15,0] @ 3.709 dur=0.049664
+[LINK] skip shared-input fc15_b2->fc5_b3.
+Scheduled fc5_b3 on Chip0/ACIMTile[15,0] @ 3.709 dur=0.049664
+[LINK] skip shared-input fc15_b2->fc5_b3_loraA.
+Scheduled fc5_b3_loraA on Chip0/PMCA_RED[0]    @ 3.709 dur=0.033333
+[LINK] transfer fc2_b3->fc3_b3 on Chip0/Link[0] @ 3.758 ms, dur=0.000512 ms
+Scheduled fc3_b3 on Chip0/ACIMTile[2,0]  @ 3.759 dur=0.049664
+[LINK] skip shared-input fc2_b3->fc3_b3_loraA.
+Scheduled fc3_b3_loraA on Chip0/PMCA_RED[0]    @ 3.759 dur=0.033333
+[LINK] skip shared-input fc2_b3->fc4_b3.
+Scheduled fc4_b3 on Chip0/ACIMTile[2,0]  @ 3.759 dur=0.049664
+[LINK] skip shared-input fc2_b3->fc4_b3_loraA.
+Scheduled fc4_b3_loraA on Chip0/PMCA_RED[1]    @ 3.759 dur=0.033333
+[LINK] transfer fc5_b3_loraA->fc5_b3_loraB on Chip0/Link[0] @ 3.759 ms, dur=0.000032 ms
+[LINK] transfer fc15_b2->fc5_b3_loraB on Chip0/Link[0] @ 3.759 ms, dur=0.002048 ms
+Scheduled fc5_b3_loraB on Chip0/PMCA_RED[2]    @ 3.761 dur=0.033333
+[LINK] transfer fc3_b3_loraA->fc3_b3_loraB on Chip0/Link[0] @ 3.792 ms, dur=0.000032 ms
+Scheduled fc3_b3_loraB on Chip0/PMCA_RED[0]    @ 3.792 dur=0.033333
+[LINK] transfer fc4_b3_loraA->fc4_b3_loraB on Chip0/Link[0] @ 3.792 ms, dur=0.000032 ms
+Scheduled fc4_b3_loraB on Chip0/PMCA_RED[1]    @ 3.792 dur=0.033333
+[LINK] transfer fc5_b3->fc5_b3_lora on Chip0/Link[0] @ 3.792 ms, dur=0.000512 ms
+[LINK] transfer fc5_b3_loraB->fc5_b3_lora on Chip0/Link[0] @ 3.794 ms, dur=0.000512 ms
+[LINK] transfer fc15_b2->fc5_b3_lora on Chip0/Link[0] @ 3.795 ms, dur=0.002048 ms
+Scheduled fc5_b3_lora on Chip0/PMCA_RED[2]    @ 3.797 dur=0.033333
+[LINK] transfer fc3_b3->fc3_b3_lora on Chip0/Link[0] @ 3.809 ms, dur=0.000512 ms
+[LINK] transfer fc3_b3_loraB->fc3_b3_lora on Chip0/Link[0] @ 3.826 ms, dur=0.000512 ms
+Scheduled fc3_b3_lora on Chip0/PMCA_RED[0]    @ 3.826 dur=0.033333
+[LINK] transfer fc4_b3->fc4_b3_lora on Chip0/Link[0] @ 3.826 ms, dur=0.000512 ms
+[LINK] transfer fc4_b3_loraB->fc4_b3_lora on Chip0/Link[0] @ 3.827 ms, dur=0.000512 ms
+Scheduled fc4_b3_lora on Chip0/PMCA_RED[1]    @ 3.827 dur=0.033333
+[LINK] transfer fc3_b3_lora->atten_b3 on Chip0/Link[0] @ 3.859 ms, dur=0.000512 ms
+[LINK] transfer fc4_b3_lora->atten_b3 on Chip0/Link[0] @ 3.860 ms, dur=0.000512 ms
+[LINK] transfer fc5_b3_lora->atten_b3 on Chip0/Link[0] @ 3.861 ms, dur=0.000512 ms
+Scheduled atten_b3 on Chip0/PMCA_RED[0]    @ 3.861 dur=0.376225
+[LINK] transfer atten_b3->fc6_b3 on Chip0/Link[0] @ 4.238 ms, dur=0.000512 ms
+Scheduled fc6_b3 on Chip0/ACIMTile[3,0]  @ 4.238 dur=0.049664
+[LINK] skip shared-input atten_b3->fc6_b3_loraA.
+Scheduled fc6_b3_loraA on Chip0/PMCA_RED[0]    @ 4.238 dur=0.033333
+[LINK] transfer fc6_b3_loraA->fc6_b3_loraB on Chip0/Link[0] @ 4.272 ms, dur=0.000032 ms
+Scheduled fc6_b3_loraB on Chip0/PMCA_RED[0]    @ 4.272 dur=0.033333
+[LINK] transfer fc6_b3->fc6_b3_lora on Chip0/Link[0] @ 4.288 ms, dur=0.000512 ms
+[LINK] transfer fc6_b3_loraB->fc6_b3_lora on Chip0/Link[0] @ 4.305 ms, dur=0.000512 ms
+Scheduled fc6_b3_lora on Chip0/PMCA_RED[0]    @ 4.305 dur=0.033333
+[PPU Residual] Processing residual1_b3
+[LINK] transfer fc6_b3_lora->residual1_b3 on Chip0/Link[0] @ 4.339 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b3->residual1_b3 on Chip0/ACIMTile[15,0]
+Scheduled residual residual1_b3 on Chip0/ACIMTile[15,0] @ 4.339 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b3->fc7_b3 on Chip0/Link[0] @ 4.340 ms, dur=0.000512 ms
+Scheduled fc7_b3 on Chip0/ACIMTile[4,0]  @ 4.341 dur=0.061952
+[LINK] transfer fc7_b3->fc8_b3 on Chip0/Link[0] @ 4.402 ms, dur=0.002048 ms
+Scheduled fc8_b3 on Chip0/ACIMTile[5,0]  @ 4.405 dur=0.049664
+[LINK] skip shared-input residual1_b3->residual2_b3.
+[PPU Residual] Processing residual2_b3
+[LINK] skip ext-tile-acc fc8_b3->residual2_b3 on Chip0/ACIMTile[5,0]
+Scheduled residual residual2_b3 on Chip0/ACIMTile[5,0] @ 4.454 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b3->fc9_b3 on Chip0/Link[0] @ 4.455 ms, dur=0.000512 ms
+Scheduled fc9_b3 on Chip0/ACIMTile[6,0]  @ 4.455 dur=0.061952
+[LINK] transfer fc9_b3->fc10_b3 on Chip0/Link[0] @ 4.517 ms, dur=0.002048 ms
+Scheduled fc10_b3 on Chip0/ACIMTile[7,0]  @ 4.519 dur=0.049664
+[LINK] skip shared-input residual2_b3->residual3_b3.
+[PPU Residual] Processing residual3_b3
+[LINK] skip ext-tile-acc fc10_b3->residual3_b3 on Chip0/ACIMTile[7,0]
+Scheduled residual residual3_b3 on Chip0/ACIMTile[7,0] @ 4.569 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b3->fc11_b3 on Chip0/Link[0] @ 4.570 ms, dur=0.000512 ms
+Scheduled fc11_b3 on Chip0/ACIMTile[8,0]  @ 4.570 dur=0.061952
+[LINK] transfer fc11_b3->fc12_b3 on Chip0/Link[0] @ 4.632 ms, dur=0.002048 ms
+Scheduled fc12_b3 on Chip0/ACIMTile[9,0]  @ 4.634 dur=0.049664
+[LINK] skip shared-input residual3_b3->residual4_b3.
+[PPU Residual] Processing residual4_b3
+[LINK] skip ext-tile-acc fc12_b3->residual4_b3 on Chip0/ACIMTile[9,0]
+Scheduled residual residual4_b3 on Chip0/ACIMTile[9,0] @ 4.684 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b3->fc13_b3 on Chip0/Link[0] @ 4.685 ms, dur=0.000512 ms
+Scheduled fc13_b3 on Chip0/ACIMTile[10,0] @ 4.685 dur=0.061952
+[LINK] transfer fc13_b3->fc14_b3 on Chip0/Link[0] @ 4.747 ms, dur=0.002048 ms
+Scheduled fc14_b3 on Chip0/ACIMTile[11,0] @ 4.749 dur=0.049664
+[LINK] skip shared-input residual4_b3->residual5_b3.
+[PPU Residual] Processing residual5_b3
+[LINK] skip ext-tile-acc fc14_b3->residual5_b3 on Chip0/ACIMTile[11,0]
+Scheduled residual residual5_b3 on Chip0/ACIMTile[11,0] @ 4.799 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b3->fc15_b3 on Chip0/Link[0] @ 4.800 ms, dur=0.000512 ms
+Scheduled fc15_b3 on Chip0/ACIMTile[12,0] @ 4.800 dur=0.061952
+[LINK] transfer fc15_b3->fc1_b4 on Chip0/Link[0] @ 4.862 ms, dur=0.002048 ms
+Scheduled fc1_b4 on Chip0/ACIMTile[0,1]  @ 4.864 dur=0.049664
+[LINK] skip shared-input fc15_b3->fc2_b4.
+Scheduled fc2_b4 on Chip0/ACIMTile[0,1]  @ 4.864 dur=0.049664
+[LINK] skip shared-input fc15_b3->fc5_b4.
+Scheduled fc5_b4 on Chip0/ACIMTile[0,1]  @ 4.864 dur=0.049664
+[LINK] skip shared-input fc15_b3->fc5_b4_loraA.
+Scheduled fc5_b4_loraA on Chip0/PMCA_RED[0]    @ 4.864 dur=0.033333
+[LINK] transfer fc2_b4->fc3_b4 on Chip0/Link[0] @ 4.914 ms, dur=0.000512 ms
+Scheduled fc3_b4 on Chip0/ACIMTile[2,0]  @ 4.914 dur=0.049664
+[LINK] skip shared-input fc2_b4->fc3_b4_loraA.
+Scheduled fc3_b4_loraA on Chip0/PMCA_RED[0]    @ 4.914 dur=0.033333
+[LINK] skip shared-input fc2_b4->fc4_b4.
+Scheduled fc4_b4 on Chip0/ACIMTile[2,0]  @ 4.914 dur=0.049664
+[LINK] skip shared-input fc2_b4->fc4_b4_loraA.
+Scheduled fc4_b4_loraA on Chip0/PMCA_RED[1]    @ 4.914 dur=0.033333
+[LINK] transfer fc5_b4_loraA->fc5_b4_loraB on Chip0/Link[0] @ 4.914 ms, dur=0.000032 ms
+[LINK] transfer fc15_b3->fc5_b4_loraB on Chip0/Link[0] @ 4.915 ms, dur=0.002048 ms
+Scheduled fc5_b4_loraB on Chip0/PMCA_RED[2]    @ 4.917 dur=0.033333
+[LINK] transfer fc3_b4_loraA->fc3_b4_loraB on Chip0/Link[0] @ 4.948 ms, dur=0.000032 ms
+Scheduled fc3_b4_loraB on Chip0/PMCA_RED[0]    @ 4.948 dur=0.033333
+[LINK] transfer fc4_b4_loraA->fc4_b4_loraB on Chip0/Link[0] @ 4.948 ms, dur=0.000032 ms
+Scheduled fc4_b4_loraB on Chip0/PMCA_RED[1]    @ 4.948 dur=0.033333
+[LINK] transfer fc5_b4->fc5_b4_lora on Chip0/Link[0] @ 4.948 ms, dur=0.000512 ms
+[LINK] transfer fc5_b4_loraB->fc5_b4_lora on Chip0/Link[0] @ 4.950 ms, dur=0.000512 ms
+[LINK] transfer fc15_b3->fc5_b4_lora on Chip0/Link[0] @ 4.950 ms, dur=0.002048 ms
+Scheduled fc5_b4_lora on Chip0/PMCA_RED[2]    @ 4.952 dur=0.033333
+[LINK] transfer fc3_b4->fc3_b4_lora on Chip0/Link[0] @ 4.964 ms, dur=0.000512 ms
+[LINK] transfer fc3_b4_loraB->fc3_b4_lora on Chip0/Link[0] @ 4.981 ms, dur=0.000512 ms
+Scheduled fc3_b4_lora on Chip0/PMCA_RED[0]    @ 4.982 dur=0.033333
+[LINK] transfer fc4_b4->fc4_b4_lora on Chip0/Link[0] @ 4.982 ms, dur=0.000512 ms
+[LINK] transfer fc4_b4_loraB->fc4_b4_lora on Chip0/Link[0] @ 4.982 ms, dur=0.000512 ms
+Scheduled fc4_b4_lora on Chip0/PMCA_RED[1]    @ 4.983 dur=0.033333
+[LINK] transfer fc3_b4_lora->atten_b4 on Chip0/Link[0] @ 5.015 ms, dur=0.000512 ms
+[LINK] transfer fc4_b4_lora->atten_b4 on Chip0/Link[0] @ 5.016 ms, dur=0.000512 ms
+[LINK] transfer fc5_b4_lora->atten_b4 on Chip0/Link[0] @ 5.017 ms, dur=0.000512 ms
+Scheduled atten_b4 on Chip0/PMCA_RED[0]    @ 5.017 dur=0.376225
+[LINK] transfer atten_b4->fc6_b4 on Chip0/Link[0] @ 5.393 ms, dur=0.000512 ms
+Scheduled fc6_b4 on Chip0/ACIMTile[3,0]  @ 5.394 dur=0.049664
+[LINK] skip shared-input atten_b4->fc6_b4_loraA.
+Scheduled fc6_b4_loraA on Chip0/PMCA_RED[0]    @ 5.394 dur=0.033333
+[LINK] transfer fc6_b4_loraA->fc6_b4_loraB on Chip0/Link[0] @ 5.427 ms, dur=0.000032 ms
+Scheduled fc6_b4_loraB on Chip0/PMCA_RED[0]    @ 5.427 dur=0.033333
+[LINK] transfer fc6_b4->fc6_b4_lora on Chip0/Link[0] @ 5.443 ms, dur=0.000512 ms
+[LINK] transfer fc6_b4_loraB->fc6_b4_lora on Chip0/Link[0] @ 5.461 ms, dur=0.000512 ms
+Scheduled fc6_b4_lora on Chip0/PMCA_RED[0]    @ 5.461 dur=0.033333
+[PPU Residual] Processing residual1_b4
+[LINK] transfer fc6_b4_lora->residual1_b4 on Chip0/Link[0] @ 5.494 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b4->residual1_b4 on Chip0/ACIMTile[0,1]
+Scheduled residual residual1_b4 on Chip0/ACIMTile[0,1] @ 5.495 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b4->fc7_b4 on Chip0/Link[0] @ 5.496 ms, dur=0.000512 ms
+Scheduled fc7_b4 on Chip0/ACIMTile[1,1]  @ 5.496 dur=0.061952
+[LINK] transfer fc7_b4->fc8_b4 on Chip0/Link[0] @ 5.558 ms, dur=0.002048 ms
+Scheduled fc8_b4 on Chip0/ACIMTile[2,1]  @ 5.560 dur=0.049664
+[LINK] skip shared-input residual1_b4->residual2_b4.
+[PPU Residual] Processing residual2_b4
+[LINK] skip ext-tile-acc fc8_b4->residual2_b4 on Chip0/ACIMTile[2,1]
+Scheduled residual residual2_b4 on Chip0/ACIMTile[2,1] @ 5.610 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b4->fc9_b4 on Chip0/Link[0] @ 5.611 ms, dur=0.000512 ms
+Scheduled fc9_b4 on Chip0/ACIMTile[3,1]  @ 5.611 dur=0.061952
+[LINK] transfer fc9_b4->fc10_b4 on Chip0/Link[0] @ 5.673 ms, dur=0.002048 ms
+Scheduled fc10_b4 on Chip0/ACIMTile[4,1]  @ 5.675 dur=0.049664
+[LINK] skip shared-input residual2_b4->residual3_b4.
+[PPU Residual] Processing residual3_b4
+[LINK] skip ext-tile-acc fc10_b4->residual3_b4 on Chip0/ACIMTile[4,1]
+Scheduled residual residual3_b4 on Chip0/ACIMTile[4,1] @ 5.725 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b4->fc11_b4 on Chip0/Link[0] @ 5.726 ms, dur=0.000512 ms
+Scheduled fc11_b4 on Chip0/ACIMTile[5,1]  @ 5.726 dur=0.061952
+[LINK] transfer fc11_b4->fc12_b4 on Chip0/Link[0] @ 5.788 ms, dur=0.002048 ms
+Scheduled fc12_b4 on Chip0/ACIMTile[6,1]  @ 5.790 dur=0.049664
+[LINK] skip shared-input residual3_b4->residual4_b4.
+[PPU Residual] Processing residual4_b4
+[LINK] skip ext-tile-acc fc12_b4->residual4_b4 on Chip0/ACIMTile[6,1]
+Scheduled residual residual4_b4 on Chip0/ACIMTile[6,1] @ 5.840 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b4->fc13_b4 on Chip0/Link[0] @ 5.840 ms, dur=0.000512 ms
+Scheduled fc13_b4 on Chip0/ACIMTile[7,1]  @ 5.841 dur=0.061952
+[LINK] transfer fc13_b4->fc14_b4 on Chip0/Link[0] @ 5.903 ms, dur=0.002048 ms
+Scheduled fc14_b4 on Chip0/ACIMTile[8,1]  @ 5.905 dur=0.049664
+[LINK] skip shared-input residual4_b4->residual5_b4.
+[PPU Residual] Processing residual5_b4
+[LINK] skip ext-tile-acc fc14_b4->residual5_b4 on Chip0/ACIMTile[8,1]
+Scheduled residual residual5_b4 on Chip0/ACIMTile[8,1] @ 5.955 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b4->fc15_b4 on Chip0/Link[0] @ 5.955 ms, dur=0.000512 ms
+Scheduled fc15_b4 on Chip0/ACIMTile[9,1]  @ 5.956 dur=0.061952
+[LINK] transfer fc15_b4->fc1_b5 on Chip0/Link[0] @ 6.018 ms, dur=0.002048 ms
+Scheduled fc1_b5 on Chip0/ACIMTile[10,1] @ 6.020 dur=0.049664
+[LINK] skip shared-input fc15_b4->fc2_b5.
+Scheduled fc2_b5 on Chip0/ACIMTile[10,1] @ 6.020 dur=0.049664
+[LINK] skip shared-input fc15_b4->fc5_b5.
+Scheduled fc5_b5 on Chip0/ACIMTile[10,1] @ 6.020 dur=0.049664
+[LINK] skip shared-input fc15_b4->fc5_b5_loraA.
+Scheduled fc5_b5_loraA on Chip0/PMCA_RED[0]    @ 6.020 dur=0.033333
+[LINK] transfer fc2_b5->fc3_b5 on Chip0/Link[0] @ 6.070 ms, dur=0.000512 ms
+Scheduled fc3_b5 on Chip0/ACIMTile[2,0]  @ 6.070 dur=0.049664
+[LINK] skip shared-input fc2_b5->fc3_b5_loraA.
+Scheduled fc3_b5_loraA on Chip0/PMCA_RED[0]    @ 6.070 dur=0.033333
+[LINK] skip shared-input fc2_b5->fc4_b5.
+Scheduled fc4_b5 on Chip0/ACIMTile[2,0]  @ 6.070 dur=0.049664
+[LINK] skip shared-input fc2_b5->fc4_b5_loraA.
+Scheduled fc4_b5_loraA on Chip0/PMCA_RED[1]    @ 6.070 dur=0.033333
+[LINK] transfer fc5_b5_loraA->fc5_b5_loraB on Chip0/Link[0] @ 6.070 ms, dur=0.000032 ms
+[LINK] transfer fc15_b4->fc5_b5_loraB on Chip0/Link[0] @ 6.070 ms, dur=0.002048 ms
+Scheduled fc5_b5_loraB on Chip0/PMCA_RED[2]    @ 6.072 dur=0.033333
+[LINK] transfer fc3_b5_loraA->fc3_b5_loraB on Chip0/Link[0] @ 6.103 ms, dur=0.000032 ms
+Scheduled fc3_b5_loraB on Chip0/PMCA_RED[0]    @ 6.103 dur=0.033333
+[LINK] transfer fc4_b5_loraA->fc4_b5_loraB on Chip0/Link[0] @ 6.103 ms, dur=0.000032 ms
+Scheduled fc4_b5_loraB on Chip0/PMCA_RED[1]    @ 6.103 dur=0.033333
+[LINK] transfer fc5_b5->fc5_b5_lora on Chip0/Link[0] @ 6.103 ms, dur=0.000512 ms
+[LINK] transfer fc5_b5_loraB->fc5_b5_lora on Chip0/Link[0] @ 6.106 ms, dur=0.000512 ms
+[LINK] transfer fc15_b4->fc5_b5_lora on Chip0/Link[0] @ 6.106 ms, dur=0.002048 ms
+Scheduled fc5_b5_lora on Chip0/PMCA_RED[2]    @ 6.108 dur=0.033333
+[LINK] transfer fc3_b5->fc3_b5_lora on Chip0/Link[0] @ 6.120 ms, dur=0.000512 ms
+[LINK] transfer fc3_b5_loraB->fc3_b5_lora on Chip0/Link[0] @ 6.137 ms, dur=0.000512 ms
+Scheduled fc3_b5_lora on Chip0/PMCA_RED[0]    @ 6.137 dur=0.033333
+[LINK] transfer fc4_b5->fc4_b5_lora on Chip0/Link[0] @ 6.137 ms, dur=0.000512 ms
+[LINK] transfer fc4_b5_loraB->fc4_b5_lora on Chip0/Link[0] @ 6.138 ms, dur=0.000512 ms
+Scheduled fc4_b5_lora on Chip0/PMCA_RED[1]    @ 6.138 dur=0.033333
+[LINK] transfer fc3_b5_lora->atten_b5 on Chip0/Link[0] @ 6.171 ms, dur=0.000512 ms
+[LINK] transfer fc4_b5_lora->atten_b5 on Chip0/Link[0] @ 6.172 ms, dur=0.000512 ms
+[LINK] transfer fc5_b5_lora->atten_b5 on Chip0/Link[0] @ 6.172 ms, dur=0.000512 ms
+Scheduled atten_b5 on Chip0/PMCA_RED[0]    @ 6.173 dur=0.376225
+[LINK] transfer atten_b5->fc6_b5 on Chip0/Link[0] @ 6.549 ms, dur=0.000512 ms
+Scheduled fc6_b5 on Chip0/ACIMTile[3,0]  @ 6.549 dur=0.049664
+[LINK] skip shared-input atten_b5->fc6_b5_loraA.
+Scheduled fc6_b5_loraA on Chip0/PMCA_RED[0]    @ 6.549 dur=0.033333
+[LINK] transfer fc6_b5_loraA->fc6_b5_loraB on Chip0/Link[0] @ 6.583 ms, dur=0.000032 ms
+Scheduled fc6_b5_loraB on Chip0/PMCA_RED[0]    @ 6.583 dur=0.033333
+[LINK] transfer fc6_b5->fc6_b5_lora on Chip0/Link[0] @ 6.599 ms, dur=0.000512 ms
+[LINK] transfer fc6_b5_loraB->fc6_b5_lora on Chip0/Link[0] @ 6.616 ms, dur=0.000512 ms
+Scheduled fc6_b5_lora on Chip0/PMCA_RED[0]    @ 6.617 dur=0.033333
+[PPU Residual] Processing residual1_b5
+[LINK] transfer fc6_b5_lora->residual1_b5 on Chip0/Link[0] @ 6.650 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b5->residual1_b5 on Chip0/ACIMTile[10,1]
+Scheduled residual residual1_b5 on Chip0/ACIMTile[10,1] @ 6.650 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b5->fc7_b5 on Chip0/Link[0] @ 6.651 ms, dur=0.000512 ms
+Scheduled fc7_b5 on Chip0/ACIMTile[1,1]  @ 6.652 dur=0.061952
+[LINK] transfer fc7_b5->fc8_b5 on Chip0/Link[0] @ 6.714 ms, dur=0.002048 ms
+Scheduled fc8_b5 on Chip0/ACIMTile[2,1]  @ 6.716 dur=0.049664
+[LINK] skip shared-input residual1_b5->residual2_b5.
+[PPU Residual] Processing residual2_b5
+[LINK] skip ext-tile-acc fc8_b5->residual2_b5 on Chip0/ACIMTile[2,1]
+Scheduled residual residual2_b5 on Chip0/ACIMTile[2,1] @ 6.765 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b5->fc9_b5 on Chip0/Link[0] @ 6.766 ms, dur=0.000512 ms
+Scheduled fc9_b5 on Chip0/ACIMTile[3,1]  @ 6.767 dur=0.061952
+[LINK] transfer fc9_b5->fc10_b5 on Chip0/Link[0] @ 6.829 ms, dur=0.002048 ms
+Scheduled fc10_b5 on Chip0/ACIMTile[4,1]  @ 6.831 dur=0.049664
+[LINK] skip shared-input residual2_b5->residual3_b5.
+[PPU Residual] Processing residual3_b5
+[LINK] skip ext-tile-acc fc10_b5->residual3_b5 on Chip0/ACIMTile[4,1]
+Scheduled residual residual3_b5 on Chip0/ACIMTile[4,1] @ 6.880 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b5->fc11_b5 on Chip0/Link[0] @ 6.881 ms, dur=0.000512 ms
+Scheduled fc11_b5 on Chip0/ACIMTile[5,1]  @ 6.882 dur=0.061952
+[LINK] transfer fc11_b5->fc12_b5 on Chip0/Link[0] @ 6.944 ms, dur=0.002048 ms
+Scheduled fc12_b5 on Chip0/ACIMTile[6,1]  @ 6.946 dur=0.049664
+[LINK] skip shared-input residual3_b5->residual4_b5.
+[PPU Residual] Processing residual4_b5
+[LINK] skip ext-tile-acc fc12_b5->residual4_b5 on Chip0/ACIMTile[6,1]
+Scheduled residual residual4_b5 on Chip0/ACIMTile[6,1] @ 6.995 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b5->fc13_b5 on Chip0/Link[0] @ 6.996 ms, dur=0.000512 ms
+Scheduled fc13_b5 on Chip0/ACIMTile[7,1]  @ 6.997 dur=0.061952
+[LINK] transfer fc13_b5->fc14_b5 on Chip0/Link[0] @ 7.059 ms, dur=0.002048 ms
+Scheduled fc14_b5 on Chip0/ACIMTile[8,1]  @ 7.061 dur=0.049664
+[LINK] skip shared-input residual4_b5->residual5_b5.
+[PPU Residual] Processing residual5_b5
+[LINK] skip ext-tile-acc fc14_b5->residual5_b5 on Chip0/ACIMTile[8,1]
+Scheduled residual residual5_b5 on Chip0/ACIMTile[8,1] @ 7.110 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b5->fc15_b5 on Chip0/Link[0] @ 7.111 ms, dur=0.000512 ms
+Scheduled fc15_b5 on Chip0/ACIMTile[9,1]  @ 7.112 dur=0.061952
+[LINK] transfer fc15_b5->fc1_b6 on Chip0/Link[0] @ 7.173 ms, dur=0.002048 ms
+Scheduled fc1_b6 on Chip0/ACIMTile[11,1] @ 7.176 dur=0.049664
+[LINK] skip shared-input fc15_b5->fc2_b6.
+Scheduled fc2_b6 on Chip0/ACIMTile[11,1] @ 7.176 dur=0.049664
+[LINK] skip shared-input fc15_b5->fc5_b6.
+Scheduled fc5_b6 on Chip0/ACIMTile[11,1] @ 7.176 dur=0.049664
+[LINK] skip shared-input fc15_b5->fc5_b6_loraA.
+Scheduled fc5_b6_loraA on Chip0/PMCA_RED[0]    @ 7.176 dur=0.033333
+[LINK] transfer fc2_b6->fc3_b6 on Chip0/Link[0] @ 7.225 ms, dur=0.000512 ms
+Scheduled fc3_b6 on Chip0/ACIMTile[2,0]  @ 7.226 dur=0.049664
+[LINK] skip shared-input fc2_b6->fc3_b6_loraA.
+Scheduled fc3_b6_loraA on Chip0/PMCA_RED[0]    @ 7.226 dur=0.033333
+[LINK] skip shared-input fc2_b6->fc4_b6.
+Scheduled fc4_b6 on Chip0/ACIMTile[2,0]  @ 7.226 dur=0.049664
+[LINK] skip shared-input fc2_b6->fc4_b6_loraA.
+Scheduled fc4_b6_loraA on Chip0/PMCA_RED[1]    @ 7.226 dur=0.033333
+[LINK] transfer fc5_b6_loraA->fc5_b6_loraB on Chip0/Link[0] @ 7.226 ms, dur=0.000032 ms
+[LINK] transfer fc15_b5->fc5_b6_loraB on Chip0/Link[0] @ 7.226 ms, dur=0.002048 ms
+Scheduled fc5_b6_loraB on Chip0/PMCA_RED[2]    @ 7.228 dur=0.033333
+[LINK] transfer fc3_b6_loraA->fc3_b6_loraB on Chip0/Link[0] @ 7.259 ms, dur=0.000032 ms
+Scheduled fc3_b6_loraB on Chip0/PMCA_RED[0]    @ 7.259 dur=0.033333
+[LINK] transfer fc4_b6_loraA->fc4_b6_loraB on Chip0/Link[0] @ 7.259 ms, dur=0.000032 ms
+Scheduled fc4_b6_loraB on Chip0/PMCA_RED[1]    @ 7.259 dur=0.033333
+[LINK] transfer fc5_b6->fc5_b6_lora on Chip0/Link[0] @ 7.259 ms, dur=0.000512 ms
+[LINK] transfer fc5_b6_loraB->fc5_b6_lora on Chip0/Link[0] @ 7.261 ms, dur=0.000512 ms
+[LINK] transfer fc15_b5->fc5_b6_lora on Chip0/Link[0] @ 7.262 ms, dur=0.002048 ms
+Scheduled fc5_b6_lora on Chip0/PMCA_RED[2]    @ 7.264 dur=0.033333
+[LINK] transfer fc3_b6->fc3_b6_lora on Chip0/Link[0] @ 7.275 ms, dur=0.000512 ms
+[LINK] transfer fc3_b6_loraB->fc3_b6_lora on Chip0/Link[0] @ 7.292 ms, dur=0.000512 ms
+Scheduled fc3_b6_lora on Chip0/PMCA_RED[0]    @ 7.293 dur=0.033333
+[LINK] transfer fc4_b6->fc4_b6_lora on Chip0/Link[0] @ 7.293 ms, dur=0.000512 ms
+[LINK] transfer fc4_b6_loraB->fc4_b6_lora on Chip0/Link[0] @ 7.293 ms, dur=0.000512 ms
+Scheduled fc4_b6_lora on Chip0/PMCA_RED[1]    @ 7.294 dur=0.033333
+[LINK] transfer fc3_b6_lora->atten_b6 on Chip0/Link[0] @ 7.326 ms, dur=0.000512 ms
+[LINK] transfer fc4_b6_lora->atten_b6 on Chip0/Link[0] @ 7.327 ms, dur=0.000512 ms
+[LINK] transfer fc5_b6_lora->atten_b6 on Chip0/Link[0] @ 7.328 ms, dur=0.000512 ms
+Scheduled atten_b6 on Chip0/PMCA_RED[0]    @ 7.328 dur=0.376225
+[LINK] transfer atten_b6->fc6_b6 on Chip0/Link[0] @ 7.705 ms, dur=0.000512 ms
+Scheduled fc6_b6 on Chip0/ACIMTile[3,0]  @ 7.705 dur=0.049664
+[LINK] skip shared-input atten_b6->fc6_b6_loraA.
+Scheduled fc6_b6_loraA on Chip0/PMCA_RED[0]    @ 7.705 dur=0.033333
+[LINK] transfer fc6_b6_loraA->fc6_b6_loraB on Chip0/Link[0] @ 7.738 ms, dur=0.000032 ms
+Scheduled fc6_b6_loraB on Chip0/PMCA_RED[0]    @ 7.738 dur=0.033333
+[LINK] transfer fc6_b6->fc6_b6_lora on Chip0/Link[0] @ 7.755 ms, dur=0.000512 ms
+[LINK] transfer fc6_b6_loraB->fc6_b6_lora on Chip0/Link[0] @ 7.772 ms, dur=0.000512 ms
+Scheduled fc6_b6_lora on Chip0/PMCA_RED[0]    @ 7.772 dur=0.033333
+[PPU Residual] Processing residual1_b6
+[LINK] transfer fc6_b6_lora->residual1_b6 on Chip0/Link[0] @ 7.806 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b6->residual1_b6 on Chip0/ACIMTile[11,1]
+Scheduled residual residual1_b6 on Chip0/ACIMTile[11,1] @ 7.806 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b6->fc7_b6 on Chip0/Link[0] @ 7.807 ms, dur=0.000512 ms
+Scheduled fc7_b6 on Chip0/ACIMTile[1,1]  @ 7.807 dur=0.061952
+[LINK] transfer fc7_b6->fc8_b6 on Chip0/Link[0] @ 7.869 ms, dur=0.002048 ms
+Scheduled fc8_b6 on Chip0/ACIMTile[2,1]  @ 7.871 dur=0.049664
+[LINK] skip shared-input residual1_b6->residual2_b6.
+[PPU Residual] Processing residual2_b6
+[LINK] skip ext-tile-acc fc8_b6->residual2_b6 on Chip0/ACIMTile[2,1]
+Scheduled residual residual2_b6 on Chip0/ACIMTile[2,1] @ 7.921 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b6->fc9_b6 on Chip0/Link[0] @ 7.922 ms, dur=0.000512 ms
+Scheduled fc9_b6 on Chip0/ACIMTile[3,1]  @ 7.922 dur=0.061952
+[LINK] transfer fc9_b6->fc10_b6 on Chip0/Link[0] @ 7.984 ms, dur=0.002048 ms
+Scheduled fc10_b6 on Chip0/ACIMTile[4,1]  @ 7.986 dur=0.049664
+[LINK] skip shared-input residual2_b6->residual3_b6.
+[PPU Residual] Processing residual3_b6
+[LINK] skip ext-tile-acc fc10_b6->residual3_b6 on Chip0/ACIMTile[4,1]
+Scheduled residual residual3_b6 on Chip0/ACIMTile[4,1] @ 8.036 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b6->fc11_b6 on Chip0/Link[0] @ 8.037 ms, dur=0.000512 ms
+Scheduled fc11_b6 on Chip0/ACIMTile[5,1]  @ 8.037 dur=0.061952
+[LINK] transfer fc11_b6->fc12_b6 on Chip0/Link[0] @ 8.099 ms, dur=0.002048 ms
+Scheduled fc12_b6 on Chip0/ACIMTile[6,1]  @ 8.101 dur=0.049664
+[LINK] skip shared-input residual3_b6->residual4_b6.
+[PPU Residual] Processing residual4_b6
+[LINK] skip ext-tile-acc fc12_b6->residual4_b6 on Chip0/ACIMTile[6,1]
+Scheduled residual residual4_b6 on Chip0/ACIMTile[6,1] @ 8.151 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b6->fc13_b6 on Chip0/Link[0] @ 8.152 ms, dur=0.000512 ms
+Scheduled fc13_b6 on Chip0/ACIMTile[7,1]  @ 8.152 dur=0.061952
+[LINK] transfer fc13_b6->fc14_b6 on Chip0/Link[0] @ 8.214 ms, dur=0.002048 ms
+Scheduled fc14_b6 on Chip0/ACIMTile[8,1]  @ 8.216 dur=0.049664
+[LINK] skip shared-input residual4_b6->residual5_b6.
+[PPU Residual] Processing residual5_b6
+[LINK] skip ext-tile-acc fc14_b6->residual5_b6 on Chip0/ACIMTile[8,1]
+Scheduled residual residual5_b6 on Chip0/ACIMTile[8,1] @ 8.266 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b6->fc15_b6 on Chip0/Link[0] @ 8.267 ms, dur=0.000512 ms
+Scheduled fc15_b6 on Chip0/ACIMTile[9,1]  @ 8.267 dur=0.061952
+[LINK] transfer fc15_b6->fc1_b7 on Chip0/Link[0] @ 8.329 ms, dur=0.002048 ms
+Scheduled fc1_b7 on Chip0/ACIMTile[12,1] @ 8.331 dur=0.049664
+[LINK] skip shared-input fc15_b6->fc2_b7.
+Scheduled fc2_b7 on Chip0/ACIMTile[12,1] @ 8.331 dur=0.049664
+[LINK] skip shared-input fc15_b6->fc5_b7.
+Scheduled fc5_b7 on Chip0/ACIMTile[12,1] @ 8.331 dur=0.049664
+[LINK] skip shared-input fc15_b6->fc5_b7_loraA.
+Scheduled fc5_b7_loraA on Chip0/PMCA_RED[0]    @ 8.331 dur=0.033333
+[LINK] transfer fc2_b7->fc3_b7 on Chip0/Link[0] @ 8.381 ms, dur=0.000512 ms
+Scheduled fc3_b7 on Chip0/ACIMTile[2,0]  @ 8.381 dur=0.049664
+[LINK] skip shared-input fc2_b7->fc3_b7_loraA.
+Scheduled fc3_b7_loraA on Chip0/PMCA_RED[0]    @ 8.381 dur=0.033333
+[LINK] skip shared-input fc2_b7->fc4_b7.
+Scheduled fc4_b7 on Chip0/ACIMTile[2,0]  @ 8.381 dur=0.049664
+[LINK] skip shared-input fc2_b7->fc4_b7_loraA.
+Scheduled fc4_b7_loraA on Chip0/PMCA_RED[1]    @ 8.381 dur=0.033333
+[LINK] transfer fc5_b7_loraA->fc5_b7_loraB on Chip0/Link[0] @ 8.381 ms, dur=0.000032 ms
+[LINK] transfer fc15_b6->fc5_b7_loraB on Chip0/Link[0] @ 8.381 ms, dur=0.002048 ms
+Scheduled fc5_b7_loraB on Chip0/PMCA_RED[2]    @ 8.383 dur=0.033333
+[LINK] transfer fc3_b7_loraA->fc3_b7_loraB on Chip0/Link[0] @ 8.415 ms, dur=0.000032 ms
+Scheduled fc3_b7_loraB on Chip0/PMCA_RED[0]    @ 8.415 dur=0.033333
+[LINK] transfer fc4_b7_loraA->fc4_b7_loraB on Chip0/Link[0] @ 8.415 ms, dur=0.000032 ms
+Scheduled fc4_b7_loraB on Chip0/PMCA_RED[1]    @ 8.415 dur=0.033333
+[LINK] transfer fc5_b7->fc5_b7_lora on Chip0/Link[0] @ 8.415 ms, dur=0.000512 ms
+[LINK] transfer fc5_b7_loraB->fc5_b7_lora on Chip0/Link[0] @ 8.417 ms, dur=0.000512 ms
+[LINK] transfer fc15_b6->fc5_b7_lora on Chip0/Link[0] @ 8.417 ms, dur=0.002048 ms
+Scheduled fc5_b7_lora on Chip0/PMCA_RED[2]    @ 8.419 dur=0.033333
+[LINK] transfer fc3_b7->fc3_b7_lora on Chip0/Link[0] @ 8.431 ms, dur=0.000512 ms
+[LINK] transfer fc3_b7_loraB->fc3_b7_lora on Chip0/Link[0] @ 8.448 ms, dur=0.000512 ms
+Scheduled fc3_b7_lora on Chip0/PMCA_RED[0]    @ 8.449 dur=0.033333
+[LINK] transfer fc4_b7->fc4_b7_lora on Chip0/Link[0] @ 8.449 ms, dur=0.000512 ms
+[LINK] transfer fc4_b7_loraB->fc4_b7_lora on Chip0/Link[0] @ 8.449 ms, dur=0.000512 ms
+Scheduled fc4_b7_lora on Chip0/PMCA_RED[1]    @ 8.450 dur=0.033333
+[LINK] transfer fc3_b7_lora->atten_b7 on Chip0/Link[0] @ 8.482 ms, dur=0.000512 ms
+[LINK] transfer fc4_b7_lora->atten_b7 on Chip0/Link[0] @ 8.483 ms, dur=0.000512 ms
+[LINK] transfer fc5_b7_lora->atten_b7 on Chip0/Link[0] @ 8.483 ms, dur=0.000512 ms
+Scheduled atten_b7 on Chip0/PMCA_RED[0]    @ 8.484 dur=0.376225
+[LINK] transfer atten_b7->fc6_b7 on Chip0/Link[0] @ 8.860 ms, dur=0.000512 ms
+Scheduled fc6_b7 on Chip0/ACIMTile[3,0]  @ 8.861 dur=0.049664
+[LINK] skip shared-input atten_b7->fc6_b7_loraA.
+Scheduled fc6_b7_loraA on Chip0/PMCA_RED[0]    @ 8.861 dur=0.033333
+[LINK] transfer fc6_b7_loraA->fc6_b7_loraB on Chip0/Link[0] @ 8.894 ms, dur=0.000032 ms
+Scheduled fc6_b7_loraB on Chip0/PMCA_RED[0]    @ 8.894 dur=0.033333
+[LINK] transfer fc6_b7->fc6_b7_lora on Chip0/Link[0] @ 8.910 ms, dur=0.000512 ms
+[LINK] transfer fc6_b7_loraB->fc6_b7_lora on Chip0/Link[0] @ 8.927 ms, dur=0.000512 ms
+Scheduled fc6_b7_lora on Chip0/PMCA_RED[0]    @ 8.928 dur=0.033333
+[PPU Residual] Processing residual1_b7
+[LINK] transfer fc6_b7_lora->residual1_b7 on Chip0/Link[0] @ 8.961 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b7->residual1_b7 on Chip0/ACIMTile[12,1]
+Scheduled residual residual1_b7 on Chip0/ACIMTile[12,1] @ 8.962 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b7->fc7_b7 on Chip0/Link[0] @ 8.962 ms, dur=0.000512 ms
+Scheduled fc7_b7 on Chip0/ACIMTile[1,1]  @ 8.963 dur=0.061952
+[LINK] transfer fc7_b7->fc8_b7 on Chip0/Link[0] @ 9.025 ms, dur=0.002048 ms
+Scheduled fc8_b7 on Chip0/ACIMTile[2,1]  @ 9.027 dur=0.049664
+[LINK] skip shared-input residual1_b7->residual2_b7.
+[PPU Residual] Processing residual2_b7
+[LINK] skip ext-tile-acc fc8_b7->residual2_b7 on Chip0/ACIMTile[2,1]
+Scheduled residual residual2_b7 on Chip0/ACIMTile[2,1] @ 9.077 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b7->fc9_b7 on Chip0/Link[0] @ 9.077 ms, dur=0.000512 ms
+Scheduled fc9_b7 on Chip0/ACIMTile[3,1]  @ 9.078 dur=0.061952
+[LINK] transfer fc9_b7->fc10_b7 on Chip0/Link[0] @ 9.140 ms, dur=0.002048 ms
+Scheduled fc10_b7 on Chip0/ACIMTile[4,1]  @ 9.142 dur=0.049664
+[LINK] skip shared-input residual2_b7->residual3_b7.
+[PPU Residual] Processing residual3_b7
+[LINK] skip ext-tile-acc fc10_b7->residual3_b7 on Chip0/ACIMTile[4,1]
+Scheduled residual residual3_b7 on Chip0/ACIMTile[4,1] @ 9.192 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b7->fc11_b7 on Chip0/Link[0] @ 9.192 ms, dur=0.000512 ms
+Scheduled fc11_b7 on Chip0/ACIMTile[5,1]  @ 9.193 dur=0.061952
+[LINK] transfer fc11_b7->fc12_b7 on Chip0/Link[0] @ 9.255 ms, dur=0.002048 ms
+Scheduled fc12_b7 on Chip0/ACIMTile[6,1]  @ 9.257 dur=0.049664
+[LINK] skip shared-input residual3_b7->residual4_b7.
+[PPU Residual] Processing residual4_b7
+[LINK] skip ext-tile-acc fc12_b7->residual4_b7 on Chip0/ACIMTile[6,1]
+Scheduled residual residual4_b7 on Chip0/ACIMTile[6,1] @ 9.307 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b7->fc13_b7 on Chip0/Link[0] @ 9.307 ms, dur=0.000512 ms
+Scheduled fc13_b7 on Chip0/ACIMTile[7,1]  @ 9.308 dur=0.061952
+[LINK] transfer fc13_b7->fc14_b7 on Chip0/Link[0] @ 9.370 ms, dur=0.002048 ms
+Scheduled fc14_b7 on Chip0/ACIMTile[8,1]  @ 9.372 dur=0.049664
+[LINK] skip shared-input residual4_b7->residual5_b7.
+[PPU Residual] Processing residual5_b7
+[LINK] skip ext-tile-acc fc14_b7->residual5_b7 on Chip0/ACIMTile[8,1]
+Scheduled residual residual5_b7 on Chip0/ACIMTile[8,1] @ 9.421 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b7->fc15_b7 on Chip0/Link[0] @ 9.422 ms, dur=0.000512 ms
+Scheduled fc15_b7 on Chip0/ACIMTile[9,1]  @ 9.423 dur=0.061952
+[LINK] transfer fc15_b7->fc1_b8 on Chip0/Link[0] @ 9.485 ms, dur=0.002048 ms
+Scheduled fc1_b8 on Chip0/ACIMTile[13,1] @ 9.487 dur=0.049664
+[LINK] skip shared-input fc15_b7->fc2_b8.
+Scheduled fc2_b8 on Chip0/ACIMTile[13,1] @ 9.487 dur=0.049664
+[LINK] skip shared-input fc15_b7->fc5_b8.
+Scheduled fc5_b8 on Chip0/ACIMTile[13,1] @ 9.487 dur=0.049664
+[LINK] skip shared-input fc15_b7->fc5_b8_loraA.
+Scheduled fc5_b8_loraA on Chip0/PMCA_RED[0]    @ 9.487 dur=0.033333
+[LINK] transfer fc2_b8->fc3_b8 on Chip0/Link[0] @ 9.536 ms, dur=0.000512 ms
+Scheduled fc3_b8 on Chip0/ACIMTile[14,1] @ 9.537 dur=0.049664
+[LINK] skip shared-input fc2_b8->fc3_b8_loraA.
+Scheduled fc3_b8_loraA on Chip0/PMCA_RED[0]    @ 9.537 dur=0.033333
+[LINK] skip shared-input fc2_b8->fc4_b8.
+Scheduled fc4_b8 on Chip0/ACIMTile[14,1] @ 9.537 dur=0.049664
+[LINK] skip shared-input fc2_b8->fc4_b8_loraA.
+Scheduled fc4_b8_loraA on Chip0/PMCA_RED[1]    @ 9.537 dur=0.033333
+[LINK] transfer fc5_b8_loraA->fc5_b8_loraB on Chip0/Link[0] @ 9.537 ms, dur=0.000032 ms
+[LINK] transfer fc15_b7->fc5_b8_loraB on Chip0/Link[0] @ 9.537 ms, dur=0.002048 ms
+Scheduled fc5_b8_loraB on Chip0/PMCA_RED[2]    @ 9.539 dur=0.033333
+[LINK] transfer fc3_b8_loraA->fc3_b8_loraB on Chip0/Link[0] @ 9.570 ms, dur=0.000032 ms
+Scheduled fc3_b8_loraB on Chip0/PMCA_RED[0]    @ 9.570 dur=0.033333
+[LINK] transfer fc4_b8_loraA->fc4_b8_loraB on Chip0/Link[0] @ 9.570 ms, dur=0.000032 ms
+Scheduled fc4_b8_loraB on Chip0/PMCA_RED[1]    @ 9.570 dur=0.033333
+[LINK] transfer fc5_b8->fc5_b8_lora on Chip0/Link[0] @ 9.570 ms, dur=0.000512 ms
+[LINK] transfer fc5_b8_loraB->fc5_b8_lora on Chip0/Link[0] @ 9.572 ms, dur=0.000512 ms
+[LINK] transfer fc15_b7->fc5_b8_lora on Chip0/Link[0] @ 9.573 ms, dur=0.002048 ms
+Scheduled fc5_b8_lora on Chip0/PMCA_RED[2]    @ 9.575 dur=0.033333
+[LINK] transfer fc3_b8->fc3_b8_lora on Chip0/Link[0] @ 9.587 ms, dur=0.000512 ms
+[LINK] transfer fc3_b8_loraB->fc3_b8_lora on Chip0/Link[0] @ 9.604 ms, dur=0.000512 ms
+Scheduled fc3_b8_lora on Chip0/PMCA_RED[0]    @ 9.604 dur=0.033333
+[LINK] transfer fc4_b8->fc4_b8_lora on Chip0/Link[0] @ 9.604 ms, dur=0.000512 ms
+[LINK] transfer fc4_b8_loraB->fc4_b8_lora on Chip0/Link[0] @ 9.605 ms, dur=0.000512 ms
+Scheduled fc4_b8_lora on Chip0/PMCA_RED[1]    @ 9.605 dur=0.033333
+[LINK] transfer fc3_b8_lora->atten_b8 on Chip0/Link[0] @ 9.637 ms, dur=0.000512 ms
+[LINK] transfer fc4_b8_lora->atten_b8 on Chip0/Link[0] @ 9.639 ms, dur=0.000512 ms
+[LINK] transfer fc5_b8_lora->atten_b8 on Chip0/Link[0] @ 9.639 ms, dur=0.000512 ms
+Scheduled atten_b8 on Chip0/PMCA_RED[0]    @ 9.640 dur=0.376225
+[LINK] transfer atten_b8->fc6_b8 on Chip0/Link[0] @ 10.016 ms, dur=0.000512 ms
+Scheduled fc6_b8 on Chip0/ACIMTile[3,0]  @ 10.016 dur=0.049664
+[LINK] skip shared-input atten_b8->fc6_b8_loraA.
+Scheduled fc6_b8_loraA on Chip0/PMCA_RED[0]    @ 10.016 dur=0.033333
+[LINK] transfer fc6_b8_loraA->fc6_b8_loraB on Chip0/Link[0] @ 10.050 ms, dur=0.000032 ms
+Scheduled fc6_b8_loraB on Chip0/PMCA_RED[0]    @ 10.050 dur=0.033333
+[LINK] transfer fc6_b8->fc6_b8_lora on Chip0/Link[0] @ 10.066 ms, dur=0.000512 ms
+[LINK] transfer fc6_b8_loraB->fc6_b8_lora on Chip0/Link[0] @ 10.083 ms, dur=0.000512 ms
+Scheduled fc6_b8_lora on Chip0/PMCA_RED[0]    @ 10.083 dur=0.033333
+[PPU Residual] Processing residual1_b8
+[LINK] transfer fc6_b8_lora->residual1_b8 on Chip0/Link[0] @ 10.117 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b8->residual1_b8 on Chip0/ACIMTile[13,1]
+Scheduled residual residual1_b8 on Chip0/ACIMTile[13,1] @ 10.117 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b8->fc7_b8 on Chip0/Link[0] @ 10.118 ms, dur=0.000512 ms
+Scheduled fc7_b8 on Chip0/ACIMTile[15,1] @ 10.119 dur=0.061952
+[LINK] transfer fc7_b8->fc8_b8 on Chip0/Link[0] @ 10.181 ms, dur=0.002048 ms
+Scheduled fc8_b8 on Chip0/ACIMTile[0,2]  @ 10.183 dur=0.049664
+[LINK] skip shared-input residual1_b8->residual2_b8.
+[PPU Residual] Processing residual2_b8
+[LINK] skip ext-tile-acc fc8_b8->residual2_b8 on Chip0/ACIMTile[0,2]
+Scheduled residual residual2_b8 on Chip0/ACIMTile[0,2] @ 10.232 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b8->fc9_b8 on Chip0/Link[0] @ 10.233 ms, dur=0.000512 ms
+Scheduled fc9_b8 on Chip0/ACIMTile[1,2]  @ 10.234 dur=0.061952
+[LINK] transfer fc9_b8->fc10_b8 on Chip0/Link[0] @ 10.296 ms, dur=0.002048 ms
+Scheduled fc10_b8 on Chip0/ACIMTile[2,2]  @ 10.298 dur=0.049664
+[LINK] skip shared-input residual2_b8->residual3_b8.
+[PPU Residual] Processing residual3_b8
+[LINK] skip ext-tile-acc fc10_b8->residual3_b8 on Chip0/ACIMTile[2,2]
+Scheduled residual residual3_b8 on Chip0/ACIMTile[2,2] @ 10.347 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b8->fc11_b8 on Chip0/Link[0] @ 10.348 ms, dur=0.000512 ms
+Scheduled fc11_b8 on Chip0/ACIMTile[3,2]  @ 10.348 dur=0.061952
+[LINK] transfer fc11_b8->fc12_b8 on Chip0/Link[0] @ 10.410 ms, dur=0.002048 ms
+Scheduled fc12_b8 on Chip0/ACIMTile[4,2]  @ 10.412 dur=0.049664
+[LINK] skip shared-input residual3_b8->residual4_b8.
+[PPU Residual] Processing residual4_b8
+[LINK] skip ext-tile-acc fc12_b8->residual4_b8 on Chip0/ACIMTile[4,2]
+Scheduled residual residual4_b8 on Chip0/ACIMTile[4,2] @ 10.462 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b8->fc13_b8 on Chip0/Link[0] @ 10.463 ms, dur=0.000512 ms
+Scheduled fc13_b8 on Chip0/ACIMTile[5,2]  @ 10.463 dur=0.061952
+[LINK] transfer fc13_b8->fc14_b8 on Chip0/Link[0] @ 10.525 ms, dur=0.002048 ms
+Scheduled fc14_b8 on Chip0/ACIMTile[6,2]  @ 10.527 dur=0.049664
+[LINK] skip shared-input residual4_b8->residual5_b8.
+[PPU Residual] Processing residual5_b8
+[LINK] skip ext-tile-acc fc14_b8->residual5_b8 on Chip0/ACIMTile[6,2]
+Scheduled residual residual5_b8 on Chip0/ACIMTile[6,2] @ 10.577 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b8->fc15_b8 on Chip0/Link[0] @ 10.578 ms, dur=0.000512 ms
+Scheduled fc15_b8 on Chip0/ACIMTile[7,2]  @ 10.578 dur=0.061952
+[LINK] transfer fc15_b8->fc1_b9 on Chip0/Link[0] @ 10.640 ms, dur=0.002048 ms
+Scheduled fc1_b9 on Chip0/ACIMTile[8,2]  @ 10.642 dur=0.049664
+[LINK] skip shared-input fc15_b8->fc2_b9.
+Scheduled fc2_b9 on Chip0/ACIMTile[8,2]  @ 10.642 dur=0.049664
+[LINK] skip shared-input fc15_b8->fc5_b9.
+Scheduled fc5_b9 on Chip0/ACIMTile[8,2]  @ 10.642 dur=0.049664
+[LINK] skip shared-input fc15_b8->fc5_b9_loraA.
+Scheduled fc5_b9_loraA on Chip0/PMCA_RED[0]    @ 10.642 dur=0.033333
+[LINK] transfer fc2_b9->fc3_b9 on Chip0/Link[0] @ 10.692 ms, dur=0.000512 ms
+Scheduled fc3_b9 on Chip0/ACIMTile[14,1] @ 10.693 dur=0.049664
+[LINK] skip shared-input fc2_b9->fc3_b9_loraA.
+Scheduled fc3_b9_loraA on Chip0/PMCA_RED[0]    @ 10.693 dur=0.033333
+[LINK] skip shared-input fc2_b9->fc4_b9.
+Scheduled fc4_b9 on Chip0/ACIMTile[14,1] @ 10.693 dur=0.049664
+[LINK] skip shared-input fc2_b9->fc4_b9_loraA.
+Scheduled fc4_b9_loraA on Chip0/PMCA_RED[1]    @ 10.693 dur=0.033333
+[LINK] transfer fc5_b9_loraA->fc5_b9_loraB on Chip0/Link[0] @ 10.693 ms, dur=0.000032 ms
+[LINK] transfer fc15_b8->fc5_b9_loraB on Chip0/Link[0] @ 10.693 ms, dur=0.002048 ms
+Scheduled fc5_b9_loraB on Chip0/PMCA_RED[2]    @ 10.695 dur=0.033333
+[LINK] transfer fc3_b9_loraA->fc3_b9_loraB on Chip0/Link[0] @ 10.726 ms, dur=0.000032 ms
+Scheduled fc3_b9_loraB on Chip0/PMCA_RED[0]    @ 10.726 dur=0.033333
+[LINK] transfer fc4_b9_loraA->fc4_b9_loraB on Chip0/Link[0] @ 10.726 ms, dur=0.000032 ms
+Scheduled fc4_b9_loraB on Chip0/PMCA_RED[1]    @ 10.726 dur=0.033333
+[LINK] transfer fc5_b9->fc5_b9_lora on Chip0/Link[0] @ 10.726 ms, dur=0.000512 ms
+[LINK] transfer fc5_b9_loraB->fc5_b9_lora on Chip0/Link[0] @ 10.728 ms, dur=0.000512 ms
+[LINK] transfer fc15_b8->fc5_b9_lora on Chip0/Link[0] @ 10.728 ms, dur=0.002048 ms
+Scheduled fc5_b9_lora on Chip0/PMCA_RED[2]    @ 10.731 dur=0.033333
+[LINK] transfer fc3_b9->fc3_b9_lora on Chip0/Link[0] @ 10.742 ms, dur=0.000512 ms
+[LINK] transfer fc3_b9_loraB->fc3_b9_lora on Chip0/Link[0] @ 10.759 ms, dur=0.000512 ms
+Scheduled fc3_b9_lora on Chip0/PMCA_RED[0]    @ 10.760 dur=0.033333
+[LINK] transfer fc4_b9->fc4_b9_lora on Chip0/Link[0] @ 10.760 ms, dur=0.000512 ms
+[LINK] transfer fc4_b9_loraB->fc4_b9_lora on Chip0/Link[0] @ 10.760 ms, dur=0.000512 ms
+Scheduled fc4_b9_lora on Chip0/PMCA_RED[1]    @ 10.761 dur=0.033333
+[LINK] transfer fc3_b9_lora->atten_b9 on Chip0/Link[0] @ 10.793 ms, dur=0.000512 ms
+[LINK] transfer fc4_b9_lora->atten_b9 on Chip0/Link[0] @ 10.794 ms, dur=0.000512 ms
+[LINK] transfer fc5_b9_lora->atten_b9 on Chip0/Link[0] @ 10.795 ms, dur=0.000512 ms
+Scheduled atten_b9 on Chip0/PMCA_RED[0]    @ 10.795 dur=0.376225
+[LINK] transfer atten_b9->fc6_b9 on Chip0/Link[0] @ 11.171 ms, dur=0.000512 ms
+Scheduled fc6_b9 on Chip0/ACIMTile[3,0]  @ 11.172 dur=0.049664
+[LINK] skip shared-input atten_b9->fc6_b9_loraA.
+Scheduled fc6_b9_loraA on Chip0/PMCA_RED[0]    @ 11.172 dur=0.033333
+[LINK] transfer fc6_b9_loraA->fc6_b9_loraB on Chip0/Link[0] @ 11.205 ms, dur=0.000032 ms
+Scheduled fc6_b9_loraB on Chip0/PMCA_RED[0]    @ 11.205 dur=0.033333
+[LINK] transfer fc6_b9->fc6_b9_lora on Chip0/Link[0] @ 11.222 ms, dur=0.000512 ms
+[LINK] transfer fc6_b9_loraB->fc6_b9_lora on Chip0/Link[0] @ 11.239 ms, dur=0.000512 ms
+Scheduled fc6_b9_lora on Chip0/PMCA_RED[0]    @ 11.239 dur=0.033333
+[PPU Residual] Processing residual1_b9
+[LINK] transfer fc6_b9_lora->residual1_b9 on Chip0/Link[0] @ 11.272 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b9->residual1_b9 on Chip0/ACIMTile[8,2]
+Scheduled residual residual1_b9 on Chip0/ACIMTile[8,2] @ 11.273 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b9->fc7_b9 on Chip0/Link[0] @ 11.274 ms, dur=0.000512 ms
+Scheduled fc7_b9 on Chip0/ACIMTile[15,1] @ 11.274 dur=0.061952
+[LINK] transfer fc7_b9->fc8_b9 on Chip0/Link[0] @ 11.336 ms, dur=0.002048 ms
+Scheduled fc8_b9 on Chip0/ACIMTile[0,2]  @ 11.338 dur=0.049664
+[LINK] skip shared-input residual1_b9->residual2_b9.
+[PPU Residual] Processing residual2_b9
+[LINK] skip ext-tile-acc fc8_b9->residual2_b9 on Chip0/ACIMTile[0,2]
+Scheduled residual residual2_b9 on Chip0/ACIMTile[0,2] @ 11.388 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b9->fc9_b9 on Chip0/Link[0] @ 11.389 ms, dur=0.000512 ms
+Scheduled fc9_b9 on Chip0/ACIMTile[1,2]  @ 11.389 dur=0.061952
+[LINK] transfer fc9_b9->fc10_b9 on Chip0/Link[0] @ 11.451 ms, dur=0.002048 ms
+Scheduled fc10_b9 on Chip0/ACIMTile[2,2]  @ 11.453 dur=0.049664
+[LINK] skip shared-input residual2_b9->residual3_b9.
+[PPU Residual] Processing residual3_b9
+[LINK] skip ext-tile-acc fc10_b9->residual3_b9 on Chip0/ACIMTile[2,2]
+Scheduled residual residual3_b9 on Chip0/ACIMTile[2,2] @ 11.503 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b9->fc11_b9 on Chip0/Link[0] @ 11.504 ms, dur=0.000512 ms
+Scheduled fc11_b9 on Chip0/ACIMTile[3,2]  @ 11.504 dur=0.061952
+[LINK] transfer fc11_b9->fc12_b9 on Chip0/Link[0] @ 11.566 ms, dur=0.002048 ms
+Scheduled fc12_b9 on Chip0/ACIMTile[4,2]  @ 11.568 dur=0.049664
+[LINK] skip shared-input residual3_b9->residual4_b9.
+[PPU Residual] Processing residual4_b9
+[LINK] skip ext-tile-acc fc12_b9->residual4_b9 on Chip0/ACIMTile[4,2]
+Scheduled residual residual4_b9 on Chip0/ACIMTile[4,2] @ 11.618 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b9->fc13_b9 on Chip0/Link[0] @ 11.619 ms, dur=0.000512 ms
+Scheduled fc13_b9 on Chip0/ACIMTile[5,2]  @ 11.619 dur=0.061952
+[LINK] transfer fc13_b9->fc14_b9 on Chip0/Link[0] @ 11.681 ms, dur=0.002048 ms
+Scheduled fc14_b9 on Chip0/ACIMTile[6,2]  @ 11.683 dur=0.049664
+[LINK] skip shared-input residual4_b9->residual5_b9.
+[PPU Residual] Processing residual5_b9
+[LINK] skip ext-tile-acc fc14_b9->residual5_b9 on Chip0/ACIMTile[6,2]
+Scheduled residual residual5_b9 on Chip0/ACIMTile[6,2] @ 11.733 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b9->fc15_b9 on Chip0/Link[0] @ 11.733 ms, dur=0.000512 ms
+Scheduled fc15_b9 on Chip0/ACIMTile[7,2]  @ 11.734 dur=0.061952
+[LINK] transfer fc15_b9->fc1_b10 on Chip0/Link[0] @ 11.796 ms, dur=0.002048 ms
+Scheduled fc1_b10 on Chip0/ACIMTile[9,2]  @ 11.798 dur=0.049664
+[LINK] skip shared-input fc15_b9->fc2_b10.
+Scheduled fc2_b10 on Chip0/ACIMTile[9,2]  @ 11.798 dur=0.049664
+[LINK] skip shared-input fc15_b9->fc5_b10.
+Scheduled fc5_b10 on Chip0/ACIMTile[9,2]  @ 11.798 dur=0.049664
+[LINK] skip shared-input fc15_b9->fc5_b10_loraA.
+Scheduled fc5_b10_loraA on Chip0/PMCA_RED[0]    @ 11.798 dur=0.033333
+[LINK] transfer fc2_b10->fc3_b10 on Chip0/Link[0] @ 11.848 ms, dur=0.000512 ms
+Scheduled fc3_b10 on Chip0/ACIMTile[14,1] @ 11.848 dur=0.049664
+[LINK] skip shared-input fc2_b10->fc3_b10_loraA.
+Scheduled fc3_b10_loraA on Chip0/PMCA_RED[0]    @ 11.848 dur=0.033333
+[LINK] skip shared-input fc2_b10->fc4_b10.
+Scheduled fc4_b10 on Chip0/ACIMTile[14,1] @ 11.848 dur=0.049664
+[LINK] skip shared-input fc2_b10->fc4_b10_loraA.
+Scheduled fc4_b10_loraA on Chip0/PMCA_RED[1]    @ 11.848 dur=0.033333
+[LINK] transfer fc5_b10_loraA->fc5_b10_loraB on Chip0/Link[0] @ 11.848 ms, dur=0.000032 ms
+[LINK] transfer fc15_b9->fc5_b10_loraB on Chip0/Link[0] @ 11.848 ms, dur=0.002048 ms
+Scheduled fc5_b10_loraB on Chip0/PMCA_RED[2]    @ 11.850 dur=0.033333
+[LINK] transfer fc3_b10_loraA->fc3_b10_loraB on Chip0/Link[0] @ 11.882 ms, dur=0.000032 ms
+Scheduled fc3_b10_loraB on Chip0/PMCA_RED[0]    @ 11.882 dur=0.033333
+[LINK] transfer fc4_b10_loraA->fc4_b10_loraB on Chip0/Link[0] @ 11.882 ms, dur=0.000032 ms
+Scheduled fc4_b10_loraB on Chip0/PMCA_RED[1]    @ 11.882 dur=0.033333
+[LINK] transfer fc5_b10->fc5_b10_lora on Chip0/Link[0] @ 11.882 ms, dur=0.000512 ms
+[LINK] transfer fc5_b10_loraB->fc5_b10_lora on Chip0/Link[0] @ 11.884 ms, dur=0.000512 ms
+[LINK] transfer fc15_b9->fc5_b10_lora on Chip0/Link[0] @ 11.884 ms, dur=0.002048 ms
+Scheduled fc5_b10_lora on Chip0/PMCA_RED[2]    @ 11.886 dur=0.033333
+[LINK] transfer fc3_b10->fc3_b10_lora on Chip0/Link[0] @ 11.898 ms, dur=0.000512 ms
+[LINK] transfer fc3_b10_loraB->fc3_b10_lora on Chip0/Link[0] @ 11.915 ms, dur=0.000512 ms
+Scheduled fc3_b10_lora on Chip0/PMCA_RED[0]    @ 11.915 dur=0.033333
+[LINK] transfer fc4_b10->fc4_b10_lora on Chip0/Link[0] @ 11.915 ms, dur=0.000512 ms
+[LINK] transfer fc4_b10_loraB->fc4_b10_lora on Chip0/Link[0] @ 11.916 ms, dur=0.000512 ms
+Scheduled fc4_b10_lora on Chip0/PMCA_RED[1]    @ 11.916 dur=0.033333
+[LINK] transfer fc3_b10_lora->atten_b10 on Chip0/Link[0] @ 11.949 ms, dur=0.000512 ms
+[LINK] transfer fc4_b10_lora->atten_b10 on Chip0/Link[0] @ 11.950 ms, dur=0.000512 ms
+[LINK] transfer fc5_b10_lora->atten_b10 on Chip0/Link[0] @ 11.950 ms, dur=0.000512 ms
+Scheduled atten_b10 on Chip0/PMCA_RED[0]    @ 11.951 dur=0.376225
+[LINK] transfer atten_b10->fc6_b10 on Chip0/Link[0] @ 12.327 ms, dur=0.000512 ms
+Scheduled fc6_b10 on Chip0/ACIMTile[3,0]  @ 12.328 dur=0.049664
+[LINK] skip shared-input atten_b10->fc6_b10_loraA.
+Scheduled fc6_b10_loraA on Chip0/PMCA_RED[0]    @ 12.328 dur=0.033333
+[LINK] transfer fc6_b10_loraA->fc6_b10_loraB on Chip0/Link[0] @ 12.361 ms, dur=0.000032 ms
+Scheduled fc6_b10_loraB on Chip0/PMCA_RED[0]    @ 12.361 dur=0.033333
+[LINK] transfer fc6_b10->fc6_b10_lora on Chip0/Link[0] @ 12.377 ms, dur=0.000512 ms
+[LINK] transfer fc6_b10_loraB->fc6_b10_lora on Chip0/Link[0] @ 12.394 ms, dur=0.000512 ms
+Scheduled fc6_b10_lora on Chip0/PMCA_RED[0]    @ 12.395 dur=0.033333
+[PPU Residual] Processing residual1_b10
+[LINK] transfer fc6_b10_lora->residual1_b10 on Chip0/Link[0] @ 12.428 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b10->residual1_b10 on Chip0/ACIMTile[9,2]
+Scheduled residual residual1_b10 on Chip0/ACIMTile[9,2] @ 12.429 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b10->fc7_b10 on Chip0/Link[0] @ 12.429 ms, dur=0.000512 ms
+Scheduled fc7_b10 on Chip0/ACIMTile[15,1] @ 12.430 dur=0.061952
+[LINK] transfer fc7_b10->fc8_b10 on Chip0/Link[0] @ 12.492 ms, dur=0.002048 ms
+Scheduled fc8_b10 on Chip0/ACIMTile[0,2]  @ 12.494 dur=0.049664
+[LINK] skip shared-input residual1_b10->residual2_b10.
+[PPU Residual] Processing residual2_b10
+[LINK] skip ext-tile-acc fc8_b10->residual2_b10 on Chip0/ACIMTile[0,2]
+Scheduled residual residual2_b10 on Chip0/ACIMTile[0,2] @ 12.544 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b10->fc9_b10 on Chip0/Link[0] @ 12.544 ms, dur=0.000512 ms
+Scheduled fc9_b10 on Chip0/ACIMTile[1,2]  @ 12.545 dur=0.061952
+[LINK] transfer fc9_b10->fc10_b10 on Chip0/Link[0] @ 12.607 ms, dur=0.002048 ms
+Scheduled fc10_b10 on Chip0/ACIMTile[2,2]  @ 12.609 dur=0.049664
+[LINK] skip shared-input residual2_b10->residual3_b10.
+[PPU Residual] Processing residual3_b10
+[LINK] skip ext-tile-acc fc10_b10->residual3_b10 on Chip0/ACIMTile[2,2]
+Scheduled residual residual3_b10 on Chip0/ACIMTile[2,2] @ 12.658 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b10->fc11_b10 on Chip0/Link[0] @ 12.659 ms, dur=0.000512 ms
+Scheduled fc11_b10 on Chip0/ACIMTile[3,2]  @ 12.660 dur=0.061952
+[LINK] transfer fc11_b10->fc12_b10 on Chip0/Link[0] @ 12.722 ms, dur=0.002048 ms
+Scheduled fc12_b10 on Chip0/ACIMTile[4,2]  @ 12.724 dur=0.049664
+[LINK] skip shared-input residual3_b10->residual4_b10.
+[PPU Residual] Processing residual4_b10
+[LINK] skip ext-tile-acc fc12_b10->residual4_b10 on Chip0/ACIMTile[4,2]
+Scheduled residual residual4_b10 on Chip0/ACIMTile[4,2] @ 12.773 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b10->fc13_b10 on Chip0/Link[0] @ 12.774 ms, dur=0.000512 ms
+Scheduled fc13_b10 on Chip0/ACIMTile[5,2]  @ 12.775 dur=0.061952
+[LINK] transfer fc13_b10->fc14_b10 on Chip0/Link[0] @ 12.837 ms, dur=0.002048 ms
+Scheduled fc14_b10 on Chip0/ACIMTile[6,2]  @ 12.839 dur=0.049664
+[LINK] skip shared-input residual4_b10->residual5_b10.
+[PPU Residual] Processing residual5_b10
+[LINK] skip ext-tile-acc fc14_b10->residual5_b10 on Chip0/ACIMTile[6,2]
+Scheduled residual residual5_b10 on Chip0/ACIMTile[6,2] @ 12.888 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b10->fc15_b10 on Chip0/Link[0] @ 12.889 ms, dur=0.000512 ms
+Scheduled fc15_b10 on Chip0/ACIMTile[7,2]  @ 12.890 dur=0.061952
+[LINK] transfer fc15_b10->fc1_b11 on Chip0/Link[0] @ 12.952 ms, dur=0.002048 ms
+Scheduled fc1_b11 on Chip0/ACIMTile[10,2] @ 12.954 dur=0.049664
+[LINK] skip shared-input fc15_b10->fc2_b11.
+Scheduled fc2_b11 on Chip0/ACIMTile[10,2] @ 12.954 dur=0.049664
+[LINK] skip shared-input fc15_b10->fc5_b11.
+Scheduled fc5_b11 on Chip0/ACIMTile[10,2] @ 12.954 dur=0.049664
+[LINK] skip shared-input fc15_b10->fc5_b11_loraA.
+Scheduled fc5_b11_loraA on Chip0/PMCA_RED[0]    @ 12.954 dur=0.033333
+[LINK] transfer fc2_b11->fc3_b11 on Chip0/Link[0] @ 13.003 ms, dur=0.000512 ms
+Scheduled fc3_b11 on Chip0/ACIMTile[14,1] @ 13.004 dur=0.049664
+[LINK] skip shared-input fc2_b11->fc3_b11_loraA.
+Scheduled fc3_b11_loraA on Chip0/PMCA_RED[0]    @ 13.004 dur=0.033333
+[LINK] skip shared-input fc2_b11->fc4_b11.
+Scheduled fc4_b11 on Chip0/ACIMTile[14,1] @ 13.004 dur=0.049664
+[LINK] skip shared-input fc2_b11->fc4_b11_loraA.
+Scheduled fc4_b11_loraA on Chip0/PMCA_RED[1]    @ 13.004 dur=0.033333
+[LINK] transfer fc5_b11_loraA->fc5_b11_loraB on Chip0/Link[0] @ 13.004 ms, dur=0.000032 ms
+[LINK] transfer fc15_b10->fc5_b11_loraB on Chip0/Link[0] @ 13.004 ms, dur=0.002048 ms
+Scheduled fc5_b11_loraB on Chip0/PMCA_RED[2]    @ 13.006 dur=0.033333
+[LINK] transfer fc3_b11_loraA->fc3_b11_loraB on Chip0/Link[0] @ 13.037 ms, dur=0.000032 ms
+Scheduled fc3_b11_loraB on Chip0/PMCA_RED[0]    @ 13.037 dur=0.033333
+[LINK] transfer fc4_b11_loraA->fc4_b11_loraB on Chip0/Link[0] @ 13.037 ms, dur=0.000032 ms
+Scheduled fc4_b11_loraB on Chip0/PMCA_RED[1]    @ 13.037 dur=0.033333
+[LINK] transfer fc5_b11->fc5_b11_lora on Chip0/Link[0] @ 13.037 ms, dur=0.000512 ms
+[LINK] transfer fc5_b11_loraB->fc5_b11_lora on Chip0/Link[0] @ 13.039 ms, dur=0.000512 ms
+[LINK] transfer fc15_b10->fc5_b11_lora on Chip0/Link[0] @ 13.040 ms, dur=0.002048 ms
+Scheduled fc5_b11_lora on Chip0/PMCA_RED[2]    @ 13.042 dur=0.033333
+[LINK] transfer fc3_b11->fc3_b11_lora on Chip0/Link[0] @ 13.053 ms, dur=0.000512 ms
+[LINK] transfer fc3_b11_loraB->fc3_b11_lora on Chip0/Link[0] @ 13.070 ms, dur=0.000512 ms
+Scheduled fc3_b11_lora on Chip0/PMCA_RED[0]    @ 13.071 dur=0.033333
+[LINK] transfer fc4_b11->fc4_b11_lora on Chip0/Link[0] @ 13.071 ms, dur=0.000512 ms
+[LINK] transfer fc4_b11_loraB->fc4_b11_lora on Chip0/Link[0] @ 13.072 ms, dur=0.000512 ms
+Scheduled fc4_b11_lora on Chip0/PMCA_RED[1]    @ 13.072 dur=0.033333
+[LINK] transfer fc3_b11_lora->atten_b11 on Chip0/Link[0] @ 13.104 ms, dur=0.000512 ms
+[LINK] transfer fc4_b11_lora->atten_b11 on Chip0/Link[0] @ 13.105 ms, dur=0.000512 ms
+[LINK] transfer fc5_b11_lora->atten_b11 on Chip0/Link[0] @ 13.106 ms, dur=0.000512 ms
+Scheduled atten_b11 on Chip0/PMCA_RED[0]    @ 13.106 dur=0.376225
+[LINK] transfer atten_b11->fc6_b11 on Chip0/Link[0] @ 13.483 ms, dur=0.000512 ms
+Scheduled fc6_b11 on Chip0/ACIMTile[3,0]  @ 13.483 dur=0.049664
+[LINK] skip shared-input atten_b11->fc6_b11_loraA.
+Scheduled fc6_b11_loraA on Chip0/PMCA_RED[0]    @ 13.483 dur=0.033333
+[LINK] transfer fc6_b11_loraA->fc6_b11_loraB on Chip0/Link[0] @ 13.516 ms, dur=0.000032 ms
+Scheduled fc6_b11_loraB on Chip0/PMCA_RED[0]    @ 13.516 dur=0.033333
+[LINK] transfer fc6_b11->fc6_b11_lora on Chip0/Link[0] @ 13.533 ms, dur=0.000512 ms
+[LINK] transfer fc6_b11_loraB->fc6_b11_lora on Chip0/Link[0] @ 13.550 ms, dur=0.000512 ms
+Scheduled fc6_b11_lora on Chip0/PMCA_RED[0]    @ 13.550 dur=0.033333
+[PPU Residual] Processing residual1_b11
+[LINK] transfer fc6_b11_lora->residual1_b11 on Chip0/Link[0] @ 13.584 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b11->residual1_b11 on Chip0/ACIMTile[10,2]
+Scheduled residual residual1_b11 on Chip0/ACIMTile[10,2] @ 13.584 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b11->fc7_b11 on Chip0/Link[0] @ 13.585 ms, dur=0.000512 ms
+Scheduled fc7_b11 on Chip0/ACIMTile[15,1] @ 13.585 dur=0.061952
+[LINK] transfer fc7_b11->fc8_b11 on Chip0/Link[0] @ 13.647 ms, dur=0.002048 ms
+Scheduled fc8_b11 on Chip0/ACIMTile[0,2]  @ 13.649 dur=0.049664
+[LINK] skip shared-input residual1_b11->residual2_b11.
+[PPU Residual] Processing residual2_b11
+[LINK] skip ext-tile-acc fc8_b11->residual2_b11 on Chip0/ACIMTile[0,2]
+Scheduled residual residual2_b11 on Chip0/ACIMTile[0,2] @ 13.699 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b11->fc9_b11 on Chip0/Link[0] @ 13.700 ms, dur=0.000512 ms
+Scheduled fc9_b11 on Chip0/ACIMTile[1,2]  @ 13.700 dur=0.061952
+[LINK] transfer fc9_b11->fc10_b11 on Chip0/Link[0] @ 13.762 ms, dur=0.002048 ms
+Scheduled fc10_b11 on Chip0/ACIMTile[2,2]  @ 13.764 dur=0.049664
+[LINK] skip shared-input residual2_b11->residual3_b11.
+[PPU Residual] Processing residual3_b11
+[LINK] skip ext-tile-acc fc10_b11->residual3_b11 on Chip0/ACIMTile[2,2]
+Scheduled residual residual3_b11 on Chip0/ACIMTile[2,2] @ 13.814 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b11->fc11_b11 on Chip0/Link[0] @ 13.815 ms, dur=0.000512 ms
+Scheduled fc11_b11 on Chip0/ACIMTile[3,2]  @ 13.815 dur=0.061952
+[LINK] transfer fc11_b11->fc12_b11 on Chip0/Link[0] @ 13.877 ms, dur=0.002048 ms
+Scheduled fc12_b11 on Chip0/ACIMTile[4,2]  @ 13.879 dur=0.049664
+[LINK] skip shared-input residual3_b11->residual4_b11.
+[PPU Residual] Processing residual4_b11
+[LINK] skip ext-tile-acc fc12_b11->residual4_b11 on Chip0/ACIMTile[4,2]
+Scheduled residual residual4_b11 on Chip0/ACIMTile[4,2] @ 13.929 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b11->fc13_b11 on Chip0/Link[0] @ 13.930 ms, dur=0.000512 ms
+Scheduled fc13_b11 on Chip0/ACIMTile[5,2]  @ 13.930 dur=0.061952
+[LINK] transfer fc13_b11->fc14_b11 on Chip0/Link[0] @ 13.992 ms, dur=0.002048 ms
+Scheduled fc14_b11 on Chip0/ACIMTile[6,2]  @ 13.994 dur=0.049664
+[LINK] skip shared-input residual4_b11->residual5_b11.
+[PPU Residual] Processing residual5_b11
+[LINK] skip ext-tile-acc fc14_b11->residual5_b11 on Chip0/ACIMTile[6,2]
+Scheduled residual residual5_b11 on Chip0/ACIMTile[6,2] @ 14.044 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b11->fc15_b11 on Chip0/Link[0] @ 14.045 ms, dur=0.000512 ms
+Scheduled fc15_b11 on Chip0/ACIMTile[7,2]  @ 14.045 dur=0.061952
+[LINK] transfer fc15_b11->fc1_b12 on Chip0/Link[0] @ 14.107 ms, dur=0.002048 ms
+Scheduled fc1_b12 on Chip0/ACIMTile[11,2] @ 14.109 dur=0.049664
+[LINK] skip shared-input fc15_b11->fc2_b12.
+Scheduled fc2_b12 on Chip0/ACIMTile[11,2] @ 14.109 dur=0.049664
+[LINK] skip shared-input fc15_b11->fc5_b12.
+Scheduled fc5_b12 on Chip0/ACIMTile[11,2] @ 14.109 dur=0.049664
+[LINK] skip shared-input fc15_b11->fc5_b12_loraA.
+Scheduled fc5_b12_loraA on Chip0/PMCA_RED[0]    @ 14.109 dur=0.033333
+[LINK] transfer fc2_b12->fc3_b12 on Chip0/Link[0] @ 14.159 ms, dur=0.000512 ms
+Scheduled fc3_b12 on Chip0/ACIMTile[14,1] @ 14.159 dur=0.049664
+[LINK] skip shared-input fc2_b12->fc3_b12_loraA.
+Scheduled fc3_b12_loraA on Chip0/PMCA_RED[0]    @ 14.159 dur=0.033333
+[LINK] skip shared-input fc2_b12->fc4_b12.
+Scheduled fc4_b12 on Chip0/ACIMTile[14,1] @ 14.159 dur=0.049664
+[LINK] skip shared-input fc2_b12->fc4_b12_loraA.
+Scheduled fc4_b12_loraA on Chip0/PMCA_RED[1]    @ 14.159 dur=0.033333
+[LINK] transfer fc5_b12_loraA->fc5_b12_loraB on Chip0/Link[0] @ 14.159 ms, dur=0.000032 ms
+[LINK] transfer fc15_b11->fc5_b12_loraB on Chip0/Link[0] @ 14.159 ms, dur=0.002048 ms
+Scheduled fc5_b12_loraB on Chip0/PMCA_RED[2]    @ 14.161 dur=0.033333
+[LINK] transfer fc3_b12_loraA->fc3_b12_loraB on Chip0/Link[0] @ 14.193 ms, dur=0.000032 ms
+Scheduled fc3_b12_loraB on Chip0/PMCA_RED[0]    @ 14.193 dur=0.033333
+[LINK] transfer fc4_b12_loraA->fc4_b12_loraB on Chip0/Link[0] @ 14.193 ms, dur=0.000032 ms
+Scheduled fc4_b12_loraB on Chip0/PMCA_RED[1]    @ 14.193 dur=0.033333
+[LINK] transfer fc5_b12->fc5_b12_lora on Chip0/Link[0] @ 14.193 ms, dur=0.000512 ms
+[LINK] transfer fc5_b12_loraB->fc5_b12_lora on Chip0/Link[0] @ 14.195 ms, dur=0.000512 ms
+[LINK] transfer fc15_b11->fc5_b12_lora on Chip0/Link[0] @ 14.195 ms, dur=0.002048 ms
+Scheduled fc5_b12_lora on Chip0/PMCA_RED[2]    @ 14.197 dur=0.033333
+[LINK] transfer fc3_b12->fc3_b12_lora on Chip0/Link[0] @ 14.209 ms, dur=0.000512 ms
+[LINK] transfer fc3_b12_loraB->fc3_b12_lora on Chip0/Link[0] @ 14.226 ms, dur=0.000512 ms
+Scheduled fc3_b12_lora on Chip0/PMCA_RED[0]    @ 14.227 dur=0.033333
+[LINK] transfer fc4_b12->fc4_b12_lora on Chip0/Link[0] @ 14.227 ms, dur=0.000512 ms
+[LINK] transfer fc4_b12_loraB->fc4_b12_lora on Chip0/Link[0] @ 14.227 ms, dur=0.000512 ms
+Scheduled fc4_b12_lora on Chip0/PMCA_RED[1]    @ 14.228 dur=0.033333
+[LINK] transfer fc3_b12_lora->atten_b12 on Chip0/Link[0] @ 14.260 ms, dur=0.000512 ms
+[LINK] transfer fc4_b12_lora->atten_b12 on Chip0/Link[0] @ 14.261 ms, dur=0.000512 ms
+[LINK] transfer fc5_b12_lora->atten_b12 on Chip0/Link[0] @ 14.261 ms, dur=0.000512 ms
+Scheduled atten_b12 on Chip0/PMCA_RED[0]    @ 14.262 dur=0.376225
+[LINK] transfer atten_b12->fc6_b12 on Chip0/Link[0] @ 14.638 ms, dur=0.000512 ms
+Scheduled fc6_b12 on Chip0/ACIMTile[3,0]  @ 14.639 dur=0.049664
+[LINK] skip shared-input atten_b12->fc6_b12_loraA.
+Scheduled fc6_b12_loraA on Chip0/PMCA_RED[0]    @ 14.639 dur=0.033333
+[LINK] transfer fc6_b12_loraA->fc6_b12_loraB on Chip0/Link[0] @ 14.672 ms, dur=0.000032 ms
+Scheduled fc6_b12_loraB on Chip0/PMCA_RED[0]    @ 14.672 dur=0.033333
+[LINK] transfer fc6_b12->fc6_b12_lora on Chip0/Link[0] @ 14.688 ms, dur=0.000512 ms
+[LINK] transfer fc6_b12_loraB->fc6_b12_lora on Chip0/Link[0] @ 14.705 ms, dur=0.000512 ms
+Scheduled fc6_b12_lora on Chip0/PMCA_RED[0]    @ 14.706 dur=0.033333
+[PPU Residual] Processing residual1_b12
+[LINK] transfer fc6_b12_lora->residual1_b12 on Chip0/Link[0] @ 14.739 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b12->residual1_b12 on Chip0/ACIMTile[11,2]
+Scheduled residual residual1_b12 on Chip0/ACIMTile[11,2] @ 14.740 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b12->fc7_b12 on Chip0/Link[0] @ 14.741 ms, dur=0.000512 ms
+Scheduled fc7_b12 on Chip0/ACIMTile[12,2] @ 14.741 dur=0.061952
+[LINK] transfer fc7_b12->fc8_b12 on Chip0/Link[0] @ 14.803 ms, dur=0.002048 ms
+Scheduled fc8_b12 on Chip0/ACIMTile[13,2] @ 14.805 dur=0.049664
+[LINK] skip shared-input residual1_b12->residual2_b12.
+[PPU Residual] Processing residual2_b12
+[LINK] skip ext-tile-acc fc8_b12->residual2_b12 on Chip0/ACIMTile[13,2]
+Scheduled residual residual2_b12 on Chip0/ACIMTile[13,2] @ 14.855 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b12->fc9_b12 on Chip0/Link[0] @ 14.856 ms, dur=0.000512 ms
+Scheduled fc9_b12 on Chip0/ACIMTile[14,2] @ 14.856 dur=0.061952
+[LINK] transfer fc9_b12->fc10_b12 on Chip0/Link[0] @ 14.918 ms, dur=0.002048 ms
+Scheduled fc10_b12 on Chip0/ACIMTile[15,2] @ 14.920 dur=0.049664
+[LINK] skip shared-input residual2_b12->residual3_b12.
+[PPU Residual] Processing residual3_b12
+[LINK] skip ext-tile-acc fc10_b12->residual3_b12 on Chip0/ACIMTile[15,2]
+Scheduled residual residual3_b12 on Chip0/ACIMTile[15,2] @ 14.970 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b12->fc11_b12 on Chip0/Link[0] @ 14.970 ms, dur=0.000512 ms
+Scheduled fc11_b12 on Chip0/ACIMTile[0,3]  @ 14.971 dur=0.061952
+[LINK] transfer fc11_b12->fc12_b12 on Chip0/Link[0] @ 15.033 ms, dur=0.002048 ms
+Scheduled fc12_b12 on Chip0/ACIMTile[1,3]  @ 15.035 dur=0.049664
+[LINK] skip shared-input residual3_b12->residual4_b12.
+[PPU Residual] Processing residual4_b12
+[LINK] skip ext-tile-acc fc12_b12->residual4_b12 on Chip0/ACIMTile[1,3]
+Scheduled residual residual4_b12 on Chip0/ACIMTile[1,3] @ 15.085 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b12->fc13_b12 on Chip0/Link[0] @ 15.085 ms, dur=0.000512 ms
+Scheduled fc13_b12 on Chip0/ACIMTile[2,3]  @ 15.086 dur=0.061952
+[LINK] transfer fc13_b12->fc14_b12 on Chip0/Link[0] @ 15.148 ms, dur=0.002048 ms
+Scheduled fc14_b12 on Chip0/ACIMTile[3,3]  @ 15.150 dur=0.049664
+[LINK] skip shared-input residual4_b12->residual5_b12.
+[PPU Residual] Processing residual5_b12
+[LINK] skip ext-tile-acc fc14_b12->residual5_b12 on Chip0/ACIMTile[3,3]
+Scheduled residual residual5_b12 on Chip0/ACIMTile[3,3] @ 15.200 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b12->fc15_b12 on Chip0/Link[0] @ 15.200 ms, dur=0.000512 ms
+Scheduled fc15_b12 on Chip0/ACIMTile[4,3]  @ 15.201 dur=0.061952
+[LINK] transfer fc15_b12->fc1_b13 on Chip0/Link[0] @ 15.263 ms, dur=0.002048 ms
+Scheduled fc1_b13 on Chip0/ACIMTile[5,3]  @ 15.265 dur=0.049664
+[LINK] skip shared-input fc15_b12->fc2_b13.
+Scheduled fc2_b13 on Chip0/ACIMTile[5,3]  @ 15.265 dur=0.049664
+[LINK] skip shared-input fc15_b12->fc5_b13.
+Scheduled fc5_b13 on Chip0/ACIMTile[5,3]  @ 15.265 dur=0.049664
+[LINK] skip shared-input fc15_b12->fc5_b13_loraA.
+Scheduled fc5_b13_loraA on Chip0/PMCA_RED[0]    @ 15.265 dur=0.033333
+[LINK] transfer fc2_b13->fc3_b13 on Chip0/Link[0] @ 15.315 ms, dur=0.000512 ms
+Scheduled fc3_b13 on Chip0/ACIMTile[14,1] @ 15.315 dur=0.049664
+[LINK] skip shared-input fc2_b13->fc3_b13_loraA.
+Scheduled fc3_b13_loraA on Chip0/PMCA_RED[0]    @ 15.315 dur=0.033333
+[LINK] skip shared-input fc2_b13->fc4_b13.
+Scheduled fc4_b13 on Chip0/ACIMTile[14,1] @ 15.315 dur=0.049664
+[LINK] skip shared-input fc2_b13->fc4_b13_loraA.
+Scheduled fc4_b13_loraA on Chip0/PMCA_RED[1]    @ 15.315 dur=0.033333
+[LINK] transfer fc5_b13_loraA->fc5_b13_loraB on Chip0/Link[0] @ 15.315 ms, dur=0.000032 ms
+[LINK] transfer fc15_b12->fc5_b13_loraB on Chip0/Link[0] @ 15.315 ms, dur=0.002048 ms
+Scheduled fc5_b13_loraB on Chip0/PMCA_RED[2]    @ 15.317 dur=0.033333
+[LINK] transfer fc3_b13_loraA->fc3_b13_loraB on Chip0/Link[0] @ 15.348 ms, dur=0.000032 ms
+Scheduled fc3_b13_loraB on Chip0/PMCA_RED[0]    @ 15.348 dur=0.033333
+[LINK] transfer fc4_b13_loraA->fc4_b13_loraB on Chip0/Link[0] @ 15.348 ms, dur=0.000032 ms
+Scheduled fc4_b13_loraB on Chip0/PMCA_RED[1]    @ 15.348 dur=0.033333
+[LINK] transfer fc5_b13->fc5_b13_lora on Chip0/Link[0] @ 15.348 ms, dur=0.000512 ms
+[LINK] transfer fc5_b13_loraB->fc5_b13_lora on Chip0/Link[0] @ 15.350 ms, dur=0.000512 ms
+[LINK] transfer fc15_b12->fc5_b13_lora on Chip0/Link[0] @ 15.351 ms, dur=0.002048 ms
+Scheduled fc5_b13_lora on Chip0/PMCA_RED[2]    @ 15.353 dur=0.033333
+[LINK] transfer fc3_b13->fc3_b13_lora on Chip0/Link[0] @ 15.365 ms, dur=0.000512 ms
+[LINK] transfer fc3_b13_loraB->fc3_b13_lora on Chip0/Link[0] @ 15.382 ms, dur=0.000512 ms
+Scheduled fc3_b13_lora on Chip0/PMCA_RED[0]    @ 15.382 dur=0.033333
+[LINK] transfer fc4_b13->fc4_b13_lora on Chip0/Link[0] @ 15.382 ms, dur=0.000512 ms
+[LINK] transfer fc4_b13_loraB->fc4_b13_lora on Chip0/Link[0] @ 15.383 ms, dur=0.000512 ms
+Scheduled fc4_b13_lora on Chip0/PMCA_RED[1]    @ 15.383 dur=0.033333
+[LINK] transfer fc3_b13_lora->atten_b13 on Chip0/Link[0] @ 15.416 ms, dur=0.000512 ms
+[LINK] transfer fc4_b13_lora->atten_b13 on Chip0/Link[0] @ 15.417 ms, dur=0.000512 ms
+[LINK] transfer fc5_b13_lora->atten_b13 on Chip0/Link[0] @ 15.417 ms, dur=0.000512 ms
+Scheduled atten_b13 on Chip0/PMCA_RED[0]    @ 15.418 dur=0.376225
+[LINK] transfer atten_b13->fc6_b13 on Chip0/Link[0] @ 15.794 ms, dur=0.000512 ms
+Scheduled fc6_b13 on Chip0/ACIMTile[3,0]  @ 15.794 dur=0.049664
+[LINK] skip shared-input atten_b13->fc6_b13_loraA.
+Scheduled fc6_b13_loraA on Chip0/PMCA_RED[0]    @ 15.794 dur=0.033333
+[LINK] transfer fc6_b13_loraA->fc6_b13_loraB on Chip0/Link[0] @ 15.828 ms, dur=0.000032 ms
+Scheduled fc6_b13_loraB on Chip0/PMCA_RED[0]    @ 15.828 dur=0.033333
+[LINK] transfer fc6_b13->fc6_b13_lora on Chip0/Link[0] @ 15.844 ms, dur=0.000512 ms
+[LINK] transfer fc6_b13_loraB->fc6_b13_lora on Chip0/Link[0] @ 15.861 ms, dur=0.000512 ms
+Scheduled fc6_b13_lora on Chip0/PMCA_RED[0]    @ 15.862 dur=0.033333
+[PPU Residual] Processing residual1_b13
+[LINK] transfer fc6_b13_lora->residual1_b13 on Chip0/Link[0] @ 15.895 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b13->residual1_b13 on Chip0/ACIMTile[5,3]
+Scheduled residual residual1_b13 on Chip0/ACIMTile[5,3] @ 15.895 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b13->fc7_b13 on Chip0/Link[0] @ 15.896 ms, dur=0.000512 ms
+Scheduled fc7_b13 on Chip0/ACIMTile[12,2] @ 15.897 dur=0.061952
+[LINK] transfer fc7_b13->fc8_b13 on Chip0/Link[0] @ 15.959 ms, dur=0.002048 ms
+Scheduled fc8_b13 on Chip0/ACIMTile[13,2] @ 15.961 dur=0.049664
+[LINK] skip shared-input residual1_b13->residual2_b13.
+[PPU Residual] Processing residual2_b13
+[LINK] skip ext-tile-acc fc8_b13->residual2_b13 on Chip0/ACIMTile[13,2]
+Scheduled residual residual2_b13 on Chip0/ACIMTile[13,2] @ 16.010 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b13->fc9_b13 on Chip0/Link[0] @ 16.011 ms, dur=0.000512 ms
+Scheduled fc9_b13 on Chip0/ACIMTile[14,2] @ 16.012 dur=0.061952
+[LINK] transfer fc9_b13->fc10_b13 on Chip0/Link[0] @ 16.074 ms, dur=0.002048 ms
+Scheduled fc10_b13 on Chip0/ACIMTile[15,2] @ 16.076 dur=0.049664
+[LINK] skip shared-input residual2_b13->residual3_b13.
+[PPU Residual] Processing residual3_b13
+[LINK] skip ext-tile-acc fc10_b13->residual3_b13 on Chip0/ACIMTile[15,2]
+Scheduled residual residual3_b13 on Chip0/ACIMTile[15,2] @ 16.125 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b13->fc11_b13 on Chip0/Link[0] @ 16.126 ms, dur=0.000512 ms
+Scheduled fc11_b13 on Chip0/ACIMTile[0,3]  @ 16.127 dur=0.061952
+[LINK] transfer fc11_b13->fc12_b13 on Chip0/Link[0] @ 16.189 ms, dur=0.002048 ms
+Scheduled fc12_b13 on Chip0/ACIMTile[1,3]  @ 16.191 dur=0.049664
+[LINK] skip shared-input residual3_b13->residual4_b13.
+[PPU Residual] Processing residual4_b13
+[LINK] skip ext-tile-acc fc12_b13->residual4_b13 on Chip0/ACIMTile[1,3]
+Scheduled residual residual4_b13 on Chip0/ACIMTile[1,3] @ 16.240 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b13->fc13_b13 on Chip0/Link[0] @ 16.241 ms, dur=0.000512 ms
+Scheduled fc13_b13 on Chip0/ACIMTile[2,3]  @ 16.242 dur=0.061952
+[LINK] transfer fc13_b13->fc14_b13 on Chip0/Link[0] @ 16.303 ms, dur=0.002048 ms
+Scheduled fc14_b13 on Chip0/ACIMTile[3,3]  @ 16.306 dur=0.049664
+[LINK] skip shared-input residual4_b13->residual5_b13.
+[PPU Residual] Processing residual5_b13
+[LINK] skip ext-tile-acc fc14_b13->residual5_b13 on Chip0/ACIMTile[3,3]
+Scheduled residual residual5_b13 on Chip0/ACIMTile[3,3] @ 16.355 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b13->fc15_b13 on Chip0/Link[0] @ 16.356 ms, dur=0.000512 ms
+Scheduled fc15_b13 on Chip0/ACIMTile[4,3]  @ 16.356 dur=0.061952
+[LINK] transfer fc15_b13->fc1_b14 on Chip0/Link[0] @ 16.418 ms, dur=0.002048 ms
+Scheduled fc1_b14 on Chip0/ACIMTile[6,3]  @ 16.420 dur=0.049664
+[LINK] skip shared-input fc15_b13->fc2_b14.
+Scheduled fc2_b14 on Chip0/ACIMTile[6,3]  @ 16.420 dur=0.049664
+[LINK] skip shared-input fc15_b13->fc5_b14.
+Scheduled fc5_b14 on Chip0/ACIMTile[6,3]  @ 16.420 dur=0.049664
+[LINK] skip shared-input fc15_b13->fc5_b14_loraA.
+Scheduled fc5_b14_loraA on Chip0/PMCA_RED[0]    @ 16.420 dur=0.033333
+[LINK] transfer fc2_b14->fc3_b14 on Chip0/Link[0] @ 16.470 ms, dur=0.000512 ms
+Scheduled fc3_b14 on Chip0/ACIMTile[14,1] @ 16.471 dur=0.049664
+[LINK] skip shared-input fc2_b14->fc3_b14_loraA.
+Scheduled fc3_b14_loraA on Chip0/PMCA_RED[0]    @ 16.471 dur=0.033333
+[LINK] skip shared-input fc2_b14->fc4_b14.
+Scheduled fc4_b14 on Chip0/ACIMTile[14,1] @ 16.471 dur=0.049664
+[LINK] skip shared-input fc2_b14->fc4_b14_loraA.
+Scheduled fc4_b14_loraA on Chip0/PMCA_RED[1]    @ 16.471 dur=0.033333
+[LINK] transfer fc5_b14_loraA->fc5_b14_loraB on Chip0/Link[0] @ 16.471 ms, dur=0.000032 ms
+[LINK] transfer fc15_b13->fc5_b14_loraB on Chip0/Link[0] @ 16.471 ms, dur=0.002048 ms
+Scheduled fc5_b14_loraB on Chip0/PMCA_RED[2]    @ 16.473 dur=0.033333
+[LINK] transfer fc3_b14_loraA->fc3_b14_loraB on Chip0/Link[0] @ 16.504 ms, dur=0.000032 ms
+Scheduled fc3_b14_loraB on Chip0/PMCA_RED[0]    @ 16.504 dur=0.033333
+[LINK] transfer fc4_b14_loraA->fc4_b14_loraB on Chip0/Link[0] @ 16.504 ms, dur=0.000032 ms
+Scheduled fc4_b14_loraB on Chip0/PMCA_RED[1]    @ 16.504 dur=0.033333
+[LINK] transfer fc5_b14->fc5_b14_lora on Chip0/Link[0] @ 16.504 ms, dur=0.000512 ms
+[LINK] transfer fc5_b14_loraB->fc5_b14_lora on Chip0/Link[0] @ 16.506 ms, dur=0.000512 ms
+[LINK] transfer fc15_b13->fc5_b14_lora on Chip0/Link[0] @ 16.507 ms, dur=0.002048 ms
+Scheduled fc5_b14_lora on Chip0/PMCA_RED[2]    @ 16.509 dur=0.033333
+[LINK] transfer fc3_b14->fc3_b14_lora on Chip0/Link[0] @ 16.520 ms, dur=0.000512 ms
+[LINK] transfer fc3_b14_loraB->fc3_b14_lora on Chip0/Link[0] @ 16.537 ms, dur=0.000512 ms
+Scheduled fc3_b14_lora on Chip0/PMCA_RED[0]    @ 16.538 dur=0.033333
+[LINK] transfer fc4_b14->fc4_b14_lora on Chip0/Link[0] @ 16.538 ms, dur=0.000512 ms
+[LINK] transfer fc4_b14_loraB->fc4_b14_lora on Chip0/Link[0] @ 16.538 ms, dur=0.000512 ms
+Scheduled fc4_b14_lora on Chip0/PMCA_RED[1]    @ 16.539 dur=0.033333
+[LINK] transfer fc3_b14_lora->atten_b14 on Chip0/Link[0] @ 16.571 ms, dur=0.000512 ms
+[LINK] transfer fc4_b14_lora->atten_b14 on Chip0/Link[0] @ 16.572 ms, dur=0.000512 ms
+[LINK] transfer fc5_b14_lora->atten_b14 on Chip0/Link[0] @ 16.573 ms, dur=0.000512 ms
+Scheduled atten_b14 on Chip0/PMCA_RED[0]    @ 16.573 dur=0.376225
+[LINK] transfer atten_b14->fc6_b14 on Chip0/Link[0] @ 16.949 ms, dur=0.000512 ms
+Scheduled fc6_b14 on Chip0/ACIMTile[3,0]  @ 16.950 dur=0.049664
+[LINK] skip shared-input atten_b14->fc6_b14_loraA.
+Scheduled fc6_b14_loraA on Chip0/PMCA_RED[0]    @ 16.950 dur=0.033333
+[LINK] transfer fc6_b14_loraA->fc6_b14_loraB on Chip0/Link[0] @ 16.983 ms, dur=0.000032 ms
+Scheduled fc6_b14_loraB on Chip0/PMCA_RED[0]    @ 16.983 dur=0.033333
+[LINK] transfer fc6_b14->fc6_b14_lora on Chip0/Link[0] @ 17.000 ms, dur=0.000512 ms
+[LINK] transfer fc6_b14_loraB->fc6_b14_lora on Chip0/Link[0] @ 17.017 ms, dur=0.000512 ms
+Scheduled fc6_b14_lora on Chip0/PMCA_RED[0]    @ 17.017 dur=0.033333
+[PPU Residual] Processing residual1_b14
+[LINK] transfer fc6_b14_lora->residual1_b14 on Chip0/Link[0] @ 17.051 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b14->residual1_b14 on Chip0/ACIMTile[6,3]
+Scheduled residual residual1_b14 on Chip0/ACIMTile[6,3] @ 17.051 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b14->fc7_b14 on Chip0/Link[0] @ 17.052 ms, dur=0.000512 ms
+Scheduled fc7_b14 on Chip0/ACIMTile[12,2] @ 17.052 dur=0.061952
+[LINK] transfer fc7_b14->fc8_b14 on Chip0/Link[0] @ 17.114 ms, dur=0.002048 ms
+Scheduled fc8_b14 on Chip0/ACIMTile[13,2] @ 17.116 dur=0.049664
+[LINK] skip shared-input residual1_b14->residual2_b14.
+[PPU Residual] Processing residual2_b14
+[LINK] skip ext-tile-acc fc8_b14->residual2_b14 on Chip0/ACIMTile[13,2]
+Scheduled residual residual2_b14 on Chip0/ACIMTile[13,2] @ 17.166 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b14->fc9_b14 on Chip0/Link[0] @ 17.167 ms, dur=0.000512 ms
+Scheduled fc9_b14 on Chip0/ACIMTile[14,2] @ 17.167 dur=0.061952
+[LINK] transfer fc9_b14->fc10_b14 on Chip0/Link[0] @ 17.229 ms, dur=0.002048 ms
+Scheduled fc10_b14 on Chip0/ACIMTile[15,2] @ 17.231 dur=0.049664
+[LINK] skip shared-input residual2_b14->residual3_b14.
+[PPU Residual] Processing residual3_b14
+[LINK] skip ext-tile-acc fc10_b14->residual3_b14 on Chip0/ACIMTile[15,2]
+Scheduled residual residual3_b14 on Chip0/ACIMTile[15,2] @ 17.281 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b14->fc11_b14 on Chip0/Link[0] @ 17.282 ms, dur=0.000512 ms
+Scheduled fc11_b14 on Chip0/ACIMTile[0,3]  @ 17.282 dur=0.061952
+[LINK] transfer fc11_b14->fc12_b14 on Chip0/Link[0] @ 17.344 ms, dur=0.002048 ms
+Scheduled fc12_b14 on Chip0/ACIMTile[1,3]  @ 17.346 dur=0.049664
+[LINK] skip shared-input residual3_b14->residual4_b14.
+[PPU Residual] Processing residual4_b14
+[LINK] skip ext-tile-acc fc12_b14->residual4_b14 on Chip0/ACIMTile[1,3]
+Scheduled residual residual4_b14 on Chip0/ACIMTile[1,3] @ 17.396 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b14->fc13_b14 on Chip0/Link[0] @ 17.397 ms, dur=0.000512 ms
+Scheduled fc13_b14 on Chip0/ACIMTile[2,3]  @ 17.397 dur=0.061952
+[LINK] transfer fc13_b14->fc14_b14 on Chip0/Link[0] @ 17.459 ms, dur=0.002048 ms
+Scheduled fc14_b14 on Chip0/ACIMTile[3,3]  @ 17.461 dur=0.049664
+[LINK] skip shared-input residual4_b14->residual5_b14.
+[PPU Residual] Processing residual5_b14
+[LINK] skip ext-tile-acc fc14_b14->residual5_b14 on Chip0/ACIMTile[3,3]
+Scheduled residual residual5_b14 on Chip0/ACIMTile[3,3] @ 17.511 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b14->fc15_b14 on Chip0/Link[0] @ 17.512 ms, dur=0.000512 ms
+Scheduled fc15_b14 on Chip0/ACIMTile[4,3]  @ 17.512 dur=0.061952
+[LINK] transfer fc15_b14->fc1_b15 on Chip0/Link[0] @ 17.574 ms, dur=0.002048 ms
+Scheduled fc1_b15 on Chip0/ACIMTile[7,3]  @ 17.576 dur=0.049664
+[LINK] skip shared-input fc15_b14->fc2_b15.
+Scheduled fc2_b15 on Chip0/ACIMTile[7,3]  @ 17.576 dur=0.049664
+[LINK] skip shared-input fc15_b14->fc5_b15.
+Scheduled fc5_b15 on Chip0/ACIMTile[7,3]  @ 17.576 dur=0.049664
+[LINK] skip shared-input fc15_b14->fc5_b15_loraA.
+Scheduled fc5_b15_loraA on Chip0/PMCA_RED[0]    @ 17.576 dur=0.033333
+[LINK] transfer fc2_b15->fc3_b15 on Chip0/Link[0] @ 17.626 ms, dur=0.000512 ms
+Scheduled fc3_b15 on Chip0/ACIMTile[14,1] @ 17.626 dur=0.049664
+[LINK] skip shared-input fc2_b15->fc3_b15_loraA.
+Scheduled fc3_b15_loraA on Chip0/PMCA_RED[0]    @ 17.626 dur=0.033333
+[LINK] skip shared-input fc2_b15->fc4_b15.
+Scheduled fc4_b15 on Chip0/ACIMTile[14,1] @ 17.626 dur=0.049664
+[LINK] skip shared-input fc2_b15->fc4_b15_loraA.
+Scheduled fc4_b15_loraA on Chip0/PMCA_RED[1]    @ 17.626 dur=0.033333
+[LINK] transfer fc5_b15_loraA->fc5_b15_loraB on Chip0/Link[0] @ 17.626 ms, dur=0.000032 ms
+[LINK] transfer fc15_b14->fc5_b15_loraB on Chip0/Link[0] @ 17.626 ms, dur=0.002048 ms
+Scheduled fc5_b15_loraB on Chip0/PMCA_RED[2]    @ 17.628 dur=0.033333
+[LINK] transfer fc3_b15_loraA->fc3_b15_loraB on Chip0/Link[0] @ 17.660 ms, dur=0.000032 ms
+Scheduled fc3_b15_loraB on Chip0/PMCA_RED[0]    @ 17.660 dur=0.033333
+[LINK] transfer fc4_b15_loraA->fc4_b15_loraB on Chip0/Link[0] @ 17.660 ms, dur=0.000032 ms
+Scheduled fc4_b15_loraB on Chip0/PMCA_RED[1]    @ 17.660 dur=0.033333
+[LINK] transfer fc5_b15->fc5_b15_lora on Chip0/Link[0] @ 17.660 ms, dur=0.000512 ms
+[LINK] transfer fc5_b15_loraB->fc5_b15_lora on Chip0/Link[0] @ 17.662 ms, dur=0.000512 ms
+[LINK] transfer fc15_b14->fc5_b15_lora on Chip0/Link[0] @ 17.662 ms, dur=0.002048 ms
+Scheduled fc5_b15_lora on Chip0/PMCA_RED[2]    @ 17.664 dur=0.033333
+[LINK] transfer fc3_b15->fc3_b15_lora on Chip0/Link[0] @ 17.676 ms, dur=0.000512 ms
+[LINK] transfer fc3_b15_loraB->fc3_b15_lora on Chip0/Link[0] @ 17.693 ms, dur=0.000512 ms
+Scheduled fc3_b15_lora on Chip0/PMCA_RED[0]    @ 17.693 dur=0.033333
+[LINK] transfer fc4_b15->fc4_b15_lora on Chip0/Link[0] @ 17.693 ms, dur=0.000512 ms
+[LINK] transfer fc4_b15_loraB->fc4_b15_lora on Chip0/Link[0] @ 17.694 ms, dur=0.000512 ms
+Scheduled fc4_b15_lora on Chip0/PMCA_RED[1]    @ 17.694 dur=0.033333
+[LINK] transfer fc3_b15_lora->atten_b15 on Chip0/Link[0] @ 17.727 ms, dur=0.000512 ms
+[LINK] transfer fc4_b15_lora->atten_b15 on Chip0/Link[0] @ 17.728 ms, dur=0.000512 ms
+[LINK] transfer fc5_b15_lora->atten_b15 on Chip0/Link[0] @ 17.728 ms, dur=0.000512 ms
+Scheduled atten_b15 on Chip0/PMCA_RED[0]    @ 17.729 dur=0.376225
+[LINK] transfer atten_b15->fc6_b15 on Chip0/Link[0] @ 18.105 ms, dur=0.000512 ms
+Scheduled fc6_b15 on Chip0/ACIMTile[3,0]  @ 18.106 dur=0.049664
+[LINK] skip shared-input atten_b15->fc6_b15_loraA.
+Scheduled fc6_b15_loraA on Chip0/PMCA_RED[0]    @ 18.106 dur=0.033333
+[LINK] transfer fc6_b15_loraA->fc6_b15_loraB on Chip0/Link[0] @ 18.139 ms, dur=0.000032 ms
+Scheduled fc6_b15_loraB on Chip0/PMCA_RED[0]    @ 18.139 dur=0.033333
+[LINK] transfer fc6_b15->fc6_b15_lora on Chip0/Link[0] @ 18.155 ms, dur=0.000512 ms
+[LINK] transfer fc6_b15_loraB->fc6_b15_lora on Chip0/Link[0] @ 18.172 ms, dur=0.000512 ms
+Scheduled fc6_b15_lora on Chip0/PMCA_RED[0]    @ 18.173 dur=0.033333
+[PPU Residual] Processing residual1_b15
+[LINK] transfer fc6_b15_lora->residual1_b15 on Chip0/Link[0] @ 18.206 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b15->residual1_b15 on Chip0/ACIMTile[7,3]
+Scheduled residual residual1_b15 on Chip0/ACIMTile[7,3] @ 18.207 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b15->fc7_b15 on Chip0/Link[0] @ 18.207 ms, dur=0.000512 ms
+Scheduled fc7_b15 on Chip0/ACIMTile[12,2] @ 18.208 dur=0.061952
+[LINK] transfer fc7_b15->fc8_b15 on Chip0/Link[0] @ 18.270 ms, dur=0.002048 ms
+Scheduled fc8_b15 on Chip0/ACIMTile[13,2] @ 18.272 dur=0.049664
+[LINK] skip shared-input residual1_b15->residual2_b15.
+[PPU Residual] Processing residual2_b15
+[LINK] skip ext-tile-acc fc8_b15->residual2_b15 on Chip0/ACIMTile[13,2]
+Scheduled residual residual2_b15 on Chip0/ACIMTile[13,2] @ 18.322 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b15->fc9_b15 on Chip0/Link[0] @ 18.322 ms, dur=0.000512 ms
+Scheduled fc9_b15 on Chip0/ACIMTile[14,2] @ 18.323 dur=0.061952
+[LINK] transfer fc9_b15->fc10_b15 on Chip0/Link[0] @ 18.385 ms, dur=0.002048 ms
+Scheduled fc10_b15 on Chip0/ACIMTile[15,2] @ 18.387 dur=0.049664
+[LINK] skip shared-input residual2_b15->residual3_b15.
+[PPU Residual] Processing residual3_b15
+[LINK] skip ext-tile-acc fc10_b15->residual3_b15 on Chip0/ACIMTile[15,2]
+Scheduled residual residual3_b15 on Chip0/ACIMTile[15,2] @ 18.437 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b15->fc11_b15 on Chip0/Link[0] @ 18.437 ms, dur=0.000512 ms
+Scheduled fc11_b15 on Chip0/ACIMTile[0,3]  @ 18.438 dur=0.061952
+[LINK] transfer fc11_b15->fc12_b15 on Chip0/Link[0] @ 18.500 ms, dur=0.002048 ms
+Scheduled fc12_b15 on Chip0/ACIMTile[1,3]  @ 18.502 dur=0.049664
+[LINK] skip shared-input residual3_b15->residual4_b15.
+[PPU Residual] Processing residual4_b15
+[LINK] skip ext-tile-acc fc12_b15->residual4_b15 on Chip0/ACIMTile[1,3]
+Scheduled residual residual4_b15 on Chip0/ACIMTile[1,3] @ 18.551 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b15->fc13_b15 on Chip0/Link[0] @ 18.552 ms, dur=0.000512 ms
+Scheduled fc13_b15 on Chip0/ACIMTile[2,3]  @ 18.553 dur=0.061952
+[LINK] transfer fc13_b15->fc14_b15 on Chip0/Link[0] @ 18.615 ms, dur=0.002048 ms
+Scheduled fc14_b15 on Chip0/ACIMTile[3,3]  @ 18.617 dur=0.049664
+[LINK] skip shared-input residual4_b15->residual5_b15.
+[PPU Residual] Processing residual5_b15
+[LINK] skip ext-tile-acc fc14_b15->residual5_b15 on Chip0/ACIMTile[3,3]
+Scheduled residual residual5_b15 on Chip0/ACIMTile[3,3] @ 18.666 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b15->fc15_b15 on Chip0/Link[0] @ 18.667 ms, dur=0.000512 ms
+Scheduled fc15_b15 on Chip0/ACIMTile[4,3]  @ 18.668 dur=0.061952
+[LINK] transfer fc15_b15->fc1_b16 on Chip0/Link[0] @ 18.730 ms, dur=0.002048 ms
+Scheduled fc1_b16 on Chip0/ACIMTile[8,3]  @ 18.732 dur=0.049664
+[LINK] skip shared-input fc15_b15->fc2_b16.
+Scheduled fc2_b16 on Chip0/ACIMTile[8,3]  @ 18.732 dur=0.049664
+[LINK] skip shared-input fc15_b15->fc5_b16.
+Scheduled fc5_b16 on Chip0/ACIMTile[8,3]  @ 18.732 dur=0.049664
+[LINK] skip shared-input fc15_b15->fc5_b16_loraA.
+Scheduled fc5_b16_loraA on Chip0/PMCA_RED[0]    @ 18.732 dur=0.033333
+[LINK] transfer fc2_b16->fc3_b16 on Chip0/Link[0] @ 18.781 ms, dur=0.000512 ms
+Scheduled fc3_b16 on Chip0/ACIMTile[9,3]  @ 18.782 dur=0.049664
+[LINK] skip shared-input fc2_b16->fc3_b16_loraA.
+Scheduled fc3_b16_loraA on Chip0/PMCA_RED[0]    @ 18.782 dur=0.033333
+[LINK] skip shared-input fc2_b16->fc4_b16.
+Scheduled fc4_b16 on Chip0/ACIMTile[9,3]  @ 18.782 dur=0.049664
+[LINK] skip shared-input fc2_b16->fc4_b16_loraA.
+Scheduled fc4_b16_loraA on Chip0/PMCA_RED[1]    @ 18.782 dur=0.033333
+[LINK] transfer fc5_b16_loraA->fc5_b16_loraB on Chip0/Link[0] @ 18.782 ms, dur=0.000032 ms
+[LINK] transfer fc15_b15->fc5_b16_loraB on Chip0/Link[0] @ 18.782 ms, dur=0.002048 ms
+Scheduled fc5_b16_loraB on Chip0/PMCA_RED[2]    @ 18.784 dur=0.033333
+[LINK] transfer fc3_b16_loraA->fc3_b16_loraB on Chip0/Link[0] @ 18.815 ms, dur=0.000032 ms
+Scheduled fc3_b16_loraB on Chip0/PMCA_RED[0]    @ 18.815 dur=0.033333
+[LINK] transfer fc4_b16_loraA->fc4_b16_loraB on Chip0/Link[0] @ 18.815 ms, dur=0.000032 ms
+Scheduled fc4_b16_loraB on Chip0/PMCA_RED[1]    @ 18.815 dur=0.033333
+[LINK] transfer fc5_b16->fc5_b16_lora on Chip0/Link[0] @ 18.815 ms, dur=0.000512 ms
+[LINK] transfer fc5_b16_loraB->fc5_b16_lora on Chip0/Link[0] @ 18.817 ms, dur=0.000512 ms
+[LINK] transfer fc15_b15->fc5_b16_lora on Chip0/Link[0] @ 18.818 ms, dur=0.002048 ms
+Scheduled fc5_b16_lora on Chip0/PMCA_RED[2]    @ 18.820 dur=0.033333
+[LINK] transfer fc3_b16->fc3_b16_lora on Chip0/Link[0] @ 18.832 ms, dur=0.000512 ms
+[LINK] transfer fc3_b16_loraB->fc3_b16_lora on Chip0/Link[0] @ 18.849 ms, dur=0.000512 ms
+Scheduled fc3_b16_lora on Chip0/PMCA_RED[0]    @ 18.849 dur=0.033333
+[LINK] transfer fc4_b16->fc4_b16_lora on Chip0/Link[0] @ 18.849 ms, dur=0.000512 ms
+[LINK] transfer fc4_b16_loraB->fc4_b16_lora on Chip0/Link[0] @ 18.850 ms, dur=0.000512 ms
+Scheduled fc4_b16_lora on Chip0/PMCA_RED[1]    @ 18.850 dur=0.033333
+[LINK] transfer fc3_b16_lora->atten_b16 on Chip0/Link[0] @ 18.882 ms, dur=0.000512 ms
+[LINK] transfer fc4_b16_lora->atten_b16 on Chip0/Link[0] @ 18.883 ms, dur=0.000512 ms
+[LINK] transfer fc5_b16_lora->atten_b16 on Chip0/Link[0] @ 18.884 ms, dur=0.000512 ms
+Scheduled atten_b16 on Chip0/PMCA_RED[0]    @ 18.884 dur=0.376225
+[LINK] transfer atten_b16->fc6_b16 on Chip0/Link[0] @ 19.261 ms, dur=0.000512 ms
+Scheduled fc6_b16 on Chip0/ACIMTile[10,3] @ 19.261 dur=0.049664
+[LINK] skip shared-input atten_b16->fc6_b16_loraA.
+Scheduled fc6_b16_loraA on Chip0/PMCA_RED[0]    @ 19.261 dur=0.033333
+[LINK] transfer fc6_b16_loraA->fc6_b16_loraB on Chip0/Link[0] @ 19.295 ms, dur=0.000032 ms
+Scheduled fc6_b16_loraB on Chip0/PMCA_RED[0]    @ 19.295 dur=0.033333
+[LINK] transfer fc6_b16->fc6_b16_lora on Chip0/Link[0] @ 19.311 ms, dur=0.000512 ms
+[LINK] transfer fc6_b16_loraB->fc6_b16_lora on Chip0/Link[0] @ 19.328 ms, dur=0.000512 ms
+Scheduled fc6_b16_lora on Chip0/PMCA_RED[0]    @ 19.328 dur=0.033333
+[PPU Residual] Processing residual1_b16
+[LINK] transfer fc6_b16_lora->residual1_b16 on Chip0/Link[0] @ 19.362 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b16->residual1_b16 on Chip0/ACIMTile[8,3]
+Scheduled residual residual1_b16 on Chip0/ACIMTile[8,3] @ 19.362 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b16->fc7_b16 on Chip0/Link[0] @ 19.363 ms, dur=0.000512 ms
+Scheduled fc7_b16 on Chip0/ACIMTile[11,3] @ 19.364 dur=0.061952
+[LINK] transfer fc7_b16->fc8_b16 on Chip0/Link[0] @ 19.425 ms, dur=0.002048 ms
+Scheduled fc8_b16 on Chip0/ACIMTile[12,3] @ 19.428 dur=0.049664
+[LINK] skip shared-input residual1_b16->residual2_b16.
+[PPU Residual] Processing residual2_b16
+[LINK] skip ext-tile-acc fc8_b16->residual2_b16 on Chip0/ACIMTile[12,3]
+Scheduled residual residual2_b16 on Chip0/ACIMTile[12,3] @ 19.477 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b16->fc9_b16 on Chip0/Link[0] @ 19.478 ms, dur=0.000512 ms
+Scheduled fc9_b16 on Chip0/ACIMTile[13,3] @ 19.478 dur=0.061952
+[LINK] transfer fc9_b16->fc10_b16 on Chip0/Link[0] @ 19.540 ms, dur=0.002048 ms
+Scheduled fc10_b16 on Chip0/ACIMTile[14,3] @ 19.542 dur=0.049664
+[LINK] skip shared-input residual2_b16->residual3_b16.
+[PPU Residual] Processing residual3_b16
+[LINK] skip ext-tile-acc fc10_b16->residual3_b16 on Chip0/ACIMTile[14,3]
+Scheduled residual residual3_b16 on Chip0/ACIMTile[14,3] @ 19.592 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b16->fc11_b16 on Chip0/Link[0] @ 19.593 ms, dur=0.000512 ms
+Scheduled fc11_b16 on Chip0/ACIMTile[15,3] @ 19.593 dur=0.061952
+[LINK] transfer fc11_b16->fc12_b16 on Chip0/Link[0] @ 19.655 ms, dur=0.002048 ms
+Scheduled fc12_b16 on Chip0/ACIMTile[0,4]  @ 19.657 dur=0.049664
+[LINK] skip shared-input residual3_b16->residual4_b16.
+[PPU Residual] Processing residual4_b16
+[LINK] skip ext-tile-acc fc12_b16->residual4_b16 on Chip0/ACIMTile[0,4]
+Scheduled residual residual4_b16 on Chip0/ACIMTile[0,4] @ 19.707 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b16->fc13_b16 on Chip0/Link[0] @ 19.708 ms, dur=0.000512 ms
+Scheduled fc13_b16 on Chip0/ACIMTile[1,4]  @ 19.708 dur=0.061952
+[LINK] transfer fc13_b16->fc14_b16 on Chip0/Link[0] @ 19.770 ms, dur=0.002048 ms
+Scheduled fc14_b16 on Chip0/ACIMTile[2,4]  @ 19.772 dur=0.049664
+[LINK] skip shared-input residual4_b16->residual5_b16.
+[PPU Residual] Processing residual5_b16
+[LINK] skip ext-tile-acc fc14_b16->residual5_b16 on Chip0/ACIMTile[2,4]
+Scheduled residual residual5_b16 on Chip0/ACIMTile[2,4] @ 19.822 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b16->fc15_b16 on Chip0/Link[0] @ 19.823 ms, dur=0.000512 ms
+Scheduled fc15_b16 on Chip0/ACIMTile[3,4]  @ 19.823 dur=0.061952
+[LINK] transfer fc15_b16->fc1_b17 on Chip0/Link[0] @ 19.885 ms, dur=0.002048 ms
+Scheduled fc1_b17 on Chip0/ACIMTile[4,4]  @ 19.887 dur=0.049664
+[LINK] skip shared-input fc15_b16->fc2_b17.
+Scheduled fc2_b17 on Chip0/ACIMTile[4,4]  @ 19.887 dur=0.049664
+[LINK] skip shared-input fc15_b16->fc5_b17.
+Scheduled fc5_b17 on Chip0/ACIMTile[4,4]  @ 19.887 dur=0.049664
+[LINK] skip shared-input fc15_b16->fc5_b17_loraA.
+Scheduled fc5_b17_loraA on Chip0/PMCA_RED[0]    @ 19.887 dur=0.033333
+[LINK] transfer fc2_b17->fc3_b17 on Chip0/Link[0] @ 19.937 ms, dur=0.000512 ms
+Scheduled fc3_b17 on Chip0/ACIMTile[9,3]  @ 19.937 dur=0.049664
+[LINK] skip shared-input fc2_b17->fc3_b17_loraA.
+Scheduled fc3_b17_loraA on Chip0/PMCA_RED[0]    @ 19.937 dur=0.033333
+[LINK] skip shared-input fc2_b17->fc4_b17.
+Scheduled fc4_b17 on Chip0/ACIMTile[9,3]  @ 19.937 dur=0.049664
+[LINK] skip shared-input fc2_b17->fc4_b17_loraA.
+Scheduled fc4_b17_loraA on Chip0/PMCA_RED[1]    @ 19.937 dur=0.033333
+[LINK] transfer fc5_b17_loraA->fc5_b17_loraB on Chip0/Link[0] @ 19.937 ms, dur=0.000032 ms
+[LINK] transfer fc15_b16->fc5_b17_loraB on Chip0/Link[0] @ 19.938 ms, dur=0.002048 ms
+Scheduled fc5_b17_loraB on Chip0/PMCA_RED[2]    @ 19.940 dur=0.033333
+[LINK] transfer fc3_b17_loraA->fc3_b17_loraB on Chip0/Link[0] @ 19.971 ms, dur=0.000032 ms
+Scheduled fc3_b17_loraB on Chip0/PMCA_RED[0]    @ 19.971 dur=0.033333
+[LINK] transfer fc4_b17_loraA->fc4_b17_loraB on Chip0/Link[0] @ 19.971 ms, dur=0.000032 ms
+Scheduled fc4_b17_loraB on Chip0/PMCA_RED[1]    @ 19.971 dur=0.033333
+[LINK] transfer fc5_b17->fc5_b17_lora on Chip0/Link[0] @ 19.971 ms, dur=0.000512 ms
+[LINK] transfer fc5_b17_loraB->fc5_b17_lora on Chip0/Link[0] @ 19.973 ms, dur=0.000512 ms
+[LINK] transfer fc15_b16->fc5_b17_lora on Chip0/Link[0] @ 19.973 ms, dur=0.002048 ms
+Scheduled fc5_b17_lora on Chip0/PMCA_RED[2]    @ 19.975 dur=0.033333
+[LINK] transfer fc3_b17->fc3_b17_lora on Chip0/Link[0] @ 19.987 ms, dur=0.000512 ms
+[LINK] transfer fc3_b17_loraB->fc3_b17_lora on Chip0/Link[0] @ 20.004 ms, dur=0.000512 ms
+Scheduled fc3_b17_lora on Chip0/PMCA_RED[0]    @ 20.005 dur=0.033333
+[LINK] transfer fc4_b17->fc4_b17_lora on Chip0/Link[0] @ 20.005 ms, dur=0.000512 ms
+[LINK] transfer fc4_b17_loraB->fc4_b17_lora on Chip0/Link[0] @ 20.005 ms, dur=0.000512 ms
+Scheduled fc4_b17_lora on Chip0/PMCA_RED[1]    @ 20.006 dur=0.033333
+[LINK] transfer fc3_b17_lora->atten_b17 on Chip0/Link[0] @ 20.038 ms, dur=0.000512 ms
+[LINK] transfer fc4_b17_lora->atten_b17 on Chip0/Link[0] @ 20.039 ms, dur=0.000512 ms
+[LINK] transfer fc5_b17_lora->atten_b17 on Chip0/Link[0] @ 20.040 ms, dur=0.000512 ms
+Scheduled atten_b17 on Chip0/PMCA_RED[0]    @ 20.040 dur=0.376225
+[LINK] transfer atten_b17->fc6_b17 on Chip0/Link[0] @ 20.416 ms, dur=0.000512 ms
+Scheduled fc6_b17 on Chip0/ACIMTile[10,3] @ 20.417 dur=0.049664
+[LINK] skip shared-input atten_b17->fc6_b17_loraA.
+Scheduled fc6_b17_loraA on Chip0/PMCA_RED[0]    @ 20.417 dur=0.033333
+[LINK] transfer fc6_b17_loraA->fc6_b17_loraB on Chip0/Link[0] @ 20.450 ms, dur=0.000032 ms
+Scheduled fc6_b17_loraB on Chip0/PMCA_RED[0]    @ 20.450 dur=0.033333
+[LINK] transfer fc6_b17->fc6_b17_lora on Chip0/Link[0] @ 20.466 ms, dur=0.000512 ms
+[LINK] transfer fc6_b17_loraB->fc6_b17_lora on Chip0/Link[0] @ 20.484 ms, dur=0.000512 ms
+Scheduled fc6_b17_lora on Chip0/PMCA_RED[0]    @ 20.484 dur=0.033333
+[PPU Residual] Processing residual1_b17
+[LINK] transfer fc6_b17_lora->residual1_b17 on Chip0/Link[0] @ 20.517 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b17->residual1_b17 on Chip0/ACIMTile[4,4]
+Scheduled residual residual1_b17 on Chip0/ACIMTile[4,4] @ 20.518 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b17->fc7_b17 on Chip0/Link[0] @ 20.519 ms, dur=0.000512 ms
+Scheduled fc7_b17 on Chip0/ACIMTile[11,3] @ 20.519 dur=0.061952
+[LINK] transfer fc7_b17->fc8_b17 on Chip0/Link[0] @ 20.581 ms, dur=0.002048 ms
+Scheduled fc8_b17 on Chip0/ACIMTile[12,3] @ 20.583 dur=0.049664
+[LINK] skip shared-input residual1_b17->residual2_b17.
+[PPU Residual] Processing residual2_b17
+[LINK] skip ext-tile-acc fc8_b17->residual2_b17 on Chip0/ACIMTile[12,3]
+Scheduled residual residual2_b17 on Chip0/ACIMTile[12,3] @ 20.633 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b17->fc9_b17 on Chip0/Link[0] @ 20.634 ms, dur=0.000512 ms
+Scheduled fc9_b17 on Chip0/ACIMTile[13,3] @ 20.634 dur=0.061952
+[LINK] transfer fc9_b17->fc10_b17 on Chip0/Link[0] @ 20.696 ms, dur=0.002048 ms
+Scheduled fc10_b17 on Chip0/ACIMTile[14,3] @ 20.698 dur=0.049664
+[LINK] skip shared-input residual2_b17->residual3_b17.
+[PPU Residual] Processing residual3_b17
+[LINK] skip ext-tile-acc fc10_b17->residual3_b17 on Chip0/ACIMTile[14,3]
+Scheduled residual residual3_b17 on Chip0/ACIMTile[14,3] @ 20.748 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b17->fc11_b17 on Chip0/Link[0] @ 20.749 ms, dur=0.000512 ms
+Scheduled fc11_b17 on Chip0/ACIMTile[15,3] @ 20.749 dur=0.061952
+[LINK] transfer fc11_b17->fc12_b17 on Chip0/Link[0] @ 20.811 ms, dur=0.002048 ms
+Scheduled fc12_b17 on Chip0/ACIMTile[0,4]  @ 20.813 dur=0.049664
+[LINK] skip shared-input residual3_b17->residual4_b17.
+[PPU Residual] Processing residual4_b17
+[LINK] skip ext-tile-acc fc12_b17->residual4_b17 on Chip0/ACIMTile[0,4]
+Scheduled residual residual4_b17 on Chip0/ACIMTile[0,4] @ 20.863 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b17->fc13_b17 on Chip0/Link[0] @ 20.863 ms, dur=0.000512 ms
+Scheduled fc13_b17 on Chip0/ACIMTile[1,4]  @ 20.864 dur=0.061952
+[LINK] transfer fc13_b17->fc14_b17 on Chip0/Link[0] @ 20.926 ms, dur=0.002048 ms
+Scheduled fc14_b17 on Chip0/ACIMTile[2,4]  @ 20.928 dur=0.049664
+[LINK] skip shared-input residual4_b17->residual5_b17.
+[PPU Residual] Processing residual5_b17
+[LINK] skip ext-tile-acc fc14_b17->residual5_b17 on Chip0/ACIMTile[2,4]
+Scheduled residual residual5_b17 on Chip0/ACIMTile[2,4] @ 20.978 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b17->fc15_b17 on Chip0/Link[0] @ 20.978 ms, dur=0.000512 ms
+Scheduled fc15_b17 on Chip0/ACIMTile[3,4]  @ 20.979 dur=0.061952
+[LINK] transfer fc15_b17->fc1_b18 on Chip0/Link[0] @ 21.041 ms, dur=0.002048 ms
+Scheduled fc1_b18 on Chip0/ACIMTile[5,4]  @ 21.043 dur=0.049664
+[LINK] skip shared-input fc15_b17->fc2_b18.
+Scheduled fc2_b18 on Chip0/ACIMTile[5,4]  @ 21.043 dur=0.049664
+[LINK] skip shared-input fc15_b17->fc5_b18.
+Scheduled fc5_b18 on Chip0/ACIMTile[5,4]  @ 21.043 dur=0.049664
+[LINK] skip shared-input fc15_b17->fc5_b18_loraA.
+Scheduled fc5_b18_loraA on Chip0/PMCA_RED[0]    @ 21.043 dur=0.033333
+[LINK] transfer fc2_b18->fc3_b18 on Chip0/Link[0] @ 21.093 ms, dur=0.000512 ms
+Scheduled fc3_b18 on Chip0/ACIMTile[9,3]  @ 21.093 dur=0.049664
+[LINK] skip shared-input fc2_b18->fc3_b18_loraA.
+Scheduled fc3_b18_loraA on Chip0/PMCA_RED[0]    @ 21.093 dur=0.033333
+[LINK] skip shared-input fc2_b18->fc4_b18.
+Scheduled fc4_b18 on Chip0/ACIMTile[9,3]  @ 21.093 dur=0.049664
+[LINK] skip shared-input fc2_b18->fc4_b18_loraA.
+Scheduled fc4_b18_loraA on Chip0/PMCA_RED[1]    @ 21.093 dur=0.033333
+[LINK] transfer fc5_b18_loraA->fc5_b18_loraB on Chip0/Link[0] @ 21.093 ms, dur=0.000032 ms
+[LINK] transfer fc15_b17->fc5_b18_loraB on Chip0/Link[0] @ 21.093 ms, dur=0.002048 ms
+Scheduled fc5_b18_loraB on Chip0/PMCA_RED[2]    @ 21.095 dur=0.033333
+[LINK] transfer fc3_b18_loraA->fc3_b18_loraB on Chip0/Link[0] @ 21.126 ms, dur=0.000032 ms
+Scheduled fc3_b18_loraB on Chip0/PMCA_RED[0]    @ 21.126 dur=0.033333
+[LINK] transfer fc4_b18_loraA->fc4_b18_loraB on Chip0/Link[0] @ 21.126 ms, dur=0.000032 ms
+Scheduled fc4_b18_loraB on Chip0/PMCA_RED[1]    @ 21.127 dur=0.033333
+[LINK] transfer fc5_b18->fc5_b18_lora on Chip0/Link[0] @ 21.127 ms, dur=0.000512 ms
+[LINK] transfer fc5_b18_loraB->fc5_b18_lora on Chip0/Link[0] @ 21.129 ms, dur=0.000512 ms
+[LINK] transfer fc15_b17->fc5_b18_lora on Chip0/Link[0] @ 21.129 ms, dur=0.002048 ms
+Scheduled fc5_b18_lora on Chip0/PMCA_RED[2]    @ 21.131 dur=0.033333
+[LINK] transfer fc3_b18->fc3_b18_lora on Chip0/Link[0] @ 21.143 ms, dur=0.000512 ms
+[LINK] transfer fc3_b18_loraB->fc3_b18_lora on Chip0/Link[0] @ 21.160 ms, dur=0.000512 ms
+Scheduled fc3_b18_lora on Chip0/PMCA_RED[0]    @ 21.160 dur=0.033333
+[LINK] transfer fc4_b18->fc4_b18_lora on Chip0/Link[0] @ 21.160 ms, dur=0.000512 ms
+[LINK] transfer fc4_b18_loraB->fc4_b18_lora on Chip0/Link[0] @ 21.161 ms, dur=0.000512 ms
+Scheduled fc4_b18_lora on Chip0/PMCA_RED[1]    @ 21.161 dur=0.033333
+[LINK] transfer fc3_b18_lora->atten_b18 on Chip0/Link[0] @ 21.194 ms, dur=0.000512 ms
+[LINK] transfer fc4_b18_lora->atten_b18 on Chip0/Link[0] @ 21.195 ms, dur=0.000512 ms
+[LINK] transfer fc5_b18_lora->atten_b18 on Chip0/Link[0] @ 21.195 ms, dur=0.000512 ms
+Scheduled atten_b18 on Chip0/PMCA_RED[0]    @ 21.196 dur=0.376225
+[LINK] transfer atten_b18->fc6_b18 on Chip0/Link[0] @ 21.572 ms, dur=0.000512 ms
+Scheduled fc6_b18 on Chip0/ACIMTile[10,3] @ 21.572 dur=0.049664
+[LINK] skip shared-input atten_b18->fc6_b18_loraA.
+Scheduled fc6_b18_loraA on Chip0/PMCA_RED[0]    @ 21.572 dur=0.033333
+[LINK] transfer fc6_b18_loraA->fc6_b18_loraB on Chip0/Link[0] @ 21.606 ms, dur=0.000032 ms
+Scheduled fc6_b18_loraB on Chip0/PMCA_RED[0]    @ 21.606 dur=0.033333
+[LINK] transfer fc6_b18->fc6_b18_lora on Chip0/Link[0] @ 21.622 ms, dur=0.000512 ms
+[LINK] transfer fc6_b18_loraB->fc6_b18_lora on Chip0/Link[0] @ 21.639 ms, dur=0.000512 ms
+Scheduled fc6_b18_lora on Chip0/PMCA_RED[0]    @ 21.640 dur=0.033333
+[PPU Residual] Processing residual1_b18
+[LINK] transfer fc6_b18_lora->residual1_b18 on Chip0/Link[0] @ 21.673 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b18->residual1_b18 on Chip0/ACIMTile[5,4]
+Scheduled residual residual1_b18 on Chip0/ACIMTile[5,4] @ 21.673 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b18->fc7_b18 on Chip0/Link[0] @ 21.674 ms, dur=0.000512 ms
+Scheduled fc7_b18 on Chip0/ACIMTile[11,3] @ 21.675 dur=0.061952
+[LINK] transfer fc7_b18->fc8_b18 on Chip0/Link[0] @ 21.737 ms, dur=0.002048 ms
+Scheduled fc8_b18 on Chip0/ACIMTile[12,3] @ 21.739 dur=0.049664
+[LINK] skip shared-input residual1_b18->residual2_b18.
+[PPU Residual] Processing residual2_b18
+[LINK] skip ext-tile-acc fc8_b18->residual2_b18 on Chip0/ACIMTile[12,3]
+Scheduled residual residual2_b18 on Chip0/ACIMTile[12,3] @ 21.788 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b18->fc9_b18 on Chip0/Link[0] @ 21.789 ms, dur=0.000512 ms
+Scheduled fc9_b18 on Chip0/ACIMTile[13,3] @ 21.790 dur=0.061952
+[LINK] transfer fc9_b18->fc10_b18 on Chip0/Link[0] @ 21.852 ms, dur=0.002048 ms
+Scheduled fc10_b18 on Chip0/ACIMTile[14,3] @ 21.854 dur=0.049664
+[LINK] skip shared-input residual2_b18->residual3_b18.
+[PPU Residual] Processing residual3_b18
+[LINK] skip ext-tile-acc fc10_b18->residual3_b18 on Chip0/ACIMTile[14,3]
+Scheduled residual residual3_b18 on Chip0/ACIMTile[14,3] @ 21.903 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b18->fc11_b18 on Chip0/Link[0] @ 21.904 ms, dur=0.000512 ms
+Scheduled fc11_b18 on Chip0/ACIMTile[15,3] @ 21.905 dur=0.061952
+[LINK] transfer fc11_b18->fc12_b18 on Chip0/Link[0] @ 21.967 ms, dur=0.002048 ms
+Scheduled fc12_b18 on Chip0/ACIMTile[0,4]  @ 21.969 dur=0.049664
+[LINK] skip shared-input residual3_b18->residual4_b18.
+[PPU Residual] Processing residual4_b18
+[LINK] skip ext-tile-acc fc12_b18->residual4_b18 on Chip0/ACIMTile[0,4]
+Scheduled residual residual4_b18 on Chip0/ACIMTile[0,4] @ 22.018 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b18->fc13_b18 on Chip0/Link[0] @ 22.019 ms, dur=0.000512 ms
+Scheduled fc13_b18 on Chip0/ACIMTile[1,4]  @ 22.020 dur=0.061952
+[LINK] transfer fc13_b18->fc14_b18 on Chip0/Link[0] @ 22.082 ms, dur=0.002048 ms
+Scheduled fc14_b18 on Chip0/ACIMTile[2,4]  @ 22.084 dur=0.049664
+[LINK] skip shared-input residual4_b18->residual5_b18.
+[PPU Residual] Processing residual5_b18
+[LINK] skip ext-tile-acc fc14_b18->residual5_b18 on Chip0/ACIMTile[2,4]
+Scheduled residual residual5_b18 on Chip0/ACIMTile[2,4] @ 22.133 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b18->fc15_b18 on Chip0/Link[0] @ 22.134 ms, dur=0.000512 ms
+Scheduled fc15_b18 on Chip0/ACIMTile[3,4]  @ 22.135 dur=0.061952
+[LINK] transfer fc15_b18->fc1_b19 on Chip0/Link[0] @ 22.197 ms, dur=0.002048 ms
+Scheduled fc1_b19 on Chip0/ACIMTile[6,4]  @ 22.199 dur=0.049664
+[LINK] skip shared-input fc15_b18->fc2_b19.
+Scheduled fc2_b19 on Chip0/ACIMTile[6,4]  @ 22.199 dur=0.049664
+[LINK] skip shared-input fc15_b18->fc5_b19.
+Scheduled fc5_b19 on Chip0/ACIMTile[6,4]  @ 22.199 dur=0.049664
+[LINK] skip shared-input fc15_b18->fc5_b19_loraA.
+Scheduled fc5_b19_loraA on Chip0/PMCA_RED[0]    @ 22.199 dur=0.033333
+[LINK] transfer fc2_b19->fc3_b19 on Chip0/Link[0] @ 22.248 ms, dur=0.000512 ms
+Scheduled fc3_b19 on Chip0/ACIMTile[9,3]  @ 22.249 dur=0.049664
+[LINK] skip shared-input fc2_b19->fc3_b19_loraA.
+Scheduled fc3_b19_loraA on Chip0/PMCA_RED[0]    @ 22.249 dur=0.033333
+[LINK] skip shared-input fc2_b19->fc4_b19.
+Scheduled fc4_b19 on Chip0/ACIMTile[9,3]  @ 22.249 dur=0.049664
+[LINK] skip shared-input fc2_b19->fc4_b19_loraA.
+Scheduled fc4_b19_loraA on Chip0/PMCA_RED[1]    @ 22.249 dur=0.033333
+[LINK] transfer fc5_b19_loraA->fc5_b19_loraB on Chip0/Link[0] @ 22.249 ms, dur=0.000032 ms
+[LINK] transfer fc15_b18->fc5_b19_loraB on Chip0/Link[0] @ 22.249 ms, dur=0.002048 ms
+Scheduled fc5_b19_loraB on Chip0/PMCA_RED[2]    @ 22.251 dur=0.033333
+[LINK] transfer fc3_b19_loraA->fc3_b19_loraB on Chip0/Link[0] @ 22.282 ms, dur=0.000032 ms
+Scheduled fc3_b19_loraB on Chip0/PMCA_RED[0]    @ 22.282 dur=0.033333
+[LINK] transfer fc4_b19_loraA->fc4_b19_loraB on Chip0/Link[0] @ 22.282 ms, dur=0.000032 ms
+Scheduled fc4_b19_loraB on Chip0/PMCA_RED[1]    @ 22.282 dur=0.033333
+[LINK] transfer fc5_b19->fc5_b19_lora on Chip0/Link[0] @ 22.282 ms, dur=0.000512 ms
+[LINK] transfer fc5_b19_loraB->fc5_b19_lora on Chip0/Link[0] @ 22.284 ms, dur=0.000512 ms
+[LINK] transfer fc15_b18->fc5_b19_lora on Chip0/Link[0] @ 22.285 ms, dur=0.002048 ms
+Scheduled fc5_b19_lora on Chip0/PMCA_RED[2]    @ 22.287 dur=0.033333
+[LINK] transfer fc3_b19->fc3_b19_lora on Chip0/Link[0] @ 22.298 ms, dur=0.000512 ms
+[LINK] transfer fc3_b19_loraB->fc3_b19_lora on Chip0/Link[0] @ 22.315 ms, dur=0.000512 ms
+Scheduled fc3_b19_lora on Chip0/PMCA_RED[0]    @ 22.316 dur=0.033333
+[LINK] transfer fc4_b19->fc4_b19_lora on Chip0/Link[0] @ 22.316 ms, dur=0.000512 ms
+[LINK] transfer fc4_b19_loraB->fc4_b19_lora on Chip0/Link[0] @ 22.316 ms, dur=0.000512 ms
+Scheduled fc4_b19_lora on Chip0/PMCA_RED[1]    @ 22.317 dur=0.033333
+[LINK] transfer fc3_b19_lora->atten_b19 on Chip0/Link[0] @ 22.349 ms, dur=0.000512 ms
+[LINK] transfer fc4_b19_lora->atten_b19 on Chip0/Link[0] @ 22.350 ms, dur=0.000512 ms
+[LINK] transfer fc5_b19_lora->atten_b19 on Chip0/Link[0] @ 22.351 ms, dur=0.000512 ms
+Scheduled atten_b19 on Chip0/PMCA_RED[0]    @ 22.351 dur=0.376225
+[LINK] transfer atten_b19->fc6_b19 on Chip0/Link[0] @ 22.728 ms, dur=0.000512 ms
+Scheduled fc6_b19 on Chip0/ACIMTile[10,3] @ 22.728 dur=0.049664
+[LINK] skip shared-input atten_b19->fc6_b19_loraA.
+Scheduled fc6_b19_loraA on Chip0/PMCA_RED[0]    @ 22.728 dur=0.033333
+[LINK] transfer fc6_b19_loraA->fc6_b19_loraB on Chip0/Link[0] @ 22.761 ms, dur=0.000032 ms
+Scheduled fc6_b19_loraB on Chip0/PMCA_RED[0]    @ 22.761 dur=0.033333
+[LINK] transfer fc6_b19->fc6_b19_lora on Chip0/Link[0] @ 22.778 ms, dur=0.000512 ms
+[LINK] transfer fc6_b19_loraB->fc6_b19_lora on Chip0/Link[0] @ 22.795 ms, dur=0.000512 ms
+Scheduled fc6_b19_lora on Chip0/PMCA_RED[0]    @ 22.795 dur=0.033333
+[PPU Residual] Processing residual1_b19
+[LINK] transfer fc6_b19_lora->residual1_b19 on Chip0/Link[0] @ 22.829 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b19->residual1_b19 on Chip0/ACIMTile[6,4]
+Scheduled residual residual1_b19 on Chip0/ACIMTile[6,4] @ 22.829 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b19->fc7_b19 on Chip0/Link[0] @ 22.830 ms, dur=0.000512 ms
+Scheduled fc7_b19 on Chip0/ACIMTile[11,3] @ 22.830 dur=0.061952
+[LINK] transfer fc7_b19->fc8_b19 on Chip0/Link[0] @ 22.892 ms, dur=0.002048 ms
+Scheduled fc8_b19 on Chip0/ACIMTile[12,3] @ 22.894 dur=0.049664
+[LINK] skip shared-input residual1_b19->residual2_b19.
+[PPU Residual] Processing residual2_b19
+[LINK] skip ext-tile-acc fc8_b19->residual2_b19 on Chip0/ACIMTile[12,3]
+Scheduled residual residual2_b19 on Chip0/ACIMTile[12,3] @ 22.944 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b19->fc9_b19 on Chip0/Link[0] @ 22.945 ms, dur=0.000512 ms
+Scheduled fc9_b19 on Chip0/ACIMTile[13,3] @ 22.945 dur=0.061952
+[LINK] transfer fc9_b19->fc10_b19 on Chip0/Link[0] @ 23.007 ms, dur=0.002048 ms
+Scheduled fc10_b19 on Chip0/ACIMTile[14,3] @ 23.009 dur=0.049664
+[LINK] skip shared-input residual2_b19->residual3_b19.
+[PPU Residual] Processing residual3_b19
+[LINK] skip ext-tile-acc fc10_b19->residual3_b19 on Chip0/ACIMTile[14,3]
+Scheduled residual residual3_b19 on Chip0/ACIMTile[14,3] @ 23.059 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b19->fc11_b19 on Chip0/Link[0] @ 23.060 ms, dur=0.000512 ms
+Scheduled fc11_b19 on Chip0/ACIMTile[15,3] @ 23.060 dur=0.061952
+[LINK] transfer fc11_b19->fc12_b19 on Chip0/Link[0] @ 23.122 ms, dur=0.002048 ms
+Scheduled fc12_b19 on Chip0/ACIMTile[0,4]  @ 23.124 dur=0.049664
+[LINK] skip shared-input residual3_b19->residual4_b19.
+[PPU Residual] Processing residual4_b19
+[LINK] skip ext-tile-acc fc12_b19->residual4_b19 on Chip0/ACIMTile[0,4]
+Scheduled residual residual4_b19 on Chip0/ACIMTile[0,4] @ 23.174 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b19->fc13_b19 on Chip0/Link[0] @ 23.175 ms, dur=0.000512 ms
+Scheduled fc13_b19 on Chip0/ACIMTile[1,4]  @ 23.175 dur=0.061952
+[LINK] transfer fc13_b19->fc14_b19 on Chip0/Link[0] @ 23.237 ms, dur=0.002048 ms
+Scheduled fc14_b19 on Chip0/ACIMTile[2,4]  @ 23.239 dur=0.049664
+[LINK] skip shared-input residual4_b19->residual5_b19.
+[PPU Residual] Processing residual5_b19
+[LINK] skip ext-tile-acc fc14_b19->residual5_b19 on Chip0/ACIMTile[2,4]
+Scheduled residual residual5_b19 on Chip0/ACIMTile[2,4] @ 23.289 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b19->fc15_b19 on Chip0/Link[0] @ 23.290 ms, dur=0.000512 ms
+Scheduled fc15_b19 on Chip0/ACIMTile[3,4]  @ 23.290 dur=0.061952
+[LINK] transfer fc15_b19->fc1_b20 on Chip0/Link[0] @ 23.352 ms, dur=0.002048 ms
+Scheduled fc1_b20 on Chip0/ACIMTile[7,4]  @ 23.354 dur=0.049664
+[LINK] skip shared-input fc15_b19->fc2_b20.
+Scheduled fc2_b20 on Chip0/ACIMTile[7,4]  @ 23.354 dur=0.049664
+[LINK] skip shared-input fc15_b19->fc5_b20.
+Scheduled fc5_b20 on Chip0/ACIMTile[7,4]  @ 23.354 dur=0.049664
+[LINK] skip shared-input fc15_b19->fc5_b20_loraA.
+Scheduled fc5_b20_loraA on Chip0/PMCA_RED[0]    @ 23.354 dur=0.033333
+[LINK] transfer fc2_b20->fc3_b20 on Chip0/Link[0] @ 23.404 ms, dur=0.000512 ms
+Scheduled fc3_b20 on Chip0/ACIMTile[9,3]  @ 23.404 dur=0.049664
+[LINK] skip shared-input fc2_b20->fc3_b20_loraA.
+Scheduled fc3_b20_loraA on Chip0/PMCA_RED[0]    @ 23.404 dur=0.033333
+[LINK] skip shared-input fc2_b20->fc4_b20.
+Scheduled fc4_b20 on Chip0/ACIMTile[9,3]  @ 23.404 dur=0.049664
+[LINK] skip shared-input fc2_b20->fc4_b20_loraA.
+Scheduled fc4_b20_loraA on Chip0/PMCA_RED[1]    @ 23.404 dur=0.033333
+[LINK] transfer fc5_b20_loraA->fc5_b20_loraB on Chip0/Link[0] @ 23.404 ms, dur=0.000032 ms
+[LINK] transfer fc15_b19->fc5_b20_loraB on Chip0/Link[0] @ 23.404 ms, dur=0.002048 ms
+Scheduled fc5_b20_loraB on Chip0/PMCA_RED[2]    @ 23.406 dur=0.033333
+[LINK] transfer fc3_b20_loraA->fc3_b20_loraB on Chip0/Link[0] @ 23.438 ms, dur=0.000032 ms
+Scheduled fc3_b20_loraB on Chip0/PMCA_RED[0]    @ 23.438 dur=0.033333
+[LINK] transfer fc4_b20_loraA->fc4_b20_loraB on Chip0/Link[0] @ 23.438 ms, dur=0.000032 ms
+Scheduled fc4_b20_loraB on Chip0/PMCA_RED[1]    @ 23.438 dur=0.033333
+[LINK] transfer fc5_b20->fc5_b20_lora on Chip0/Link[0] @ 23.438 ms, dur=0.000512 ms
+[LINK] transfer fc5_b20_loraB->fc5_b20_lora on Chip0/Link[0] @ 23.440 ms, dur=0.000512 ms
+[LINK] transfer fc15_b19->fc5_b20_lora on Chip0/Link[0] @ 23.440 ms, dur=0.002048 ms
+Scheduled fc5_b20_lora on Chip0/PMCA_RED[2]    @ 23.442 dur=0.033333
+[LINK] transfer fc3_b20->fc3_b20_lora on Chip0/Link[0] @ 23.454 ms, dur=0.000512 ms
+[LINK] transfer fc3_b20_loraB->fc3_b20_lora on Chip0/Link[0] @ 23.471 ms, dur=0.000512 ms
+Scheduled fc3_b20_lora on Chip0/PMCA_RED[0]    @ 23.472 dur=0.033333
+[LINK] transfer fc4_b20->fc4_b20_lora on Chip0/Link[0] @ 23.472 ms, dur=0.000512 ms
+[LINK] transfer fc4_b20_loraB->fc4_b20_lora on Chip0/Link[0] @ 23.472 ms, dur=0.000512 ms
+Scheduled fc4_b20_lora on Chip0/PMCA_RED[1]    @ 23.473 dur=0.033333
+[LINK] transfer fc3_b20_lora->atten_b20 on Chip0/Link[0] @ 23.505 ms, dur=0.000512 ms
+[LINK] transfer fc4_b20_lora->atten_b20 on Chip0/Link[0] @ 23.506 ms, dur=0.000512 ms
+[LINK] transfer fc5_b20_lora->atten_b20 on Chip0/Link[0] @ 23.506 ms, dur=0.000512 ms
+Scheduled atten_b20 on Chip0/PMCA_RED[0]    @ 23.507 dur=0.376225
+[LINK] transfer atten_b20->fc6_b20 on Chip0/Link[0] @ 23.883 ms, dur=0.000512 ms
+Scheduled fc6_b20 on Chip0/ACIMTile[10,3] @ 23.884 dur=0.049664
+[LINK] skip shared-input atten_b20->fc6_b20_loraA.
+Scheduled fc6_b20_loraA on Chip0/PMCA_RED[0]    @ 23.884 dur=0.033333
+[LINK] transfer fc6_b20_loraA->fc6_b20_loraB on Chip0/Link[0] @ 23.917 ms, dur=0.000032 ms
+Scheduled fc6_b20_loraB on Chip0/PMCA_RED[0]    @ 23.917 dur=0.033333
+[LINK] transfer fc6_b20->fc6_b20_lora on Chip0/Link[0] @ 23.933 ms, dur=0.000512 ms
+[LINK] transfer fc6_b20_loraB->fc6_b20_lora on Chip0/Link[0] @ 23.950 ms, dur=0.000512 ms
+Scheduled fc6_b20_lora on Chip0/PMCA_RED[0]    @ 23.951 dur=0.033333
+[PPU Residual] Processing residual1_b20
+[LINK] transfer fc6_b20_lora->residual1_b20 on Chip0/Link[0] @ 23.984 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b20->residual1_b20 on Chip0/ACIMTile[7,4]
+Scheduled residual residual1_b20 on Chip0/ACIMTile[7,4] @ 23.985 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b20->fc7_b20 on Chip0/Link[0] @ 23.985 ms, dur=0.000512 ms
+Scheduled fc7_b20 on Chip0/ACIMTile[8,4]  @ 23.986 dur=0.061952
+[LINK] transfer fc7_b20->fc8_b20 on Chip0/Link[0] @ 24.048 ms, dur=0.002048 ms
+Scheduled fc8_b20 on Chip0/ACIMTile[9,4]  @ 24.050 dur=0.049664
+[LINK] skip shared-input residual1_b20->residual2_b20.
+[PPU Residual] Processing residual2_b20
+[LINK] skip ext-tile-acc fc8_b20->residual2_b20 on Chip0/ACIMTile[9,4]
+Scheduled residual residual2_b20 on Chip0/ACIMTile[9,4] @ 24.100 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b20->fc9_b20 on Chip0/Link[0] @ 24.100 ms, dur=0.000512 ms
+Scheduled fc9_b20 on Chip0/ACIMTile[10,4] @ 24.101 dur=0.061952
+[LINK] transfer fc9_b20->fc10_b20 on Chip0/Link[0] @ 24.163 ms, dur=0.002048 ms
+Scheduled fc10_b20 on Chip0/ACIMTile[11,4] @ 24.165 dur=0.049664
+[LINK] skip shared-input residual2_b20->residual3_b20.
+[PPU Residual] Processing residual3_b20
+[LINK] skip ext-tile-acc fc10_b20->residual3_b20 on Chip0/ACIMTile[11,4]
+Scheduled residual residual3_b20 on Chip0/ACIMTile[11,4] @ 24.215 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b20->fc11_b20 on Chip0/Link[0] @ 24.215 ms, dur=0.000512 ms
+Scheduled fc11_b20 on Chip0/ACIMTile[12,4] @ 24.216 dur=0.061952
+[LINK] transfer fc11_b20->fc12_b20 on Chip0/Link[0] @ 24.278 ms, dur=0.002048 ms
+Scheduled fc12_b20 on Chip0/ACIMTile[13,4] @ 24.280 dur=0.049664
+[LINK] skip shared-input residual3_b20->residual4_b20.
+[PPU Residual] Processing residual4_b20
+[LINK] skip ext-tile-acc fc12_b20->residual4_b20 on Chip0/ACIMTile[13,4]
+Scheduled residual residual4_b20 on Chip0/ACIMTile[13,4] @ 24.330 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b20->fc13_b20 on Chip0/Link[0] @ 24.330 ms, dur=0.000512 ms
+Scheduled fc13_b20 on Chip0/ACIMTile[14,4] @ 24.331 dur=0.061952
+[LINK] transfer fc13_b20->fc14_b20 on Chip0/Link[0] @ 24.393 ms, dur=0.002048 ms
+Scheduled fc14_b20 on Chip0/ACIMTile[15,4] @ 24.395 dur=0.049664
+[LINK] skip shared-input residual4_b20->residual5_b20.
+[PPU Residual] Processing residual5_b20
+[LINK] skip ext-tile-acc fc14_b20->residual5_b20 on Chip0/ACIMTile[15,4]
+Scheduled residual residual5_b20 on Chip0/ACIMTile[15,4] @ 24.445 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b20->fc15_b20 on Chip0/Link[0] @ 24.445 ms, dur=0.000512 ms
+Scheduled fc15_b20 on Chip0/ACIMTile[0,5]  @ 24.446 dur=0.061952
+[LINK] transfer fc15_b20->fc1_b21 on Chip0/Link[0] @ 24.508 ms, dur=0.002048 ms
+Scheduled fc1_b21 on Chip0/ACIMTile[1,5]  @ 24.510 dur=0.049664
+[LINK] skip shared-input fc15_b20->fc2_b21.
+Scheduled fc2_b21 on Chip0/ACIMTile[1,5]  @ 24.510 dur=0.049664
+[LINK] skip shared-input fc15_b20->fc5_b21.
+Scheduled fc5_b21 on Chip0/ACIMTile[1,5]  @ 24.510 dur=0.049664
+[LINK] skip shared-input fc15_b20->fc5_b21_loraA.
+Scheduled fc5_b21_loraA on Chip0/PMCA_RED[0]    @ 24.510 dur=0.033333
+[LINK] transfer fc2_b21->fc3_b21 on Chip0/Link[0] @ 24.559 ms, dur=0.000512 ms
+Scheduled fc3_b21 on Chip0/ACIMTile[9,3]  @ 24.560 dur=0.049664
+[LINK] skip shared-input fc2_b21->fc3_b21_loraA.
+Scheduled fc3_b21_loraA on Chip0/PMCA_RED[0]    @ 24.560 dur=0.033333
+[LINK] skip shared-input fc2_b21->fc4_b21.
+Scheduled fc4_b21 on Chip0/ACIMTile[9,3]  @ 24.560 dur=0.049664
+[LINK] skip shared-input fc2_b21->fc4_b21_loraA.
+Scheduled fc4_b21_loraA on Chip0/PMCA_RED[1]    @ 24.560 dur=0.033333
+[LINK] transfer fc5_b21_loraA->fc5_b21_loraB on Chip0/Link[0] @ 24.560 ms, dur=0.000032 ms
+[LINK] transfer fc15_b20->fc5_b21_loraB on Chip0/Link[0] @ 24.560 ms, dur=0.002048 ms
+Scheduled fc5_b21_loraB on Chip0/PMCA_RED[2]    @ 24.562 dur=0.033333
+[LINK] transfer fc3_b21_loraA->fc3_b21_loraB on Chip0/Link[0] @ 24.593 ms, dur=0.000032 ms
+Scheduled fc3_b21_loraB on Chip0/PMCA_RED[0]    @ 24.593 dur=0.033333
+[LINK] transfer fc4_b21_loraA->fc4_b21_loraB on Chip0/Link[0] @ 24.593 ms, dur=0.000032 ms
+Scheduled fc4_b21_loraB on Chip0/PMCA_RED[1]    @ 24.593 dur=0.033333
+[LINK] transfer fc5_b21->fc5_b21_lora on Chip0/Link[0] @ 24.593 ms, dur=0.000512 ms
+[LINK] transfer fc5_b21_loraB->fc5_b21_lora on Chip0/Link[0] @ 24.595 ms, dur=0.000512 ms
+[LINK] transfer fc15_b20->fc5_b21_lora on Chip0/Link[0] @ 24.596 ms, dur=0.002048 ms
+Scheduled fc5_b21_lora on Chip0/PMCA_RED[2]    @ 24.598 dur=0.033333
+[LINK] transfer fc3_b21->fc3_b21_lora on Chip0/Link[0] @ 24.610 ms, dur=0.000512 ms
+[LINK] transfer fc3_b21_loraB->fc3_b21_lora on Chip0/Link[0] @ 24.627 ms, dur=0.000512 ms
+Scheduled fc3_b21_lora on Chip0/PMCA_RED[0]    @ 24.627 dur=0.033333
+[LINK] transfer fc4_b21->fc4_b21_lora on Chip0/Link[0] @ 24.627 ms, dur=0.000512 ms
+[LINK] transfer fc4_b21_loraB->fc4_b21_lora on Chip0/Link[0] @ 24.628 ms, dur=0.000512 ms
+Scheduled fc4_b21_lora on Chip0/PMCA_RED[1]    @ 24.628 dur=0.033333
+[LINK] transfer fc3_b21_lora->atten_b21 on Chip0/Link[0] @ 24.661 ms, dur=0.000512 ms
+[LINK] transfer fc4_b21_lora->atten_b21 on Chip0/Link[0] @ 24.662 ms, dur=0.000512 ms
+[LINK] transfer fc5_b21_lora->atten_b21 on Chip0/Link[0] @ 24.662 ms, dur=0.000512 ms
+Scheduled atten_b21 on Chip0/PMCA_RED[0]    @ 24.663 dur=0.376225
+[LINK] transfer atten_b21->fc6_b21 on Chip0/Link[0] @ 25.039 ms, dur=0.000512 ms
+Scheduled fc6_b21 on Chip0/ACIMTile[10,3] @ 25.039 dur=0.049664
+[LINK] skip shared-input atten_b21->fc6_b21_loraA.
+Scheduled fc6_b21_loraA on Chip0/PMCA_RED[0]    @ 25.039 dur=0.033333
+[LINK] transfer fc6_b21_loraA->fc6_b21_loraB on Chip0/Link[0] @ 25.073 ms, dur=0.000032 ms
+Scheduled fc6_b21_loraB on Chip0/PMCA_RED[0]    @ 25.073 dur=0.033333
+[LINK] transfer fc6_b21->fc6_b21_lora on Chip0/Link[0] @ 25.089 ms, dur=0.000512 ms
+[LINK] transfer fc6_b21_loraB->fc6_b21_lora on Chip0/Link[0] @ 25.106 ms, dur=0.000512 ms
+Scheduled fc6_b21_lora on Chip0/PMCA_RED[0]    @ 25.107 dur=0.033333
+[PPU Residual] Processing residual1_b21
+[LINK] transfer fc6_b21_lora->residual1_b21 on Chip0/Link[0] @ 25.140 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b21->residual1_b21 on Chip0/ACIMTile[1,5]
+Scheduled residual residual1_b21 on Chip0/ACIMTile[1,5] @ 25.140 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b21->fc7_b21 on Chip0/Link[0] @ 25.141 ms, dur=0.000512 ms
+Scheduled fc7_b21 on Chip0/ACIMTile[8,4]  @ 25.142 dur=0.061952
+[LINK] transfer fc7_b21->fc8_b21 on Chip0/Link[0] @ 25.204 ms, dur=0.002048 ms
+Scheduled fc8_b21 on Chip0/ACIMTile[9,4]  @ 25.206 dur=0.049664
+[LINK] skip shared-input residual1_b21->residual2_b21.
+[PPU Residual] Processing residual2_b21
+[LINK] skip ext-tile-acc fc8_b21->residual2_b21 on Chip0/ACIMTile[9,4]
+Scheduled residual residual2_b21 on Chip0/ACIMTile[9,4] @ 25.255 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b21->fc9_b21 on Chip0/Link[0] @ 25.256 ms, dur=0.000512 ms
+Scheduled fc9_b21 on Chip0/ACIMTile[10,4] @ 25.257 dur=0.061952
+[LINK] transfer fc9_b21->fc10_b21 on Chip0/Link[0] @ 25.319 ms, dur=0.002048 ms
+Scheduled fc10_b21 on Chip0/ACIMTile[11,4] @ 25.321 dur=0.049664
+[LINK] skip shared-input residual2_b21->residual3_b21.
+[PPU Residual] Processing residual3_b21
+[LINK] skip ext-tile-acc fc10_b21->residual3_b21 on Chip0/ACIMTile[11,4]
+Scheduled residual residual3_b21 on Chip0/ACIMTile[11,4] @ 25.370 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b21->fc11_b21 on Chip0/Link[0] @ 25.371 ms, dur=0.000512 ms
+Scheduled fc11_b21 on Chip0/ACIMTile[12,4] @ 25.372 dur=0.061952
+[LINK] transfer fc11_b21->fc12_b21 on Chip0/Link[0] @ 25.433 ms, dur=0.002048 ms
+Scheduled fc12_b21 on Chip0/ACIMTile[13,4] @ 25.436 dur=0.049664
+[LINK] skip shared-input residual3_b21->residual4_b21.
+[PPU Residual] Processing residual4_b21
+[LINK] skip ext-tile-acc fc12_b21->residual4_b21 on Chip0/ACIMTile[13,4]
+Scheduled residual residual4_b21 on Chip0/ACIMTile[13,4] @ 25.485 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b21->fc13_b21 on Chip0/Link[0] @ 25.486 ms, dur=0.000512 ms
+Scheduled fc13_b21 on Chip0/ACIMTile[14,4] @ 25.486 dur=0.061952
+[LINK] transfer fc13_b21->fc14_b21 on Chip0/Link[0] @ 25.548 ms, dur=0.002048 ms
+Scheduled fc14_b21 on Chip0/ACIMTile[15,4] @ 25.550 dur=0.049664
+[LINK] skip shared-input residual4_b21->residual5_b21.
+[PPU Residual] Processing residual5_b21
+[LINK] skip ext-tile-acc fc14_b21->residual5_b21 on Chip0/ACIMTile[15,4]
+Scheduled residual residual5_b21 on Chip0/ACIMTile[15,4] @ 25.600 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b21->fc15_b21 on Chip0/Link[0] @ 25.601 ms, dur=0.000512 ms
+Scheduled fc15_b21 on Chip0/ACIMTile[0,5]  @ 25.601 dur=0.061952
+[LINK] transfer fc15_b21->fc1_b22 on Chip0/Link[0] @ 25.663 ms, dur=0.002048 ms
+Scheduled fc1_b22 on Chip0/ACIMTile[2,5]  @ 25.665 dur=0.049664
+[LINK] skip shared-input fc15_b21->fc2_b22.
+Scheduled fc2_b22 on Chip0/ACIMTile[2,5]  @ 25.665 dur=0.049664
+[LINK] skip shared-input fc15_b21->fc5_b22.
+Scheduled fc5_b22 on Chip0/ACIMTile[2,5]  @ 25.665 dur=0.049664
+[LINK] skip shared-input fc15_b21->fc5_b22_loraA.
+Scheduled fc5_b22_loraA on Chip0/PMCA_RED[0]    @ 25.665 dur=0.033333
+[LINK] transfer fc2_b22->fc3_b22 on Chip0/Link[0] @ 25.715 ms, dur=0.000512 ms
+Scheduled fc3_b22 on Chip0/ACIMTile[9,3]  @ 25.716 dur=0.049664
+[LINK] skip shared-input fc2_b22->fc3_b22_loraA.
+Scheduled fc3_b22_loraA on Chip0/PMCA_RED[0]    @ 25.716 dur=0.033333
+[LINK] skip shared-input fc2_b22->fc4_b22.
+Scheduled fc4_b22 on Chip0/ACIMTile[9,3]  @ 25.716 dur=0.049664
+[LINK] skip shared-input fc2_b22->fc4_b22_loraA.
+Scheduled fc4_b22_loraA on Chip0/PMCA_RED[1]    @ 25.716 dur=0.033333
+[LINK] transfer fc5_b22_loraA->fc5_b22_loraB on Chip0/Link[0] @ 25.716 ms, dur=0.000032 ms
+[LINK] transfer fc15_b21->fc5_b22_loraB on Chip0/Link[0] @ 25.716 ms, dur=0.002048 ms
+Scheduled fc5_b22_loraB on Chip0/PMCA_RED[2]    @ 25.718 dur=0.033333
+[LINK] transfer fc3_b22_loraA->fc3_b22_loraB on Chip0/Link[0] @ 25.749 ms, dur=0.000032 ms
+Scheduled fc3_b22_loraB on Chip0/PMCA_RED[0]    @ 25.749 dur=0.033333
+[LINK] transfer fc4_b22_loraA->fc4_b22_loraB on Chip0/Link[0] @ 25.749 ms, dur=0.000032 ms
+Scheduled fc4_b22_loraB on Chip0/PMCA_RED[1]    @ 25.749 dur=0.033333
+[LINK] transfer fc5_b22->fc5_b22_lora on Chip0/Link[0] @ 25.749 ms, dur=0.000512 ms
+[LINK] transfer fc5_b22_loraB->fc5_b22_lora on Chip0/Link[0] @ 25.751 ms, dur=0.000512 ms
+[LINK] transfer fc15_b21->fc5_b22_lora on Chip0/Link[0] @ 25.752 ms, dur=0.002048 ms
+Scheduled fc5_b22_lora on Chip0/PMCA_RED[2]    @ 25.754 dur=0.033333
+[LINK] transfer fc3_b22->fc3_b22_lora on Chip0/Link[0] @ 25.765 ms, dur=0.000512 ms
+[LINK] transfer fc3_b22_loraB->fc3_b22_lora on Chip0/Link[0] @ 25.782 ms, dur=0.000512 ms
+Scheduled fc3_b22_lora on Chip0/PMCA_RED[0]    @ 25.783 dur=0.033333
+[LINK] transfer fc4_b22->fc4_b22_lora on Chip0/Link[0] @ 25.783 ms, dur=0.000512 ms
+[LINK] transfer fc4_b22_loraB->fc4_b22_lora on Chip0/Link[0] @ 25.783 ms, dur=0.000512 ms
+Scheduled fc4_b22_lora on Chip0/PMCA_RED[1]    @ 25.784 dur=0.033333
+[LINK] transfer fc3_b22_lora->atten_b22 on Chip0/Link[0] @ 25.816 ms, dur=0.000512 ms
+[LINK] transfer fc4_b22_lora->atten_b22 on Chip0/Link[0] @ 25.817 ms, dur=0.000512 ms
+[LINK] transfer fc5_b22_lora->atten_b22 on Chip0/Link[0] @ 25.818 ms, dur=0.000512 ms
+Scheduled atten_b22 on Chip0/PMCA_RED[0]    @ 25.818 dur=0.376225
+[LINK] transfer atten_b22->fc6_b22 on Chip0/Link[0] @ 26.194 ms, dur=0.000512 ms
+Scheduled fc6_b22 on Chip0/ACIMTile[10,3] @ 26.195 dur=0.049664
+[LINK] skip shared-input atten_b22->fc6_b22_loraA.
+Scheduled fc6_b22_loraA on Chip0/PMCA_RED[0]    @ 26.195 dur=0.033333
+[LINK] transfer fc6_b22_loraA->fc6_b22_loraB on Chip0/Link[0] @ 26.228 ms, dur=0.000032 ms
+Scheduled fc6_b22_loraB on Chip0/PMCA_RED[0]    @ 26.228 dur=0.033333
+[LINK] transfer fc6_b22->fc6_b22_lora on Chip0/Link[0] @ 26.245 ms, dur=0.000512 ms
+[LINK] transfer fc6_b22_loraB->fc6_b22_lora on Chip0/Link[0] @ 26.262 ms, dur=0.000512 ms
+Scheduled fc6_b22_lora on Chip0/PMCA_RED[0]    @ 26.262 dur=0.033333
+[PPU Residual] Processing residual1_b22
+[LINK] transfer fc6_b22_lora->residual1_b22 on Chip0/Link[0] @ 26.295 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b22->residual1_b22 on Chip0/ACIMTile[2,5]
+Scheduled residual residual1_b22 on Chip0/ACIMTile[2,5] @ 26.296 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b22->fc7_b22 on Chip0/Link[0] @ 26.297 ms, dur=0.000512 ms
+Scheduled fc7_b22 on Chip0/ACIMTile[8,4]  @ 26.297 dur=0.061952
+[LINK] transfer fc7_b22->fc8_b22 on Chip0/Link[0] @ 26.359 ms, dur=0.002048 ms
+Scheduled fc8_b22 on Chip0/ACIMTile[9,4]  @ 26.361 dur=0.049664
+[LINK] skip shared-input residual1_b22->residual2_b22.
+[PPU Residual] Processing residual2_b22
+[LINK] skip ext-tile-acc fc8_b22->residual2_b22 on Chip0/ACIMTile[9,4]
+Scheduled residual residual2_b22 on Chip0/ACIMTile[9,4] @ 26.411 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b22->fc9_b22 on Chip0/Link[0] @ 26.412 ms, dur=0.000512 ms
+Scheduled fc9_b22 on Chip0/ACIMTile[10,4] @ 26.412 dur=0.061952
+[LINK] transfer fc9_b22->fc10_b22 on Chip0/Link[0] @ 26.474 ms, dur=0.002048 ms
+Scheduled fc10_b22 on Chip0/ACIMTile[11,4] @ 26.476 dur=0.049664
+[LINK] skip shared-input residual2_b22->residual3_b22.
+[PPU Residual] Processing residual3_b22
+[LINK] skip ext-tile-acc fc10_b22->residual3_b22 on Chip0/ACIMTile[11,4]
+Scheduled residual residual3_b22 on Chip0/ACIMTile[11,4] @ 26.526 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b22->fc11_b22 on Chip0/Link[0] @ 26.527 ms, dur=0.000512 ms
+Scheduled fc11_b22 on Chip0/ACIMTile[12,4] @ 26.527 dur=0.061952
+[LINK] transfer fc11_b22->fc12_b22 on Chip0/Link[0] @ 26.589 ms, dur=0.002048 ms
+Scheduled fc12_b22 on Chip0/ACIMTile[13,4] @ 26.591 dur=0.049664
+[LINK] skip shared-input residual3_b22->residual4_b22.
+[PPU Residual] Processing residual4_b22
+[LINK] skip ext-tile-acc fc12_b22->residual4_b22 on Chip0/ACIMTile[13,4]
+Scheduled residual residual4_b22 on Chip0/ACIMTile[13,4] @ 26.641 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b22->fc13_b22 on Chip0/Link[0] @ 26.642 ms, dur=0.000512 ms
+Scheduled fc13_b22 on Chip0/ACIMTile[14,4] @ 26.642 dur=0.061952
+[LINK] transfer fc13_b22->fc14_b22 on Chip0/Link[0] @ 26.704 ms, dur=0.002048 ms
+Scheduled fc14_b22 on Chip0/ACIMTile[15,4] @ 26.706 dur=0.049664
+[LINK] skip shared-input residual4_b22->residual5_b22.
+[PPU Residual] Processing residual5_b22
+[LINK] skip ext-tile-acc fc14_b22->residual5_b22 on Chip0/ACIMTile[15,4]
+Scheduled residual residual5_b22 on Chip0/ACIMTile[15,4] @ 26.756 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b22->fc15_b22 on Chip0/Link[0] @ 26.757 ms, dur=0.000512 ms
+Scheduled fc15_b22 on Chip0/ACIMTile[0,5]  @ 26.757 dur=0.061952
+[LINK] transfer fc15_b22->fc1_b23 on Chip0/Link[0] @ 26.819 ms, dur=0.002048 ms
+Scheduled fc1_b23 on Chip0/ACIMTile[3,5]  @ 26.821 dur=0.049664
+[LINK] skip shared-input fc15_b22->fc2_b23.
+Scheduled fc2_b23 on Chip0/ACIMTile[3,5]  @ 26.821 dur=0.049664
+[LINK] skip shared-input fc15_b22->fc5_b23.
+Scheduled fc5_b23 on Chip0/ACIMTile[3,5]  @ 26.821 dur=0.049664
+[LINK] skip shared-input fc15_b22->fc5_b23_loraA.
+Scheduled fc5_b23_loraA on Chip0/PMCA_RED[0]    @ 26.821 dur=0.033333
+[LINK] transfer fc2_b23->fc3_b23 on Chip0/Link[0] @ 26.871 ms, dur=0.000512 ms
+Scheduled fc3_b23 on Chip0/ACIMTile[9,3]  @ 26.871 dur=0.049664
+[LINK] skip shared-input fc2_b23->fc3_b23_loraA.
+Scheduled fc3_b23_loraA on Chip0/PMCA_RED[0]    @ 26.871 dur=0.033333
+[LINK] skip shared-input fc2_b23->fc4_b23.
+Scheduled fc4_b23 on Chip0/ACIMTile[9,3]  @ 26.871 dur=0.049664
+[LINK] skip shared-input fc2_b23->fc4_b23_loraA.
+Scheduled fc4_b23_loraA on Chip0/PMCA_RED[1]    @ 26.871 dur=0.033333
+[LINK] transfer fc5_b23_loraA->fc5_b23_loraB on Chip0/Link[0] @ 26.871 ms, dur=0.000032 ms
+[LINK] transfer fc15_b22->fc5_b23_loraB on Chip0/Link[0] @ 26.871 ms, dur=0.002048 ms
+Scheduled fc5_b23_loraB on Chip0/PMCA_RED[2]    @ 26.873 dur=0.033333
+[LINK] transfer fc3_b23_loraA->fc3_b23_loraB on Chip0/Link[0] @ 26.905 ms, dur=0.000032 ms
+Scheduled fc3_b23_loraB on Chip0/PMCA_RED[0]    @ 26.905 dur=0.033333
+[LINK] transfer fc4_b23_loraA->fc4_b23_loraB on Chip0/Link[0] @ 26.905 ms, dur=0.000032 ms
+Scheduled fc4_b23_loraB on Chip0/PMCA_RED[1]    @ 26.905 dur=0.033333
+[LINK] transfer fc5_b23->fc5_b23_lora on Chip0/Link[0] @ 26.905 ms, dur=0.000512 ms
+[LINK] transfer fc5_b23_loraB->fc5_b23_lora on Chip0/Link[0] @ 26.907 ms, dur=0.000512 ms
+[LINK] transfer fc15_b22->fc5_b23_lora on Chip0/Link[0] @ 26.907 ms, dur=0.002048 ms
+Scheduled fc5_b23_lora on Chip0/PMCA_RED[2]    @ 26.909 dur=0.033333
+[LINK] transfer fc3_b23->fc3_b23_lora on Chip0/Link[0] @ 26.921 ms, dur=0.000512 ms
+[LINK] transfer fc3_b23_loraB->fc3_b23_lora on Chip0/Link[0] @ 26.938 ms, dur=0.000512 ms
+Scheduled fc3_b23_lora on Chip0/PMCA_RED[0]    @ 26.938 dur=0.033333
+[LINK] transfer fc4_b23->fc4_b23_lora on Chip0/Link[0] @ 26.938 ms, dur=0.000512 ms
+[LINK] transfer fc4_b23_loraB->fc4_b23_lora on Chip0/Link[0] @ 26.939 ms, dur=0.000512 ms
+Scheduled fc4_b23_lora on Chip0/PMCA_RED[1]    @ 26.939 dur=0.033333
+[LINK] transfer fc3_b23_lora->atten_b23 on Chip0/Link[0] @ 26.972 ms, dur=0.000512 ms
+[LINK] transfer fc4_b23_lora->atten_b23 on Chip0/Link[0] @ 26.973 ms, dur=0.000512 ms
+[LINK] transfer fc5_b23_lora->atten_b23 on Chip0/Link[0] @ 26.973 ms, dur=0.000512 ms
+Scheduled atten_b23 on Chip0/PMCA_RED[0]    @ 26.974 dur=0.376225
+[LINK] transfer atten_b23->fc6_b23 on Chip0/Link[0] @ 27.350 ms, dur=0.000512 ms
+Scheduled fc6_b23 on Chip0/ACIMTile[10,3] @ 27.351 dur=0.049664
+[LINK] skip shared-input atten_b23->fc6_b23_loraA.
+Scheduled fc6_b23_loraA on Chip0/PMCA_RED[0]    @ 27.351 dur=0.033333
+[LINK] transfer fc6_b23_loraA->fc6_b23_loraB on Chip0/Link[0] @ 27.384 ms, dur=0.000032 ms
+Scheduled fc6_b23_loraB on Chip0/PMCA_RED[0]    @ 27.384 dur=0.033333
+[LINK] transfer fc6_b23->fc6_b23_lora on Chip0/Link[0] @ 27.400 ms, dur=0.000512 ms
+[LINK] transfer fc6_b23_loraB->fc6_b23_lora on Chip0/Link[0] @ 27.417 ms, dur=0.000512 ms
+Scheduled fc6_b23_lora on Chip0/PMCA_RED[0]    @ 27.418 dur=0.033333
+[PPU Residual] Processing residual1_b23
+[LINK] transfer fc6_b23_lora->residual1_b23 on Chip0/Link[0] @ 27.451 ms, dur=0.0005 ms
+[LINK] skip ext-tile-acc fc1_b23->residual1_b23 on Chip0/ACIMTile[3,5]
+Scheduled residual residual1_b23 on Chip0/ACIMTile[3,5] @ 27.452 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual1_b23->fc7_b23 on Chip0/Link[0] @ 27.452 ms, dur=0.000512 ms
+Scheduled fc7_b23 on Chip0/ACIMTile[8,4]  @ 27.453 dur=0.061952
+[LINK] transfer fc7_b23->fc8_b23 on Chip0/Link[0] @ 27.515 ms, dur=0.002048 ms
+Scheduled fc8_b23 on Chip0/ACIMTile[9,4]  @ 27.517 dur=0.049664
+[LINK] skip shared-input residual1_b23->residual2_b23.
+[PPU Residual] Processing residual2_b23
+[LINK] skip ext-tile-acc fc8_b23->residual2_b23 on Chip0/ACIMTile[9,4]
+Scheduled residual residual2_b23 on Chip0/ACIMTile[9,4] @ 27.567 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual2_b23->fc9_b23 on Chip0/Link[0] @ 27.567 ms, dur=0.000512 ms
+Scheduled fc9_b23 on Chip0/ACIMTile[10,4] @ 27.568 dur=0.061952
+[LINK] transfer fc9_b23->fc10_b23 on Chip0/Link[0] @ 27.630 ms, dur=0.002048 ms
+Scheduled fc10_b23 on Chip0/ACIMTile[11,4] @ 27.632 dur=0.049664
+[LINK] skip shared-input residual2_b23->residual3_b23.
+[PPU Residual] Processing residual3_b23
+[LINK] skip ext-tile-acc fc10_b23->residual3_b23 on Chip0/ACIMTile[11,4]
+Scheduled residual residual3_b23 on Chip0/ACIMTile[11,4] @ 27.681 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual3_b23->fc11_b23 on Chip0/Link[0] @ 27.682 ms, dur=0.000512 ms
+Scheduled fc11_b23 on Chip0/ACIMTile[12,4] @ 27.683 dur=0.061952
+[LINK] transfer fc11_b23->fc12_b23 on Chip0/Link[0] @ 27.745 ms, dur=0.002048 ms
+Scheduled fc12_b23 on Chip0/ACIMTile[13,4] @ 27.747 dur=0.049664
+[LINK] skip shared-input residual3_b23->residual4_b23.
+[PPU Residual] Processing residual4_b23
+[LINK] skip ext-tile-acc fc12_b23->residual4_b23 on Chip0/ACIMTile[13,4]
+Scheduled residual residual4_b23 on Chip0/ACIMTile[13,4] @ 27.796 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual4_b23->fc13_b23 on Chip0/Link[0] @ 27.797 ms, dur=0.000512 ms
+Scheduled fc13_b23 on Chip0/ACIMTile[14,4] @ 27.798 dur=0.061952
+[LINK] transfer fc13_b23->fc14_b23 on Chip0/Link[0] @ 27.860 ms, dur=0.002048 ms
+Scheduled fc14_b23 on Chip0/ACIMTile[15,4] @ 27.862 dur=0.049664
+[LINK] skip shared-input residual4_b23->residual5_b23.
+[PPU Residual] Processing residual5_b23
+[LINK] skip ext-tile-acc fc14_b23->residual5_b23 on Chip0/ACIMTile[15,4]
+Scheduled residual residual5_b23 on Chip0/ACIMTile[15,4] @ 27.911 dur=0.000768 ms (ext_tile_acc=True, not_from_analog=False)
+[LINK] transfer residual5_b23->fc15_b23 on Chip0/Link[0] @ 27.912 ms, dur=0.000512 ms
+Scheduled fc15_b23 on Chip0/ACIMTile[0,5]  @ 27.913 dur=0.061952
+[Serial Schedule Complete] total latency: 27.974588 ms
+ === Total latency: 27.974588 ms === 
+
+
+=== Execution time: 6.82 seconds ===
