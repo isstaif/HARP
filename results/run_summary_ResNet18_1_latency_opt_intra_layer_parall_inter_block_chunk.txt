@@ -1,0 +1,89 @@
+[Scheduler] Using 8 PMCA_RED and 0 PMCA and 0 DA0
+Scheduled fc_conv1_chunk0 on Chip0/ACIMTile[0,0]  @ 0.000000 dur=0.380928
+[LINK] transfer fc_conv1_chunk0->fc_conv_a_b0_chunk0 on Chip0/Link[0] @ 0.380928 ms, dur=0.002048 ms
+Scheduled fc_conv_a_b0_chunk0 on Chip0/ACIMTile[1,0],Chip0/ACIMTile[2,0] @ 0.382976 dur=0.389120
+[LINK] transfer fc_conv_a_b0_chunk0->fc_conv_b_b0_chunk0 on Chip0/Link[0] @ 0.772096 ms, dur=0.002048 ms
+Scheduled fc_conv_b_b0_chunk0 on Chip0/ACIMTile[3,0],Chip0/ACIMTile[4,0] @ 0.774144 dur=0.389120
+[PPU Residual] Processing residual_b0
+[LINK] skip ext-tile-acc fc_conv_b_b0->residual_b0 on Chip0/ACIMTile[3,0]
+[LINK] transfer fc_conv1_chunk0->residual_b0_chunk0 on Chip0/Link[0] @ 0.382976 ms, dur=0.002048 ms
+Scheduled residual residual_b0 on Chip0/ACIMTile[3,0] @ 1.163264 dur=0.006144 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b0_chunk0 on Chip0/ACIMTile[3,0]  @ 1.163264 dur=0.006144
+[LINK] transfer residual_b0_chunk0->fc_conv_a_b1_chunk0 on Chip0/Link[0] @ 1.169408 ms, dur=0.002048 ms
+Scheduled fc_conv_a_b1_chunk0 on Chip0/ACIMTile[1,0],Chip0/ACIMTile[2,0] @ 1.171456 dur=0.389120
+[LINK] transfer fc_conv_a_b1_chunk0->fc_conv_b_b1_chunk0 on Chip0/Link[0] @ 1.560576 ms, dur=0.002048 ms
+Scheduled fc_conv_b_b1_chunk0 on Chip0/ACIMTile[3,0],Chip0/ACIMTile[4,0] @ 1.562624 dur=0.389120
+[LINK] skip shared-input residual_b0_chunk0->residual_b1.
+[PPU Residual] Processing residual_b1
+[LINK] skip ext-tile-acc fc_conv_b_b1->residual_b1 on Chip0/ACIMTile[3,0]
+Scheduled residual residual_b1 on Chip0/ACIMTile[3,0] @ 1.951744 dur=0.006144 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b1_chunk0 on Chip0/ACIMTile[3,0]  @ 1.951744 dur=0.006144
+[LINK] transfer residual_b1_chunk0->fc_conv_a_b2_chunk0 on Chip0/Link[0] @ 1.957888 ms, dur=0.002048 ms
+Scheduled fc_conv_a_b2_chunk0 on Chip0/ACIMTile[6,0],Chip0/ACIMTile[7,0] @ 1.959936 dur=0.101376
+[LINK] skip shared-input residual_b1_chunk0->fc_proj_b2.
+Scheduled fc_proj_b2_chunk0 on Chip0/ACIMTile[6,0]  @ 1.959936 dur=0.099328
+[LINK] transfer fc_conv_a_b2_chunk0->fc_conv_b_b2_chunk0 on Chip0/Link[0] @ 2.061312 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b2_chunk0 on Chip0/ACIMTile[8,0],Chip0/ACIMTile[9,0],Chip0/ACIMTile[10,0] @ 2.062336 dur=0.103424
+[PPU Residual] Processing residual_b2
+[LINK] skip ext-tile-acc fc_conv_b_b2->residual_b2 on Chip0/ACIMTile[8,0]
+[LINK] transfer fc_proj_b2_chunk0->residual_b2_chunk0 on Chip0/Link[0] @ 2.059264 ms, dur=0.001024 ms
+Scheduled residual residual_b2 on Chip0/ACIMTile[8,0] @ 2.165760 dur=0.001536 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b2_chunk0 on Chip0/ACIMTile[8,0]  @ 2.165760 dur=0.001536
+[LINK] transfer residual_b2_chunk0->fc_conv_a_b3_chunk0 on Chip0/Link[0] @ 2.167296 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b3_chunk0 on Chip0/ACIMTile[11,0],Chip0/ACIMTile[12,0],Chip0/ACIMTile[13,0] @ 2.168320 dur=0.103424
+[LINK] transfer fc_conv_a_b3_chunk0->fc_conv_b_b3_chunk0 on Chip0/Link[0] @ 2.271744 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b3_chunk0 on Chip0/ACIMTile[8,0],Chip0/ACIMTile[9,0],Chip0/ACIMTile[10,0] @ 2.272768 dur=0.103424
+[LINK] skip shared-input residual_b2_chunk0->residual_b3.
+[PPU Residual] Processing residual_b3
+[LINK] skip ext-tile-acc fc_conv_b_b3->residual_b3 on Chip0/ACIMTile[8,0]
+Scheduled residual residual_b3 on Chip0/ACIMTile[8,0] @ 2.376192 dur=0.001536 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b3_chunk0 on Chip0/ACIMTile[8,0]  @ 2.376192 dur=0.001536
+[LINK] transfer residual_b3_chunk0->fc_conv_a_b4_chunk0 on Chip0/Link[0] @ 2.377728 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b4_chunk0 on Chip0/ACIMTile[0,1],Chip0/ACIMTile[14,0],Chip0/ACIMTile[15,0] @ 2.378752 dur=0.027904
+[LINK] skip shared-input residual_b3_chunk0->fc_proj_b4.
+Scheduled fc_proj_b4_chunk0 on Chip0/ACIMTile[14,0] @ 2.378752 dur=0.026880
+[LINK] transfer fc_conv_a_b4_chunk0->fc_conv_b_b4_chunk0 on Chip0/Link[0] @ 2.406656 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b4_chunk0 on Chip0/ACIMTile[1,1],Chip0/ACIMTile[2,1],Chip0/ACIMTile[3,1],Chip0/ACIMTile[4,1],Chip0/ACIMTile[5,1] @ 2.407168 dur=0.028928
+[PPU Residual] Processing residual_b4
+[LINK] skip ext-tile-acc fc_conv_b_b4->residual_b4 on Chip0/ACIMTile[1,1]
+[LINK] transfer fc_proj_b4_chunk0->residual_b4_chunk0 on Chip0/Link[0] @ 2.405632 ms, dur=0.000512 ms
+Scheduled residual residual_b4 on Chip0/ACIMTile[1,1] @ 2.436096 dur=0.000384 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b4_chunk0 on Chip0/ACIMTile[1,1]  @ 2.436096 dur=0.000384
+[LINK] transfer residual_b4_chunk0->fc_conv_a_b5_chunk0 on Chip0/Link[0] @ 2.436480 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b5_chunk0 on Chip0/ACIMTile[6,1],Chip0/ACIMTile[7,1],Chip0/ACIMTile[8,1],Chip0/ACIMTile[9,1],Chip0/ACIMTile[10,1] @ 2.436992 dur=0.028928
+[LINK] transfer fc_conv_a_b5_chunk0->fc_conv_b_b5_chunk0 on Chip0/Link[0] @ 2.465920 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b5_chunk0 on Chip0/ACIMTile[1,1],Chip0/ACIMTile[2,1],Chip0/ACIMTile[3,1],Chip0/ACIMTile[4,1],Chip0/ACIMTile[5,1] @ 2.466432 dur=0.028928
+[LINK] skip shared-input residual_b4_chunk0->residual_b5.
+[PPU Residual] Processing residual_b5
+[LINK] skip ext-tile-acc fc_conv_b_b5->residual_b5 on Chip0/ACIMTile[1,1]
+Scheduled residual residual_b5 on Chip0/ACIMTile[1,1] @ 2.495360 dur=0.000384 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b5_chunk0 on Chip0/ACIMTile[1,1]  @ 2.495360 dur=0.000384
+[LINK] transfer residual_b5_chunk0->fc_conv_a_b6_chunk0 on Chip0/Link[0] @ 2.495744 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b6_chunk0 on Chip0/ACIMTile[11,1],Chip0/ACIMTile[12,1],Chip0/ACIMTile[13,1],Chip0/ACIMTile[14,1],Chip0/ACIMTile[15,1] @ 2.496256 dur=0.008256
+[LINK] skip shared-input residual_b5_chunk0->fc_proj_b6.
+Scheduled fc_proj_b6_chunk0 on Chip0/ACIMTile[0,2]  @ 2.496256 dur=0.007744
+[LINK] transfer fc_conv_a_b6_chunk0->fc_conv_b_b6_chunk0 on Chip0/Link[0] @ 2.504512 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b6_chunk0 on Chip0/ACIMTile[1,2],Chip0/ACIMTile[2,2],Chip0/ACIMTile[3,2],Chip0/ACIMTile[4,2],Chip0/ACIMTile[5,2],Chip0/ACIMTile[6,2],Chip0/ACIMTile[7,2],Chip0/ACIMTile[8,2],Chip0/ACIMTile[9,2] @ 2.504768 dur=0.008768
+[PPU Residual] Processing residual_b6
+[LINK] skip ext-tile-acc fc_conv_b_b6->residual_b6 on Chip0/ACIMTile[1,2]
+[LINK] transfer fc_proj_b6_chunk0->residual_b6_chunk0 on Chip0/Link[0] @ 2.504000 ms, dur=0.000256 ms
+Scheduled residual residual_b6 on Chip0/ACIMTile[1,2] @ 2.513536 dur=0.000096 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b6_chunk0 on Chip0/ACIMTile[1,2]  @ 2.513536 dur=0.000096
+[LINK] transfer residual_b6_chunk0->fc_conv_a_b7_chunk0 on Chip0/Link[0] @ 2.513632 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b7_chunk0 on Chip0/ACIMTile[0,3],Chip0/ACIMTile[1,3],Chip0/ACIMTile[2,3],Chip0/ACIMTile[10,2],Chip0/ACIMTile[11,2],Chip0/ACIMTile[12,2],Chip0/ACIMTile[13,2],Chip0/ACIMTile[14,2],Chip0/ACIMTile[15,2] @ 2.513888 dur=0.008768
+[LINK] transfer fc_conv_a_b7_chunk0->fc_conv_b_b7_chunk0 on Chip0/Link[0] @ 2.522656 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b7_chunk0 on Chip0/ACIMTile[3,3],Chip0/ACIMTile[4,3],Chip0/ACIMTile[5,3],Chip0/ACIMTile[6,3],Chip0/ACIMTile[7,3],Chip0/ACIMTile[8,3],Chip0/ACIMTile[9,3],Chip0/ACIMTile[10,3],Chip0/ACIMTile[11,3] @ 2.522912 dur=0.008768
+[LINK] skip shared-input residual_b6_chunk0->residual_b7.
+[PPU Residual] Processing residual_b7
+[LINK] skip ext-tile-acc fc_conv_b_b7->residual_b7 on Chip0/ACIMTile[3,3]
+Scheduled residual residual_b7 on Chip0/ACIMTile[3,3] @ 2.531680 dur=0.000096 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b7_chunk0 on Chip0/ACIMTile[3,3]  @ 2.531680 dur=0.000096
+[LINK] transfer residual_b7_chunk0->avgpool on Chip0/Link[0] @ 2.531776 ms, dur=0.000256 ms
+Scheduled avgpool on Chip0/PMCA_RED[0]    @ 2.532032 dur=0.008677
+[LINK] transfer avgpool->fc_chunk0 on Chip0/Link[0] @ 2.540709 ms, dur=0.000016 ms
+Scheduled fc_chunk0 on Chip0/ACIMTile[5,0]  @ 2.540725 dur=0.000358
+[Block level pipeline Schedule Complete (1)] total latency: 2.541084 ms
+ === Total latency: 2.541084 ms === 
+
+
+=== Execution time: 2.37 seconds ===

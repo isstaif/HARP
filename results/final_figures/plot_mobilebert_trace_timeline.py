@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Figure 10 - Execution timeline of the first two encoder blocks (b0, b1).
+MobileBERT execution timeline of one encoder block (default b0), SEQ vs PAR,
+with and without LoRA.
 
 A static, paper-ready rendering of trace_timeline_viewer.html: same trace
 parser, same op categories and colours, same lane ordering. Four traces:
@@ -9,15 +10,18 @@ parser, same op categories and colours, same lane ordering. Four traces:
     PAR  = *_latency_opt_intra_layer_parall_inter_block_chunk.txt
     for MobileBERT and MobileBERTLoRA.
 
-Layout: rows = SEQ / PAR (shared time axis within a row),
+Layout: rows = SEQ / PAR (one time axis shared by all panels),
         columns = base / +LoRA (shared lanes within a row).
-Block b1 is drawn as a lighter tint of the same colour so the overlap
-of consecutive blocks under pipelining is visible.
+With --blocks 0,1, block b1 is drawn as a lighter tint of the same colour so
+the overlap of consecutive blocks under pipelining is visible.
+
+Writes mobilebert_trace_timeline.pdf and .png (b0); other block sets get a
+suffix, e.g. mobilebert_trace_timeline_b0_b1.
 
 Usage:
-    python plot_fig10_trace_timeline.py            # blocks b0 and b1
-    python plot_fig10_trace_timeline.py --blocks 0 # single block b0
-    python plot_fig10_trace_timeline.py --results ~/HARP/results --out ~/HARP/results/paper_figures
+    python plot_mobilebert_trace_timeline.py                # block b0, logs two folders up (results/)
+    python plot_mobilebert_trace_timeline.py --blocks 0,1   # blocks b0 and b1
+    python plot_mobilebert_trace_timeline.py --results ~/HARP/results --out ~/HARP/results/paper_figures/final
 """
 import argparse
 import os
@@ -29,7 +33,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
 from matplotlib.patches import Patch
 
-BLOCKS = (0, 1)
+BLOCKS = (0,)
 
 # ------------------------------------------------------------------ parsing
 # (identical regexes and rules to trace_timeline_viewer.html)
@@ -150,10 +154,12 @@ def colour(o):
 def main():
     ap = argparse.ArgumentParser()
     here = os.path.dirname(os.path.abspath(__file__))
-    ap.add_argument("--results", default=os.path.dirname(here))
-    ap.add_argument("--out", default=here)
-    ap.add_argument("--blocks", default="0,1",
-                    help="comma-separated blocks to show, e.g. 0 or 0,1 (default 0,1)")
+    ap.add_argument("--results", default=os.path.dirname(os.path.dirname(here)),
+                    help="folder with the run_summary_*.txt logs (default: two folders up)")
+    ap.add_argument("--out", default=here, help="output folder")
+    ap.add_argument("--blocks", default="0",
+                    help="comma-separated blocks to show, e.g. 0 or 0,1 (default 0)")
+    ap.add_argument("--name", default="mobilebert_trace_timeline", help="output file stem")
     a = ap.parse_args()
     global BLOCKS
     BLOCKS = tuple(int(b) for b in a.blocks.split(","))
@@ -172,7 +178,7 @@ def main():
 
     nlanes = {r: len({o["res"] for m, _ in cols for o in data[r, m]}) for r in rows}
     fig, axs = plt.subplots(
-        2, 2, figsize=(COL2, 4.6), sharey="row",
+        2, 2, figsize=(COL2, 4.6), sharey="row", sharex=True,
         gridspec_kw=dict(height_ratios=[nlanes["SEQ"], nlanes["PAR"]],
                          hspace=0.55, wspace=0.06))
 
@@ -180,8 +186,9 @@ def main():
         lanes = sorted({o["res"] for m, _ in cols for o in data[r, m]}, key=lane_key)
         li = {l: i for i, l in enumerate(lanes)}
         n_special = sum(lane_rank(l) < 4 for l in lanes)
-        xmax = max(o["s"] + o["d"] for m, _ in cols for o in data[r, m])
-        xmin = min(o["s"] for m, _ in cols for o in data[r, m])
+        # one time range for all four panels, so every panel has the same scale
+        xmax = max(o["s"] + o["d"] for v in data.values() for o in v)
+        xmin = min(o["s"] for v in data.values() for o in v)
         pad = 0.02 * (xmax - xmin)
         for ci, (m, title) in enumerate(cols):
             ax = axs[ri, ci]
@@ -202,15 +209,19 @@ def main():
             for b in BLOCKS:
                 bo = [o for o in ops if o["blk"] == b]
                 info[b] = (min(o["s"] for o in bo), max(o["s"] + o["d"] for o in bo))
+            last_lbl = -1e9
             for b in BLOCKS:
                 s = info[b][0]
                 ax.axvline(s, color="#5d6b78", lw=0.5, ls=(0, (2, 2)), zorder=4)
-                ax.text(s, 1.0, f" b{b}", transform=ax.get_xaxis_transform(),
+                # keep block labels from running into each other on a shared axis
+                lx = max(s, last_lbl + 0.055 * (xmax - xmin))
+                ax.text(lx, 1.0, f" b{b}", transform=ax.get_xaxis_transform(),
                         ha="left", va="bottom", fontsize=6.8, color=TXT)
+                last_lbl = lx
             end = info[BLOCKS[-1]][1]
             ax.axvline(end, color="#c4441a", lw=0.7, zorder=4)
             ax.text(end, 1.0, f"{end:.2f} ms ", transform=ax.get_xaxis_transform(),
-                    ha="right" if ci == 0 or end > xmax * 0.8 else "left",
+                    ha="left" if end - xmin < 0.3 * (xmax - xmin) else "right",
                     va="bottom", fontsize=6.8, color="#c4441a")
             ax.set_xlim(xmin - pad, xmax + pad)
             ax.set_ylim(len(lanes) - 0.5, -0.5)
@@ -221,6 +232,7 @@ def main():
             ax.spines["left"].set_visible(False)
             ax.tick_params(axis="y", length=0, pad=2)
             ax.set_xlabel("Time (ms)")
+            ax.tick_params(axis="x", labelbottom=True)
             ax.set_title(f"({'abcd'[2*ri+ci]}) {r} – {title}", pad=11)
 
     # legend: op types present + block shading key
@@ -235,7 +247,7 @@ def main():
                frameon=False, handlelength=1.2, columnspacing=1.2)
 
     os.makedirs(a.out, exist_ok=True)
-    name = "fig10_trace_timeline_" + "_".join(f"b{b}" for b in BLOCKS)
+    name = a.name if BLOCKS == (0,) else a.name + "_" + "_".join(f"b{b}" for b in BLOCKS)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(a.out, f"{name}.{ext}"), bbox_inches="tight")
     print("wrote", os.path.join(a.out, name + ".{pdf,png}"))

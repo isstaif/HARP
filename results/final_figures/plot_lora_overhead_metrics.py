@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Figure 6 - LoRA overhead on MobileBERT under SEQ and PAR mapping.
+LoRA overhead on MobileBERT under SEQ and PAR mapping (headline metrics).
 
 Reads the four HARP result logs:
     SEQ-MobileBERT, SEQ-MobileBERTLoRA, PAR-MobileBERT, PAR-MobileBERTLoRA
-and writes fig6_lora_overhead_metrics.pdf and .png.
+and writes mobilebert_lora_overhead_metrics.pdf and .png.
 
 Usage:
-    python plot_fig6.py                         # results in this script's parent folder
-    python plot_fig6.py --results ~/HARP/results --out ~/HARP/results/paper_figures
+    python plot_lora_overhead_metrics.py                         # logs two folders up (results/)
+    python plot_lora_overhead_metrics.py --results ~/HARP/results --out ~/HARP/results/paper_figures/final
 """
 import argparse
 import os
@@ -105,10 +105,10 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results", default=os.path.dirname(here),
+    ap.add_argument("--results", default=os.path.dirname(os.path.dirname(here)),
                     help="folder containing the four HARP result logs")
     ap.add_argument("--out", default=here, help="output folder")
-    ap.add_argument("--name", default="fig6_lora_overhead_metrics", help="output file stem")
+    ap.add_argument("--name", default="mobilebert_lora_overhead_metrics", help="output file stem")
     args = ap.parse_args()
 
     D = {}

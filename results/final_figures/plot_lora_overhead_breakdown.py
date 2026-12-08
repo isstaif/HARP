@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Figure 9 - Where the LoRA overhead comes from (SEQ and PAR mapping).
+Where the LoRA overhead on MobileBERT comes from (SEQ and PAR mapping).
 
   (a) Energy breakdown per hardware unit (stacked, sums to total energy)
   (b) Per-operator busy time
 
 Reads the four HARP result logs:
     SEQ-MobileBERT, SEQ-MobileBERTLoRA, PAR-MobileBERT, PAR-MobileBERTLoRA
-and writes fig9_lora_overhead_breakdown.pdf and .png.
+and writes mobilebert_lora_overhead_breakdown.pdf and .png.
 
 Usage:
-    python plot_fig9.py
-    python plot_fig9.py --results ~/HARP/results --out ~/HARP/results/paper_figures
+    python plot_lora_overhead_breakdown.py
+    python plot_lora_overhead_breakdown.py --results ~/HARP/results --out ~/HARP/results/paper_figures/final
 """
 import argparse
 import os
@@ -107,9 +107,9 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results", default=os.path.dirname(here))
+    ap.add_argument("--results", default=os.path.dirname(os.path.dirname(here)))
     ap.add_argument("--out", default=here)
-    ap.add_argument("--name", default="fig9_lora_overhead_breakdown")
+    ap.add_argument("--name", default="mobilebert_lora_overhead_breakdown")
     args = ap.parse_args()
 
     D = {}
