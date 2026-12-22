@@ -1,0 +1,851 @@
+[Scheduler] Using 2 PMCA_RED and 0 PMCA and 0 DA0
+Scheduled fc_conv1_chunk0 on Chip0/ACIMTile[0,0]  @ 0.000000 dur=0.380928
+[LINK] transfer fc_conv1_chunk0->fc_conv_a_b0_chunk0 on Chip0/Link[0] @ 0.380928 ms, dur=0.002048 ms
+Scheduled fc_conv_a_b0_chunk0 on Chip0/ACIMTile[1,0],Chip0/ACIMTile[2,0] @ 0.382976 dur=0.389120
+[LINK] transfer fc_conv1_chunk0->fc_conv_a_b0_loraA_split0 on Chip0/Link[0] @ 0.382976 ms, dur=0.002048 ms
+Scheduled layer split fc_conv_a_b0_loraA_split0_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 0.385 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split0_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 0.405 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split0_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 0.425 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split0_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 0.445 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split0_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 0.465 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split0_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 0.484 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split0_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 0.504 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split0_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 0.524 dur=0.019891
+Scheduled fc_conv_a_b0_loraA_split0 on Chip0/PMCA_RED[0]    @ 0.385 dur=0.159126
+[LINK] skip splitted layer fc_conv1_chunk0->fc_conv_a_b0_loraA_split1.
+Scheduled layer split fc_conv_a_b0_loraA_split1_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 0.385 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split1_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 0.405 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split1_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 0.425 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split1_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 0.445 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split1_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 0.465 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split1_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 0.484 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split1_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 0.504 dur=0.019891
+Scheduled layer split fc_conv_a_b0_loraA_split1_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 0.524 dur=0.019891
+Scheduled fc_conv_a_b0_loraA_split1 on Chip0/PMCA_RED[1]    @ 0.385 dur=0.159126
+[LINK] transfer fc_conv_a_b0_loraA_split0->fc_conv_a_b0_loraB_split0 on Chip0/Link[0] @ 0.544150 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_a_b0_loraA_split1->fc_conv_a_b0_loraB_split0 on Chip0/Link[0] @ 0.544278 ms, dur=0.000128 ms
+Scheduled fc_conv_a_b0_loraB_split0 on Chip0/PMCA_RED[0]    @ 0.544406 dur=0.017275
+[LINK] skip splitted layer fc_conv_a_b0_loraA_split0->fc_conv_a_b0_loraB_split1.
+Scheduled fc_conv_a_b0_loraB_split1 on Chip0/PMCA_RED[1]    @ 0.544406 dur=0.017275
+[LINK] transfer fc_conv_a_b0_chunk0->fc_conv_a_b0_lora on Chip0/Link[0] @ 0.772096 ms, dur=0.002048 ms
+[LINK] transfer fc_conv_a_b0_loraB_split0->fc_conv_a_b0_lora on Chip0/Link[0] @ 0.561680 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_a_b0_loraB_split1->fc_conv_a_b0_lora on Chip0/Link[0] @ 0.562704 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b0_lora on Chip0/PMCA_RED[0]    @ 0.774144 dur=0.033333
+[LINK] transfer fc_conv_a_b0_lora->fc_conv_b_b0_chunk0 on Chip0/Link[0] @ 0.807477 ms, dur=0.002048 ms
+Scheduled fc_conv_b_b0_chunk0 on Chip0/ACIMTile[3,0],Chip0/ACIMTile[4,0] @ 0.809525 dur=0.389120
+[LINK] transfer fc_conv_a_b0_lora->fc_conv_b_b0_loraA_split0 on Chip0/Link[0] @ 0.809525 ms, dur=0.002048 ms
+Scheduled layer split fc_conv_b_b0_loraA_split0_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 0.812 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split0_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 0.831 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split0_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 0.851 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split0_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 0.871 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split0_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 0.891 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split0_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 0.911 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split0_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 0.931 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split0_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 0.951 dur=0.019891
+Scheduled fc_conv_b_b0_loraA_split0 on Chip0/PMCA_RED[0]    @ 0.812 dur=0.159126
+[LINK] skip splitted layer fc_conv_a_b0_lora->fc_conv_b_b0_loraA_split1.
+Scheduled layer split fc_conv_b_b0_loraA_split1_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 0.812 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split1_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 0.831 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split1_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 0.851 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split1_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 0.871 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split1_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 0.891 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split1_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 0.911 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split1_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 0.931 dur=0.019891
+Scheduled layer split fc_conv_b_b0_loraA_split1_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 0.951 dur=0.019891
+Scheduled fc_conv_b_b0_loraA_split1 on Chip0/PMCA_RED[1]    @ 0.812 dur=0.159126
+[LINK] transfer fc_conv_b_b0_loraA_split0->fc_conv_b_b0_loraB_split0 on Chip0/Link[0] @ 0.970699 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_b_b0_loraA_split1->fc_conv_b_b0_loraB_split0 on Chip0/Link[0] @ 0.970827 ms, dur=0.000128 ms
+Scheduled fc_conv_b_b0_loraB_split0 on Chip0/PMCA_RED[0]    @ 0.970955 dur=0.017275
+[LINK] skip splitted layer fc_conv_b_b0_loraA_split0->fc_conv_b_b0_loraB_split1.
+Scheduled fc_conv_b_b0_loraB_split1 on Chip0/PMCA_RED[1]    @ 0.970955 dur=0.017275
+[LINK] transfer fc_conv_b_b0_chunk0->fc_conv_b_b0_lora on Chip0/Link[0] @ 1.198645 ms, dur=0.002048 ms
+[LINK] transfer fc_conv_b_b0_loraB_split0->fc_conv_b_b0_lora on Chip0/Link[0] @ 0.988230 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_b_b0_loraB_split1->fc_conv_b_b0_lora on Chip0/Link[0] @ 0.989254 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b0_lora on Chip0/PMCA_RED[0]    @ 1.200693 dur=0.033333
+[PPU Residual] Processing residual_b0
+[LINK] transfer fc_conv_b_b0_lora->residual_b0_chunk0 on Chip0/Link[0] @ 1.234027 ms, dur=0.002048 ms
+[LINK] skip ext-tile-acc fc_conv1->residual_b0 on Chip0/ACIMTile[0,0]
+Scheduled residual residual_b0 on Chip0/ACIMTile[0,0] @ 1.236075 dur=0.006144 ms (ext_tile_acc=True, not_from_analog=False)
+Scheduled residual_b0_chunk0 on Chip0/ACIMTile[0,0]  @ 1.236075 dur=0.006144
+[LINK] transfer residual_b0_chunk0->fc_conv_a_b1_chunk0 on Chip0/Link[0] @ 1.242219 ms, dur=0.002048 ms
+Scheduled fc_conv_a_b1_chunk0 on Chip0/ACIMTile[1,0],Chip0/ACIMTile[2,0] @ 1.244267 dur=0.389120
+[LINK] transfer residual_b0_chunk0->fc_conv_a_b1_loraA_split0 on Chip0/Link[0] @ 1.244267 ms, dur=0.002048 ms
+Scheduled layer split fc_conv_a_b1_loraA_split0_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 1.246 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split0_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 1.266 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split0_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 1.286 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split0_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 1.306 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split0_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 1.326 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split0_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 1.346 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split0_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 1.366 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split0_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 1.386 dur=0.019891
+Scheduled fc_conv_a_b1_loraA_split0 on Chip0/PMCA_RED[0]    @ 1.246 dur=0.159126
+[LINK] skip splitted layer residual_b0_chunk0->fc_conv_a_b1_loraA_split1.
+Scheduled layer split fc_conv_a_b1_loraA_split1_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 1.246 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split1_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 1.266 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split1_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 1.286 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split1_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 1.306 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split1_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 1.326 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split1_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 1.346 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split1_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 1.366 dur=0.019891
+Scheduled layer split fc_conv_a_b1_loraA_split1_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 1.386 dur=0.019891
+Scheduled fc_conv_a_b1_loraA_split1 on Chip0/PMCA_RED[1]    @ 1.246 dur=0.159126
+[LINK] transfer fc_conv_a_b1_loraA_split0->fc_conv_a_b1_loraB_split0 on Chip0/Link[0] @ 1.405440 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_a_b1_loraA_split1->fc_conv_a_b1_loraB_split0 on Chip0/Link[0] @ 1.405568 ms, dur=0.000128 ms
+Scheduled fc_conv_a_b1_loraB_split0 on Chip0/PMCA_RED[0]    @ 1.405696 dur=0.017275
+[LINK] skip splitted layer fc_conv_a_b1_loraA_split0->fc_conv_a_b1_loraB_split1.
+Scheduled fc_conv_a_b1_loraB_split1 on Chip0/PMCA_RED[1]    @ 1.405696 dur=0.017275
+[LINK] transfer fc_conv_a_b1_chunk0->fc_conv_a_b1_lora on Chip0/Link[0] @ 1.633387 ms, dur=0.002048 ms
+[LINK] transfer fc_conv_a_b1_loraB_split0->fc_conv_a_b1_lora on Chip0/Link[0] @ 1.422971 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_a_b1_loraB_split1->fc_conv_a_b1_lora on Chip0/Link[0] @ 1.423995 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b1_lora on Chip0/PMCA_RED[0]    @ 1.635435 dur=0.033333
+[LINK] transfer fc_conv_a_b1_lora->fc_conv_b_b1_chunk0 on Chip0/Link[0] @ 1.668768 ms, dur=0.002048 ms
+Scheduled fc_conv_b_b1_chunk0 on Chip0/ACIMTile[3,0],Chip0/ACIMTile[4,0] @ 1.670816 dur=0.389120
+[LINK] transfer fc_conv_a_b1_lora->fc_conv_b_b1_loraA_split0 on Chip0/Link[0] @ 1.670816 ms, dur=0.002048 ms
+Scheduled layer split fc_conv_b_b1_loraA_split0_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 1.673 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split0_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 1.693 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split0_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 1.713 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split0_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 1.733 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split0_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 1.752 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split0_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 1.772 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split0_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 1.792 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split0_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 1.812 dur=0.019891
+Scheduled fc_conv_b_b1_loraA_split0 on Chip0/PMCA_RED[0]    @ 1.673 dur=0.159126
+[LINK] skip splitted layer fc_conv_a_b1_lora->fc_conv_b_b1_loraA_split1.
+Scheduled layer split fc_conv_b_b1_loraA_split1_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 1.673 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split1_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 1.693 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split1_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 1.713 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split1_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 1.733 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split1_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 1.752 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split1_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 1.772 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split1_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 1.792 dur=0.019891
+Scheduled layer split fc_conv_b_b1_loraA_split1_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 1.812 dur=0.019891
+Scheduled fc_conv_b_b1_loraA_split1 on Chip0/PMCA_RED[1]    @ 1.673 dur=0.159126
+[LINK] transfer fc_conv_b_b1_loraA_split0->fc_conv_b_b1_loraB_split0 on Chip0/Link[0] @ 1.831990 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_b_b1_loraA_split1->fc_conv_b_b1_loraB_split0 on Chip0/Link[0] @ 1.832118 ms, dur=0.000128 ms
+Scheduled fc_conv_b_b1_loraB_split0 on Chip0/PMCA_RED[0]    @ 1.832246 dur=0.017275
+[LINK] skip splitted layer fc_conv_b_b1_loraA_split0->fc_conv_b_b1_loraB_split1.
+Scheduled fc_conv_b_b1_loraB_split1 on Chip0/PMCA_RED[1]    @ 1.832246 dur=0.017275
+[LINK] transfer fc_conv_b_b1_chunk0->fc_conv_b_b1_lora on Chip0/Link[0] @ 2.059936 ms, dur=0.002048 ms
+[LINK] transfer fc_conv_b_b1_loraB_split0->fc_conv_b_b1_lora on Chip0/Link[0] @ 1.849520 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_b_b1_loraB_split1->fc_conv_b_b1_lora on Chip0/Link[0] @ 1.850544 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b1_lora on Chip0/PMCA_RED[0]    @ 2.061984 dur=0.033333
+[LINK] skip shared-input residual_b0_chunk0->residual_b1.
+[PPU Residual] Processing residual_b1
+[PPU Residual] no ACIM predecessor for residual_b1. TMP
+[LINK] transfer fc_conv_b_b1_lora->residual_b1_chunk0 on Chip0/Link[0] @ 2.095317 ms, dur=0.002048 ms
+Scheduled residual residual_b1 on Chip0/ACIMTile[5,0] @ 2.097365 dur=0.022528 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b1_chunk0 on Chip0/ACIMTile[5,0]  @ 2.097365 dur=0.022528
+[LINK] transfer residual_b1_chunk0->fc_conv_a_b2_chunk0 on Chip0/Link[0] @ 2.119893 ms, dur=0.002048 ms
+Scheduled fc_conv_a_b2_chunk0 on Chip0/ACIMTile[1,0],Chip0/ACIMTile[2,0] @ 2.121941 dur=0.389120
+[LINK] transfer residual_b1_chunk0->fc_conv_a_b2_loraA_split0 on Chip0/Link[0] @ 2.121941 ms, dur=0.002048 ms
+Scheduled layer split fc_conv_a_b2_loraA_split0_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 2.124 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split0_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 2.144 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split0_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 2.164 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split0_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 2.184 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split0_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 2.204 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split0_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 2.223 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split0_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 2.243 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split0_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 2.263 dur=0.019891
+Scheduled fc_conv_a_b2_loraA_split0 on Chip0/PMCA_RED[0]    @ 2.124 dur=0.159126
+[LINK] skip splitted layer residual_b1_chunk0->fc_conv_a_b2_loraA_split1.
+Scheduled layer split fc_conv_a_b2_loraA_split1_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 2.124 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split1_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 2.144 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split1_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 2.164 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split1_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 2.184 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split1_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 2.204 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split1_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 2.223 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split1_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 2.243 dur=0.019891
+Scheduled layer split fc_conv_a_b2_loraA_split1_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 2.263 dur=0.019891
+Scheduled fc_conv_a_b2_loraA_split1 on Chip0/PMCA_RED[1]    @ 2.124 dur=0.159126
+[LINK] transfer fc_conv_a_b2_loraA_split0->fc_conv_a_b2_loraB_split0 on Chip0/Link[0] @ 2.283115 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_a_b2_loraA_split1->fc_conv_a_b2_loraB_split0 on Chip0/Link[0] @ 2.283243 ms, dur=0.000128 ms
+Scheduled fc_conv_a_b2_loraB_split0 on Chip0/PMCA_RED[0]    @ 2.283371 dur=0.017275
+[LINK] skip splitted layer fc_conv_a_b2_loraA_split0->fc_conv_a_b2_loraB_split1.
+Scheduled fc_conv_a_b2_loraB_split1 on Chip0/PMCA_RED[1]    @ 2.283371 dur=0.017275
+[LINK] transfer fc_conv_a_b2_chunk0->fc_conv_a_b2_lora on Chip0/Link[0] @ 2.511061 ms, dur=0.002048 ms
+[LINK] transfer fc_conv_a_b2_loraB_split0->fc_conv_a_b2_lora on Chip0/Link[0] @ 2.300646 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_a_b2_loraB_split1->fc_conv_a_b2_lora on Chip0/Link[0] @ 2.301670 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b2_lora on Chip0/PMCA_RED[0]    @ 2.513109 dur=0.033333
+[LINK] transfer fc_conv_a_b2_lora->fc_conv_b_b2_chunk0 on Chip0/Link[0] @ 2.546443 ms, dur=0.002048 ms
+Scheduled fc_conv_b_b2_chunk0 on Chip0/ACIMTile[3,0],Chip0/ACIMTile[4,0] @ 2.548491 dur=0.389120
+[LINK] transfer fc_conv_a_b2_lora->fc_conv_b_b2_loraA_split0 on Chip0/Link[0] @ 2.548491 ms, dur=0.002048 ms
+Scheduled layer split fc_conv_b_b2_loraA_split0_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 2.551 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split0_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 2.570 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split0_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 2.590 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split0_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 2.610 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split0_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 2.630 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split0_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 2.650 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split0_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 2.670 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split0_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 2.690 dur=0.019891
+Scheduled fc_conv_b_b2_loraA_split0 on Chip0/PMCA_RED[0]    @ 2.551 dur=0.159126
+[LINK] skip splitted layer fc_conv_a_b2_lora->fc_conv_b_b2_loraA_split1.
+Scheduled layer split fc_conv_b_b2_loraA_split1_fit_r0_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 2.551 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split1_fit_r0_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 2.570 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split1_fit_r0_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 2.590 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split1_fit_r0_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 2.610 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split1_fit_r1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 2.630 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split1_fit_r1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 2.650 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split1_fit_r1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 2.670 dur=0.019891
+Scheduled layer split fc_conv_b_b2_loraA_split1_fit_r1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 2.690 dur=0.019891
+Scheduled fc_conv_b_b2_loraA_split1 on Chip0/PMCA_RED[1]    @ 2.551 dur=0.159126
+[LINK] transfer fc_conv_b_b2_loraA_split0->fc_conv_b_b2_loraB_split0 on Chip0/Link[0] @ 2.709664 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_b_b2_loraA_split1->fc_conv_b_b2_loraB_split0 on Chip0/Link[0] @ 2.709792 ms, dur=0.000128 ms
+Scheduled fc_conv_b_b2_loraB_split0 on Chip0/PMCA_RED[0]    @ 2.709920 dur=0.017275
+[LINK] skip splitted layer fc_conv_b_b2_loraA_split0->fc_conv_b_b2_loraB_split1.
+Scheduled fc_conv_b_b2_loraB_split1 on Chip0/PMCA_RED[1]    @ 2.709920 dur=0.017275
+[LINK] transfer fc_conv_b_b2_chunk0->fc_conv_b_b2_lora on Chip0/Link[0] @ 2.937611 ms, dur=0.002048 ms
+[LINK] transfer fc_conv_b_b2_loraB_split0->fc_conv_b_b2_lora on Chip0/Link[0] @ 2.727195 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_b_b2_loraB_split1->fc_conv_b_b2_lora on Chip0/Link[0] @ 2.728219 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b2_lora on Chip0/PMCA_RED[0]    @ 2.939659 dur=0.033333
+[LINK] skip shared-input residual_b1_chunk0->residual_b2.
+[PPU Residual] Processing residual_b2
+[PPU Residual] no ACIM predecessor for residual_b2. TMP
+[LINK] transfer fc_conv_b_b2_lora->residual_b2_chunk0 on Chip0/Link[0] @ 2.972992 ms, dur=0.002048 ms
+Scheduled residual residual_b2 on Chip0/ACIMTile[5,0] @ 2.975040 dur=0.022528 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b2_chunk0 on Chip0/ACIMTile[5,0]  @ 2.975040 dur=0.022528
+[LINK] transfer residual_b2_chunk0->fc_conv_a_b3_chunk0 on Chip0/Link[0] @ 2.997568 ms, dur=0.002048 ms
+Scheduled fc_conv_a_b3_chunk0 on Chip0/ACIMTile[6,0],Chip0/ACIMTile[7,0] @ 2.999616 dur=0.101376
+[LINK] transfer residual_b2_chunk0->fc_conv_a_b3_loraA_split0 on Chip0/Link[0] @ 2.999616 ms, dur=0.002048 ms
+Scheduled layer split fc_conv_a_b3_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 3.002 dur=0.019891
+Scheduled layer split fc_conv_a_b3_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 3.022 dur=0.019891
+Scheduled fc_conv_a_b3_loraA_split0 on Chip0/PMCA_RED[0]    @ 3.002 dur=0.039781
+[LINK] skip splitted layer residual_b2_chunk0->fc_conv_a_b3_loraA_split1.
+Scheduled layer split fc_conv_a_b3_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 3.002 dur=0.019891
+Scheduled layer split fc_conv_a_b3_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 3.022 dur=0.019891
+Scheduled fc_conv_a_b3_loraA_split1 on Chip0/PMCA_RED[1]    @ 3.002 dur=0.039781
+[LINK] skip shared-input residual_b2_chunk0->fc_proj_b3.
+Scheduled fc_proj_b3_chunk0 on Chip0/ACIMTile[6,0]  @ 2.999616 dur=0.099328
+[LINK] transfer residual_b2_chunk0->fc_proj_b3_loraA_split0 on Chip0/Link[0] @ 3.001664 ms, dur=0.002048 ms
+Scheduled fc_proj_b3_loraA_split0 on Chip0/PMCA_RED[0]    @ 3.041445 dur=0.004629
+[LINK] skip splitted layer residual_b2_chunk0->fc_proj_b3_loraA_split1.
+Scheduled fc_proj_b3_loraA_split1 on Chip0/PMCA_RED[1]    @ 3.041445 dur=0.004629
+[LINK] transfer fc_conv_a_b3_loraA_split0->fc_conv_a_b3_loraB_split0 on Chip0/Link[0] @ 3.041445 ms, dur=0.000032 ms
+[LINK] transfer fc_conv_a_b3_loraA_split1->fc_conv_a_b3_loraB_split0 on Chip0/Link[0] @ 3.041477 ms, dur=0.000032 ms
+Scheduled fc_conv_a_b3_loraB_split0 on Chip0/PMCA_RED[0]    @ 3.046075 dur=0.008716
+[LINK] skip splitted layer fc_conv_a_b3_loraA_split0->fc_conv_a_b3_loraB_split1.
+Scheduled fc_conv_a_b3_loraB_split1 on Chip0/PMCA_RED[1]    @ 3.046075 dur=0.008716
+[LINK] transfer fc_proj_b3_loraA_split0->fc_proj_b3_loraB_split0 on Chip0/Link[0] @ 3.046075 ms, dur=0.000032 ms
+[LINK] transfer fc_proj_b3_loraA_split1->fc_proj_b3_loraB_split0 on Chip0/Link[0] @ 3.046107 ms, dur=0.000032 ms
+Scheduled fc_proj_b3_loraB_split0 on Chip0/PMCA_RED[0]    @ 3.054791 dur=0.008716
+[LINK] skip splitted layer fc_proj_b3_loraA_split0->fc_proj_b3_loraB_split1.
+Scheduled fc_proj_b3_loraB_split1 on Chip0/PMCA_RED[1]    @ 3.054791 dur=0.008716
+[LINK] transfer fc_conv_a_b3_chunk0->fc_conv_a_b3_lora on Chip0/Link[0] @ 3.100992 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_a_b3_loraB_split0->fc_conv_a_b3_lora on Chip0/Link[0] @ 3.054791 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b3_loraB_split1->fc_conv_a_b3_lora on Chip0/Link[0] @ 3.055303 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b3_lora on Chip0/PMCA_RED[0]    @ 3.102016 dur=0.033333
+[LINK] transfer fc_proj_b3_chunk0->fc_proj_b3_lora on Chip0/Link[0] @ 3.098944 ms, dur=0.001024 ms
+[LINK] transfer fc_proj_b3_loraB_split0->fc_proj_b3_lora on Chip0/Link[0] @ 3.063507 ms, dur=0.000512 ms
+[LINK] transfer fc_proj_b3_loraB_split1->fc_proj_b3_lora on Chip0/Link[0] @ 3.064019 ms, dur=0.000512 ms
+Scheduled fc_proj_b3_lora on Chip0/PMCA_RED[1]    @ 3.099968 dur=0.033333
+[LINK] transfer fc_conv_a_b3_lora->fc_conv_b_b3_chunk0 on Chip0/Link[0] @ 3.135349 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b3_chunk0 on Chip0/ACIMTile[8,0],Chip0/ACIMTile[9,0],Chip0/ACIMTile[10,0] @ 3.136373 dur=0.103424
+[LINK] transfer fc_conv_a_b3_lora->fc_conv_b_b3_loraA_split0 on Chip0/Link[0] @ 3.136373 ms, dur=0.001024 ms
+Scheduled layer split fc_conv_b_b3_loraA_split0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 3.137 dur=0.019808
+Scheduled layer split fc_conv_b_b3_loraA_split0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 3.157 dur=0.019808
+Scheduled layer split fc_conv_b_b3_loraA_split0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 3.177 dur=0.019808
+Scheduled layer split fc_conv_b_b3_loraA_split0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 3.197 dur=0.019808
+Scheduled fc_conv_b_b3_loraA_split0 on Chip0/PMCA_RED[0]    @ 3.137 dur=0.079231
+[LINK] skip splitted layer fc_conv_a_b3_lora->fc_conv_b_b3_loraA_split1.
+Scheduled layer split fc_conv_b_b3_loraA_split1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 3.137 dur=0.019808
+Scheduled layer split fc_conv_b_b3_loraA_split1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 3.157 dur=0.019808
+Scheduled layer split fc_conv_b_b3_loraA_split1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 3.177 dur=0.019808
+Scheduled layer split fc_conv_b_b3_loraA_split1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 3.197 dur=0.019808
+Scheduled fc_conv_b_b3_loraA_split1 on Chip0/PMCA_RED[1]    @ 3.137 dur=0.079231
+[LINK] transfer fc_conv_b_b3_loraA_split0->fc_conv_b_b3_loraB_split0 on Chip0/Link[0] @ 3.216629 ms, dur=0.000032 ms
+[LINK] transfer fc_conv_b_b3_loraA_split1->fc_conv_b_b3_loraB_split0 on Chip0/Link[0] @ 3.216661 ms, dur=0.000032 ms
+Scheduled fc_conv_b_b3_loraB_split0 on Chip0/PMCA_RED[0]    @ 3.216693 dur=0.008716
+[LINK] skip splitted layer fc_conv_b_b3_loraA_split0->fc_conv_b_b3_loraB_split1.
+Scheduled fc_conv_b_b3_loraB_split1 on Chip0/PMCA_RED[1]    @ 3.216693 dur=0.008716
+[LINK] transfer fc_conv_b_b3_chunk0->fc_conv_b_b3_lora on Chip0/Link[0] @ 3.239797 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_b_b3_loraB_split0->fc_conv_b_b3_lora on Chip0/Link[0] @ 3.225409 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b3_loraB_split1->fc_conv_b_b3_lora on Chip0/Link[0] @ 3.225921 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b3_lora on Chip0/PMCA_RED[0]    @ 3.240821 dur=0.033333
+[PPU Residual] Processing residual_b3
+[PPU Residual] no ACIM predecessor for residual_b3. TMP
+[LINK] transfer fc_conv_b_b3_lora->residual_b3_chunk0 on Chip0/Link[0] @ 3.274155 ms, dur=0.001024 ms
+[LINK] transfer fc_proj_b3_lora->residual_b3_chunk0 on Chip0/Link[0] @ 3.133301 ms, dur=0.001024 ms
+Scheduled residual residual_b3 on Chip0/ACIMTile[5,0] @ 3.275179 dur=0.009728 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b3_chunk0 on Chip0/ACIMTile[5,0]  @ 3.275179 dur=0.009728
+[LINK] transfer residual_b3_chunk0->fc_conv_a_b4_chunk0 on Chip0/Link[0] @ 3.284907 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b4_chunk0 on Chip0/ACIMTile[11,0],Chip0/ACIMTile[12,0],Chip0/ACIMTile[13,0] @ 3.285931 dur=0.103424
+[LINK] transfer residual_b3_chunk0->fc_conv_a_b4_loraA_split0 on Chip0/Link[0] @ 3.285931 ms, dur=0.001024 ms
+Scheduled layer split fc_conv_a_b4_loraA_split0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 3.287 dur=0.019808
+Scheduled layer split fc_conv_a_b4_loraA_split0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 3.307 dur=0.019808
+Scheduled layer split fc_conv_a_b4_loraA_split0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 3.327 dur=0.019808
+Scheduled layer split fc_conv_a_b4_loraA_split0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 3.346 dur=0.019808
+Scheduled fc_conv_a_b4_loraA_split0 on Chip0/PMCA_RED[0]    @ 3.287 dur=0.079231
+[LINK] skip splitted layer residual_b3_chunk0->fc_conv_a_b4_loraA_split1.
+Scheduled layer split fc_conv_a_b4_loraA_split1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 3.287 dur=0.019808
+Scheduled layer split fc_conv_a_b4_loraA_split1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 3.307 dur=0.019808
+Scheduled layer split fc_conv_a_b4_loraA_split1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 3.327 dur=0.019808
+Scheduled layer split fc_conv_a_b4_loraA_split1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 3.346 dur=0.019808
+Scheduled fc_conv_a_b4_loraA_split1 on Chip0/PMCA_RED[1]    @ 3.287 dur=0.079231
+[LINK] transfer fc_conv_a_b4_loraA_split0->fc_conv_a_b4_loraB_split0 on Chip0/Link[0] @ 3.366186 ms, dur=0.000032 ms
+[LINK] transfer fc_conv_a_b4_loraA_split1->fc_conv_a_b4_loraB_split0 on Chip0/Link[0] @ 3.366218 ms, dur=0.000032 ms
+Scheduled fc_conv_a_b4_loraB_split0 on Chip0/PMCA_RED[0]    @ 3.366250 dur=0.008716
+[LINK] skip splitted layer fc_conv_a_b4_loraA_split0->fc_conv_a_b4_loraB_split1.
+Scheduled fc_conv_a_b4_loraB_split1 on Chip0/PMCA_RED[1]    @ 3.366250 dur=0.008716
+[LINK] transfer fc_conv_a_b4_chunk0->fc_conv_a_b4_lora on Chip0/Link[0] @ 3.389355 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_a_b4_loraB_split0->fc_conv_a_b4_lora on Chip0/Link[0] @ 3.374966 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b4_loraB_split1->fc_conv_a_b4_lora on Chip0/Link[0] @ 3.375478 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b4_lora on Chip0/PMCA_RED[0]    @ 3.390379 dur=0.033333
+[LINK] transfer fc_conv_a_b4_lora->fc_conv_b_b4_chunk0 on Chip0/Link[0] @ 3.423712 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b4_chunk0 on Chip0/ACIMTile[8,0],Chip0/ACIMTile[9,0],Chip0/ACIMTile[10,0] @ 3.424736 dur=0.103424
+[LINK] transfer fc_conv_a_b4_lora->fc_conv_b_b4_loraA_split0 on Chip0/Link[0] @ 3.424736 ms, dur=0.001024 ms
+Scheduled layer split fc_conv_b_b4_loraA_split0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 3.426 dur=0.019808
+Scheduled layer split fc_conv_b_b4_loraA_split0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 3.446 dur=0.019808
+Scheduled layer split fc_conv_b_b4_loraA_split0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 3.465 dur=0.019808
+Scheduled layer split fc_conv_b_b4_loraA_split0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 3.485 dur=0.019808
+Scheduled fc_conv_b_b4_loraA_split0 on Chip0/PMCA_RED[0]    @ 3.426 dur=0.079231
+[LINK] skip splitted layer fc_conv_a_b4_lora->fc_conv_b_b4_loraA_split1.
+Scheduled layer split fc_conv_b_b4_loraA_split1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 3.426 dur=0.019808
+Scheduled layer split fc_conv_b_b4_loraA_split1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 3.446 dur=0.019808
+Scheduled layer split fc_conv_b_b4_loraA_split1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 3.465 dur=0.019808
+Scheduled layer split fc_conv_b_b4_loraA_split1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 3.485 dur=0.019808
+Scheduled fc_conv_b_b4_loraA_split1 on Chip0/PMCA_RED[1]    @ 3.426 dur=0.079231
+[LINK] transfer fc_conv_b_b4_loraA_split0->fc_conv_b_b4_loraB_split0 on Chip0/Link[0] @ 3.504991 ms, dur=0.000032 ms
+[LINK] transfer fc_conv_b_b4_loraA_split1->fc_conv_b_b4_loraB_split0 on Chip0/Link[0] @ 3.505023 ms, dur=0.000032 ms
+Scheduled fc_conv_b_b4_loraB_split0 on Chip0/PMCA_RED[0]    @ 3.505055 dur=0.008716
+[LINK] skip splitted layer fc_conv_b_b4_loraA_split0->fc_conv_b_b4_loraB_split1.
+Scheduled fc_conv_b_b4_loraB_split1 on Chip0/PMCA_RED[1]    @ 3.505055 dur=0.008716
+[LINK] transfer fc_conv_b_b4_chunk0->fc_conv_b_b4_lora on Chip0/Link[0] @ 3.528160 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_b_b4_loraB_split0->fc_conv_b_b4_lora on Chip0/Link[0] @ 3.513771 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b4_loraB_split1->fc_conv_b_b4_lora on Chip0/Link[0] @ 3.514283 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b4_lora on Chip0/PMCA_RED[0]    @ 3.529184 dur=0.033333
+[LINK] skip shared-input residual_b3_chunk0->residual_b4.
+[PPU Residual] Processing residual_b4
+[PPU Residual] no ACIM predecessor for residual_b4. TMP
+[LINK] transfer fc_conv_b_b4_lora->residual_b4_chunk0 on Chip0/Link[0] @ 3.562517 ms, dur=0.001024 ms
+Scheduled residual residual_b4 on Chip0/ACIMTile[5,0] @ 3.563541 dur=0.009728 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b4_chunk0 on Chip0/ACIMTile[5,0]  @ 3.563541 dur=0.009728
+[LINK] transfer residual_b4_chunk0->fc_conv_a_b5_chunk0 on Chip0/Link[0] @ 3.573269 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b5_chunk0 on Chip0/ACIMTile[11,0],Chip0/ACIMTile[12,0],Chip0/ACIMTile[13,0] @ 3.574293 dur=0.103424
+[LINK] transfer residual_b4_chunk0->fc_conv_a_b5_loraA_split0 on Chip0/Link[0] @ 3.574293 ms, dur=0.001024 ms
+Scheduled layer split fc_conv_a_b5_loraA_split0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 3.575 dur=0.019808
+Scheduled layer split fc_conv_a_b5_loraA_split0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 3.595 dur=0.019808
+Scheduled layer split fc_conv_a_b5_loraA_split0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 3.615 dur=0.019808
+Scheduled layer split fc_conv_a_b5_loraA_split0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 3.635 dur=0.019808
+Scheduled fc_conv_a_b5_loraA_split0 on Chip0/PMCA_RED[0]    @ 3.575 dur=0.079231
+[LINK] skip splitted layer residual_b4_chunk0->fc_conv_a_b5_loraA_split1.
+Scheduled layer split fc_conv_a_b5_loraA_split1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 3.575 dur=0.019808
+Scheduled layer split fc_conv_a_b5_loraA_split1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 3.595 dur=0.019808
+Scheduled layer split fc_conv_a_b5_loraA_split1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 3.615 dur=0.019808
+Scheduled layer split fc_conv_a_b5_loraA_split1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 3.635 dur=0.019808
+Scheduled fc_conv_a_b5_loraA_split1 on Chip0/PMCA_RED[1]    @ 3.575 dur=0.079231
+[LINK] transfer fc_conv_a_b5_loraA_split0->fc_conv_a_b5_loraB_split0 on Chip0/Link[0] @ 3.654549 ms, dur=0.000032 ms
+[LINK] transfer fc_conv_a_b5_loraA_split1->fc_conv_a_b5_loraB_split0 on Chip0/Link[0] @ 3.654581 ms, dur=0.000032 ms
+Scheduled fc_conv_a_b5_loraB_split0 on Chip0/PMCA_RED[0]    @ 3.654613 dur=0.008716
+[LINK] skip splitted layer fc_conv_a_b5_loraA_split0->fc_conv_a_b5_loraB_split1.
+Scheduled fc_conv_a_b5_loraB_split1 on Chip0/PMCA_RED[1]    @ 3.654613 dur=0.008716
+[LINK] transfer fc_conv_a_b5_chunk0->fc_conv_a_b5_lora on Chip0/Link[0] @ 3.677717 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_a_b5_loraB_split0->fc_conv_a_b5_lora on Chip0/Link[0] @ 3.663329 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b5_loraB_split1->fc_conv_a_b5_lora on Chip0/Link[0] @ 3.663841 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b5_lora on Chip0/PMCA_RED[0]    @ 3.678741 dur=0.033333
+[LINK] transfer fc_conv_a_b5_lora->fc_conv_b_b5_chunk0 on Chip0/Link[0] @ 3.712075 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b5_chunk0 on Chip0/ACIMTile[8,0],Chip0/ACIMTile[9,0],Chip0/ACIMTile[10,0] @ 3.713099 dur=0.103424
+[LINK] transfer fc_conv_a_b5_lora->fc_conv_b_b5_loraA_split0 on Chip0/Link[0] @ 3.713099 ms, dur=0.001024 ms
+Scheduled layer split fc_conv_b_b5_loraA_split0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 3.714 dur=0.019808
+Scheduled layer split fc_conv_b_b5_loraA_split0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 3.734 dur=0.019808
+Scheduled layer split fc_conv_b_b5_loraA_split0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 3.754 dur=0.019808
+Scheduled layer split fc_conv_b_b5_loraA_split0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 3.774 dur=0.019808
+Scheduled fc_conv_b_b5_loraA_split0 on Chip0/PMCA_RED[0]    @ 3.714 dur=0.079231
+[LINK] skip splitted layer fc_conv_a_b5_lora->fc_conv_b_b5_loraA_split1.
+Scheduled layer split fc_conv_b_b5_loraA_split1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 3.714 dur=0.019808
+Scheduled layer split fc_conv_b_b5_loraA_split1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 3.734 dur=0.019808
+Scheduled layer split fc_conv_b_b5_loraA_split1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 3.754 dur=0.019808
+Scheduled layer split fc_conv_b_b5_loraA_split1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 3.774 dur=0.019808
+Scheduled fc_conv_b_b5_loraA_split1 on Chip0/PMCA_RED[1]    @ 3.714 dur=0.079231
+[LINK] transfer fc_conv_b_b5_loraA_split0->fc_conv_b_b5_loraB_split0 on Chip0/Link[0] @ 3.793354 ms, dur=0.000032 ms
+[LINK] transfer fc_conv_b_b5_loraA_split1->fc_conv_b_b5_loraB_split0 on Chip0/Link[0] @ 3.793386 ms, dur=0.000032 ms
+Scheduled fc_conv_b_b5_loraB_split0 on Chip0/PMCA_RED[0]    @ 3.793418 dur=0.008716
+[LINK] skip splitted layer fc_conv_b_b5_loraA_split0->fc_conv_b_b5_loraB_split1.
+Scheduled fc_conv_b_b5_loraB_split1 on Chip0/PMCA_RED[1]    @ 3.793418 dur=0.008716
+[LINK] transfer fc_conv_b_b5_chunk0->fc_conv_b_b5_lora on Chip0/Link[0] @ 3.816523 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_b_b5_loraB_split0->fc_conv_b_b5_lora on Chip0/Link[0] @ 3.802134 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b5_loraB_split1->fc_conv_b_b5_lora on Chip0/Link[0] @ 3.802646 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b5_lora on Chip0/PMCA_RED[0]    @ 3.817547 dur=0.033333
+[LINK] skip shared-input residual_b4_chunk0->residual_b5.
+[PPU Residual] Processing residual_b5
+[PPU Residual] no ACIM predecessor for residual_b5. TMP
+[LINK] transfer fc_conv_b_b5_lora->residual_b5_chunk0 on Chip0/Link[0] @ 3.850880 ms, dur=0.001024 ms
+Scheduled residual residual_b5 on Chip0/ACIMTile[5,0] @ 3.851904 dur=0.009728 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b5_chunk0 on Chip0/ACIMTile[5,0]  @ 3.851904 dur=0.009728
+[LINK] transfer residual_b5_chunk0->fc_conv_a_b6_chunk0 on Chip0/Link[0] @ 3.861632 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b6_chunk0 on Chip0/ACIMTile[11,0],Chip0/ACIMTile[12,0],Chip0/ACIMTile[13,0] @ 3.862656 dur=0.103424
+[LINK] transfer residual_b5_chunk0->fc_conv_a_b6_loraA_split0 on Chip0/Link[0] @ 3.862656 ms, dur=0.001024 ms
+Scheduled layer split fc_conv_a_b6_loraA_split0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 3.864 dur=0.019808
+Scheduled layer split fc_conv_a_b6_loraA_split0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 3.883 dur=0.019808
+Scheduled layer split fc_conv_a_b6_loraA_split0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 3.903 dur=0.019808
+Scheduled layer split fc_conv_a_b6_loraA_split0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 3.923 dur=0.019808
+Scheduled fc_conv_a_b6_loraA_split0 on Chip0/PMCA_RED[0]    @ 3.864 dur=0.079231
+[LINK] skip splitted layer residual_b5_chunk0->fc_conv_a_b6_loraA_split1.
+Scheduled layer split fc_conv_a_b6_loraA_split1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 3.864 dur=0.019808
+Scheduled layer split fc_conv_a_b6_loraA_split1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 3.883 dur=0.019808
+Scheduled layer split fc_conv_a_b6_loraA_split1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 3.903 dur=0.019808
+Scheduled layer split fc_conv_a_b6_loraA_split1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 3.923 dur=0.019808
+Scheduled fc_conv_a_b6_loraA_split1 on Chip0/PMCA_RED[1]    @ 3.864 dur=0.079231
+[LINK] transfer fc_conv_a_b6_loraA_split0->fc_conv_a_b6_loraB_split0 on Chip0/Link[0] @ 3.942911 ms, dur=0.000032 ms
+[LINK] transfer fc_conv_a_b6_loraA_split1->fc_conv_a_b6_loraB_split0 on Chip0/Link[0] @ 3.942943 ms, dur=0.000032 ms
+Scheduled fc_conv_a_b6_loraB_split0 on Chip0/PMCA_RED[0]    @ 3.942975 dur=0.008716
+[LINK] skip splitted layer fc_conv_a_b6_loraA_split0->fc_conv_a_b6_loraB_split1.
+Scheduled fc_conv_a_b6_loraB_split1 on Chip0/PMCA_RED[1]    @ 3.942975 dur=0.008716
+[LINK] transfer fc_conv_a_b6_chunk0->fc_conv_a_b6_lora on Chip0/Link[0] @ 3.966080 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_a_b6_loraB_split0->fc_conv_a_b6_lora on Chip0/Link[0] @ 3.951691 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b6_loraB_split1->fc_conv_a_b6_lora on Chip0/Link[0] @ 3.952203 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b6_lora on Chip0/PMCA_RED[0]    @ 3.967104 dur=0.033333
+[LINK] transfer fc_conv_a_b6_lora->fc_conv_b_b6_chunk0 on Chip0/Link[0] @ 4.000437 ms, dur=0.001024 ms
+Scheduled fc_conv_b_b6_chunk0 on Chip0/ACIMTile[8,0],Chip0/ACIMTile[9,0],Chip0/ACIMTile[10,0] @ 4.001461 dur=0.103424
+[LINK] transfer fc_conv_a_b6_lora->fc_conv_b_b6_loraA_split0 on Chip0/Link[0] @ 4.001461 ms, dur=0.001024 ms
+Scheduled layer split fc_conv_b_b6_loraA_split0_fit_r0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.002 dur=0.019808
+Scheduled layer split fc_conv_b_b6_loraA_split0_fit_r0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.022 dur=0.019808
+Scheduled layer split fc_conv_b_b6_loraA_split0_fit_r1_fit_r0 on Chip0/PMCA_RED[0]    @ 4.042 dur=0.019808
+Scheduled layer split fc_conv_b_b6_loraA_split0_fit_r1_fit_r1 on Chip0/PMCA_RED[0]    @ 4.062 dur=0.019808
+Scheduled fc_conv_b_b6_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.002 dur=0.079231
+[LINK] skip splitted layer fc_conv_a_b6_lora->fc_conv_b_b6_loraA_split1.
+Scheduled layer split fc_conv_b_b6_loraA_split1_fit_r0_fit_r0 on Chip0/PMCA_RED[1]    @ 4.002 dur=0.019808
+Scheduled layer split fc_conv_b_b6_loraA_split1_fit_r0_fit_r1 on Chip0/PMCA_RED[1]    @ 4.022 dur=0.019808
+Scheduled layer split fc_conv_b_b6_loraA_split1_fit_r1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.042 dur=0.019808
+Scheduled layer split fc_conv_b_b6_loraA_split1_fit_r1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.062 dur=0.019808
+Scheduled fc_conv_b_b6_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.002 dur=0.079231
+[LINK] transfer fc_conv_b_b6_loraA_split0->fc_conv_b_b6_loraB_split0 on Chip0/Link[0] @ 4.081717 ms, dur=0.000032 ms
+[LINK] transfer fc_conv_b_b6_loraA_split1->fc_conv_b_b6_loraB_split0 on Chip0/Link[0] @ 4.081749 ms, dur=0.000032 ms
+Scheduled fc_conv_b_b6_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.081781 dur=0.008716
+[LINK] skip splitted layer fc_conv_b_b6_loraA_split0->fc_conv_b_b6_loraB_split1.
+Scheduled fc_conv_b_b6_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.081781 dur=0.008716
+[LINK] transfer fc_conv_b_b6_chunk0->fc_conv_b_b6_lora on Chip0/Link[0] @ 4.104885 ms, dur=0.001024 ms
+[LINK] transfer fc_conv_b_b6_loraB_split0->fc_conv_b_b6_lora on Chip0/Link[0] @ 4.090497 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b6_loraB_split1->fc_conv_b_b6_lora on Chip0/Link[0] @ 4.091009 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b6_lora on Chip0/PMCA_RED[0]    @ 4.105909 dur=0.033333
+[LINK] skip shared-input residual_b5_chunk0->residual_b6.
+[PPU Residual] Processing residual_b6
+[PPU Residual] no ACIM predecessor for residual_b6. TMP
+[LINK] transfer fc_conv_b_b6_lora->residual_b6_chunk0 on Chip0/Link[0] @ 4.139243 ms, dur=0.001024 ms
+Scheduled residual residual_b6 on Chip0/ACIMTile[5,0] @ 4.140267 dur=0.009728 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b6_chunk0 on Chip0/ACIMTile[5,0]  @ 4.140267 dur=0.009728
+[LINK] transfer residual_b6_chunk0->fc_conv_a_b7_chunk0 on Chip0/Link[0] @ 4.149995 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b7_chunk0 on Chip0/ACIMTile[0,1],Chip0/ACIMTile[14,0],Chip0/ACIMTile[15,0] @ 4.151019 dur=0.027904
+[LINK] transfer residual_b6_chunk0->fc_conv_a_b7_loraA_split0 on Chip0/Link[0] @ 4.151019 ms, dur=0.001024 ms
+Scheduled fc_conv_a_b7_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.152043 dur=0.019808
+[LINK] skip splitted layer residual_b6_chunk0->fc_conv_a_b7_loraA_split1.
+Scheduled fc_conv_a_b7_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.152043 dur=0.019808
+[LINK] skip shared-input residual_b6_chunk0->fc_proj_b7.
+Scheduled fc_proj_b7_chunk0 on Chip0/ACIMTile[14,0] @ 4.151019 dur=0.026880
+[LINK] transfer residual_b6_chunk0->fc_proj_b7_loraA_split0 on Chip0/Link[0] @ 4.152043 ms, dur=0.001024 ms
+Scheduled fc_proj_b7_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.171850 dur=0.002495
+[LINK] skip splitted layer residual_b6_chunk0->fc_proj_b7_loraA_split1.
+Scheduled fc_proj_b7_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.171850 dur=0.002495
+[LINK] transfer fc_conv_a_b7_loraA_split0->fc_conv_a_b7_loraB_split0 on Chip0/Link[0] @ 4.171850 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_a_b7_loraA_split1->fc_conv_a_b7_loraB_split0 on Chip0/Link[0] @ 4.171858 ms, dur=0.000008 ms
+Scheduled fc_conv_a_b7_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.174345 dur=0.004438
+[LINK] skip splitted layer fc_conv_a_b7_loraA_split0->fc_conv_a_b7_loraB_split1.
+Scheduled fc_conv_a_b7_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.174345 dur=0.004438
+[LINK] transfer fc_proj_b7_loraA_split0->fc_proj_b7_loraB_split0 on Chip0/Link[0] @ 4.174345 ms, dur=0.000008 ms
+[LINK] transfer fc_proj_b7_loraA_split1->fc_proj_b7_loraB_split0 on Chip0/Link[0] @ 4.174353 ms, dur=0.000008 ms
+Scheduled fc_proj_b7_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.178783 dur=0.004438
+[LINK] skip splitted layer fc_proj_b7_loraA_split0->fc_proj_b7_loraB_split1.
+Scheduled fc_proj_b7_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.178783 dur=0.004438
+[LINK] transfer fc_conv_a_b7_chunk0->fc_conv_a_b7_lora on Chip0/Link[0] @ 4.178923 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b7_loraB_split0->fc_conv_a_b7_lora on Chip0/Link[0] @ 4.179435 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b7_loraB_split1->fc_conv_a_b7_lora on Chip0/Link[0] @ 4.179691 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b7_lora on Chip0/PMCA_RED[0]    @ 4.183221 dur=0.033333
+[LINK] transfer fc_proj_b7_chunk0->fc_proj_b7_lora on Chip0/Link[0] @ 4.177899 ms, dur=0.000512 ms
+[LINK] transfer fc_proj_b7_loraB_split0->fc_proj_b7_lora on Chip0/Link[0] @ 4.183221 ms, dur=0.000256 ms
+[LINK] transfer fc_proj_b7_loraB_split1->fc_proj_b7_lora on Chip0/Link[0] @ 4.183477 ms, dur=0.000256 ms
+Scheduled fc_proj_b7_lora on Chip0/PMCA_RED[1]    @ 4.183733 dur=0.033333
+[LINK] transfer fc_conv_a_b7_lora->fc_conv_b_b7_chunk0 on Chip0/Link[0] @ 4.216554 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b7_chunk0 on Chip0/ACIMTile[1,1],Chip0/ACIMTile[2,1],Chip0/ACIMTile[3,1],Chip0/ACIMTile[4,1],Chip0/ACIMTile[5,1] @ 4.217066 dur=0.028928
+[LINK] transfer fc_conv_a_b7_lora->fc_conv_b_b7_loraA_split0 on Chip0/Link[0] @ 4.217066 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_b_b7_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.218 dur=0.019824
+Scheduled layer split fc_conv_b_b7_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.237 dur=0.019824
+Scheduled fc_conv_b_b7_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.218 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b7_lora->fc_conv_b_b7_loraA_split1.
+Scheduled layer split fc_conv_b_b7_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.218 dur=0.019824
+Scheduled layer split fc_conv_b_b7_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.237 dur=0.019824
+Scheduled fc_conv_b_b7_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.218 dur=0.039648
+[LINK] transfer fc_conv_b_b7_loraA_split0->fc_conv_b_b7_loraB_split0 on Chip0/Link[0] @ 4.257226 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_b_b7_loraA_split1->fc_conv_b_b7_loraB_split0 on Chip0/Link[0] @ 4.257234 ms, dur=0.000008 ms
+Scheduled fc_conv_b_b7_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.257242 dur=0.004438
+[LINK] skip splitted layer fc_conv_b_b7_loraA_split0->fc_conv_b_b7_loraB_split1.
+Scheduled fc_conv_b_b7_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.257242 dur=0.004438
+[LINK] transfer fc_conv_b_b7_chunk0->fc_conv_b_b7_lora on Chip0/Link[0] @ 4.245994 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b7_loraB_split0->fc_conv_b_b7_lora on Chip0/Link[0] @ 4.261680 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b7_loraB_split1->fc_conv_b_b7_lora on Chip0/Link[0] @ 4.261936 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b7_lora on Chip0/PMCA_RED[0]    @ 4.262192 dur=0.033333
+[PPU Residual] Processing residual_b7
+[PPU Residual] no ACIM predecessor for residual_b7. TMP
+[LINK] transfer fc_conv_b_b7_lora->residual_b7_chunk0 on Chip0/Link[0] @ 4.295525 ms, dur=0.000512 ms
+[LINK] transfer fc_proj_b7_lora->residual_b7_chunk0 on Chip0/Link[0] @ 4.217578 ms, dur=0.000512 ms
+Scheduled residual residual_b7 on Chip0/ACIMTile[5,0] @ 4.296037 dur=0.004480 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b7_chunk0 on Chip0/ACIMTile[5,0]  @ 4.296037 dur=0.004480
+[LINK] transfer residual_b7_chunk0->fc_conv_a_b8_chunk0 on Chip0/Link[0] @ 4.300517 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b8_chunk0 on Chip0/ACIMTile[6,1],Chip0/ACIMTile[7,1],Chip0/ACIMTile[8,1],Chip0/ACIMTile[9,1],Chip0/ACIMTile[10,1] @ 4.301029 dur=0.028928
+[LINK] transfer residual_b7_chunk0->fc_conv_a_b8_loraA_split0 on Chip0/Link[0] @ 4.301029 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_a_b8_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.302 dur=0.019824
+Scheduled layer split fc_conv_a_b8_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.321 dur=0.019824
+Scheduled fc_conv_a_b8_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.302 dur=0.039648
+[LINK] skip splitted layer residual_b7_chunk0->fc_conv_a_b8_loraA_split1.
+Scheduled layer split fc_conv_a_b8_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.302 dur=0.019824
+Scheduled layer split fc_conv_a_b8_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.321 dur=0.019824
+Scheduled fc_conv_a_b8_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.302 dur=0.039648
+[LINK] transfer fc_conv_a_b8_loraA_split0->fc_conv_a_b8_loraB_split0 on Chip0/Link[0] @ 4.341189 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_a_b8_loraA_split1->fc_conv_a_b8_loraB_split0 on Chip0/Link[0] @ 4.341197 ms, dur=0.000008 ms
+Scheduled fc_conv_a_b8_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.341205 dur=0.004438
+[LINK] skip splitted layer fc_conv_a_b8_loraA_split0->fc_conv_a_b8_loraB_split1.
+Scheduled fc_conv_a_b8_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.341205 dur=0.004438
+[LINK] transfer fc_conv_a_b8_chunk0->fc_conv_a_b8_lora on Chip0/Link[0] @ 4.329957 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b8_loraB_split0->fc_conv_a_b8_lora on Chip0/Link[0] @ 4.345643 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b8_loraB_split1->fc_conv_a_b8_lora on Chip0/Link[0] @ 4.345899 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b8_lora on Chip0/PMCA_RED[0]    @ 4.346155 dur=0.033333
+[LINK] transfer fc_conv_a_b8_lora->fc_conv_b_b8_chunk0 on Chip0/Link[0] @ 4.379488 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b8_chunk0 on Chip0/ACIMTile[1,1],Chip0/ACIMTile[2,1],Chip0/ACIMTile[3,1],Chip0/ACIMTile[4,1],Chip0/ACIMTile[5,1] @ 4.380000 dur=0.028928
+[LINK] transfer fc_conv_a_b8_lora->fc_conv_b_b8_loraA_split0 on Chip0/Link[0] @ 4.380000 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_b_b8_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.381 dur=0.019824
+Scheduled layer split fc_conv_b_b8_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.400 dur=0.019824
+Scheduled fc_conv_b_b8_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.381 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b8_lora->fc_conv_b_b8_loraA_split1.
+Scheduled layer split fc_conv_b_b8_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.381 dur=0.019824
+Scheduled layer split fc_conv_b_b8_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.400 dur=0.019824
+Scheduled fc_conv_b_b8_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.381 dur=0.039648
+[LINK] transfer fc_conv_b_b8_loraA_split0->fc_conv_b_b8_loraB_split0 on Chip0/Link[0] @ 4.420160 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_b_b8_loraA_split1->fc_conv_b_b8_loraB_split0 on Chip0/Link[0] @ 4.420168 ms, dur=0.000008 ms
+Scheduled fc_conv_b_b8_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.420176 dur=0.004438
+[LINK] skip splitted layer fc_conv_b_b8_loraA_split0->fc_conv_b_b8_loraB_split1.
+Scheduled fc_conv_b_b8_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.420176 dur=0.004438
+[LINK] transfer fc_conv_b_b8_chunk0->fc_conv_b_b8_lora on Chip0/Link[0] @ 4.408928 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b8_loraB_split0->fc_conv_b_b8_lora on Chip0/Link[0] @ 4.424614 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b8_loraB_split1->fc_conv_b_b8_lora on Chip0/Link[0] @ 4.424870 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b8_lora on Chip0/PMCA_RED[0]    @ 4.425126 dur=0.033333
+[LINK] skip shared-input residual_b7_chunk0->residual_b8.
+[PPU Residual] Processing residual_b8
+[PPU Residual] no ACIM predecessor for residual_b8. TMP
+[LINK] transfer fc_conv_b_b8_lora->residual_b8_chunk0 on Chip0/Link[0] @ 4.458459 ms, dur=0.000512 ms
+Scheduled residual residual_b8 on Chip0/ACIMTile[5,0] @ 4.458971 dur=0.004480 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b8_chunk0 on Chip0/ACIMTile[5,0]  @ 4.458971 dur=0.004480
+[LINK] transfer residual_b8_chunk0->fc_conv_a_b9_chunk0 on Chip0/Link[0] @ 4.463451 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b9_chunk0 on Chip0/ACIMTile[6,1],Chip0/ACIMTile[7,1],Chip0/ACIMTile[8,1],Chip0/ACIMTile[9,1],Chip0/ACIMTile[10,1] @ 4.463963 dur=0.028928
+[LINK] transfer residual_b8_chunk0->fc_conv_a_b9_loraA_split0 on Chip0/Link[0] @ 4.463963 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_a_b9_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.464 dur=0.019824
+Scheduled layer split fc_conv_a_b9_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.484 dur=0.019824
+Scheduled fc_conv_a_b9_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.464 dur=0.039648
+[LINK] skip splitted layer residual_b8_chunk0->fc_conv_a_b9_loraA_split1.
+Scheduled layer split fc_conv_a_b9_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.464 dur=0.019824
+Scheduled layer split fc_conv_a_b9_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.484 dur=0.019824
+Scheduled fc_conv_a_b9_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.464 dur=0.039648
+[LINK] transfer fc_conv_a_b9_loraA_split0->fc_conv_a_b9_loraB_split0 on Chip0/Link[0] @ 4.504123 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_a_b9_loraA_split1->fc_conv_a_b9_loraB_split0 on Chip0/Link[0] @ 4.504131 ms, dur=0.000008 ms
+Scheduled fc_conv_a_b9_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.504139 dur=0.004438
+[LINK] skip splitted layer fc_conv_a_b9_loraA_split0->fc_conv_a_b9_loraB_split1.
+Scheduled fc_conv_a_b9_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.504139 dur=0.004438
+[LINK] transfer fc_conv_a_b9_chunk0->fc_conv_a_b9_lora on Chip0/Link[0] @ 4.492891 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b9_loraB_split0->fc_conv_a_b9_lora on Chip0/Link[0] @ 4.508576 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b9_loraB_split1->fc_conv_a_b9_lora on Chip0/Link[0] @ 4.508832 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b9_lora on Chip0/PMCA_RED[0]    @ 4.509088 dur=0.033333
+[LINK] transfer fc_conv_a_b9_lora->fc_conv_b_b9_chunk0 on Chip0/Link[0] @ 4.542422 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b9_chunk0 on Chip0/ACIMTile[11,1],Chip0/ACIMTile[12,1],Chip0/ACIMTile[13,1],Chip0/ACIMTile[14,1],Chip0/ACIMTile[15,1] @ 4.542934 dur=0.028928
+[LINK] transfer fc_conv_a_b9_lora->fc_conv_b_b9_loraA_split0 on Chip0/Link[0] @ 4.542934 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_b_b9_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.543 dur=0.019824
+Scheduled layer split fc_conv_b_b9_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.563 dur=0.019824
+Scheduled fc_conv_b_b9_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.543 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b9_lora->fc_conv_b_b9_loraA_split1.
+Scheduled layer split fc_conv_b_b9_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.543 dur=0.019824
+Scheduled layer split fc_conv_b_b9_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.563 dur=0.019824
+Scheduled fc_conv_b_b9_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.543 dur=0.039648
+[LINK] transfer fc_conv_b_b9_loraA_split0->fc_conv_b_b9_loraB_split0 on Chip0/Link[0] @ 4.583093 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_b_b9_loraA_split1->fc_conv_b_b9_loraB_split0 on Chip0/Link[0] @ 4.583101 ms, dur=0.000008 ms
+Scheduled fc_conv_b_b9_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.583109 dur=0.004438
+[LINK] skip splitted layer fc_conv_b_b9_loraA_split0->fc_conv_b_b9_loraB_split1.
+Scheduled fc_conv_b_b9_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.583109 dur=0.004438
+[LINK] transfer fc_conv_b_b9_chunk0->fc_conv_b_b9_lora on Chip0/Link[0] @ 4.571862 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b9_loraB_split0->fc_conv_b_b9_lora on Chip0/Link[0] @ 4.587547 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b9_loraB_split1->fc_conv_b_b9_lora on Chip0/Link[0] @ 4.587803 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b9_lora on Chip0/PMCA_RED[0]    @ 4.588059 dur=0.033333
+[LINK] skip shared-input residual_b8_chunk0->residual_b9.
+[PPU Residual] Processing residual_b9
+[PPU Residual] no ACIM predecessor for residual_b9. TMP
+[LINK] transfer fc_conv_b_b9_lora->residual_b9_chunk0 on Chip0/Link[0] @ 4.621392 ms, dur=0.000512 ms
+Scheduled residual residual_b9 on Chip0/ACIMTile[5,0] @ 4.621904 dur=0.004480 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b9_chunk0 on Chip0/ACIMTile[5,0]  @ 4.621904 dur=0.004480
+[LINK] transfer residual_b9_chunk0->fc_conv_a_b10_chunk0 on Chip0/Link[0] @ 4.626384 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b10_chunk0 on Chip0/ACIMTile[0,2],Chip0/ACIMTile[1,2],Chip0/ACIMTile[2,2],Chip0/ACIMTile[3,2],Chip0/ACIMTile[4,2] @ 4.626896 dur=0.028928
+[LINK] transfer residual_b9_chunk0->fc_conv_a_b10_loraA_split0 on Chip0/Link[0] @ 4.626896 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_a_b10_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.627 dur=0.019824
+Scheduled layer split fc_conv_a_b10_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.647 dur=0.019824
+Scheduled fc_conv_a_b10_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.627 dur=0.039648
+[LINK] skip splitted layer residual_b9_chunk0->fc_conv_a_b10_loraA_split1.
+Scheduled layer split fc_conv_a_b10_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.627 dur=0.019824
+Scheduled layer split fc_conv_a_b10_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.647 dur=0.019824
+Scheduled fc_conv_a_b10_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.627 dur=0.039648
+[LINK] transfer fc_conv_a_b10_loraA_split0->fc_conv_a_b10_loraB_split0 on Chip0/Link[0] @ 4.667056 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_a_b10_loraA_split1->fc_conv_a_b10_loraB_split0 on Chip0/Link[0] @ 4.667064 ms, dur=0.000008 ms
+Scheduled fc_conv_a_b10_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.667072 dur=0.004438
+[LINK] skip splitted layer fc_conv_a_b10_loraA_split0->fc_conv_a_b10_loraB_split1.
+Scheduled fc_conv_a_b10_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.667072 dur=0.004438
+[LINK] transfer fc_conv_a_b10_chunk0->fc_conv_a_b10_lora on Chip0/Link[0] @ 4.655824 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b10_loraB_split0->fc_conv_a_b10_lora on Chip0/Link[0] @ 4.671510 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b10_loraB_split1->fc_conv_a_b10_lora on Chip0/Link[0] @ 4.671766 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b10_lora on Chip0/PMCA_RED[0]    @ 4.672022 dur=0.033333
+[LINK] transfer fc_conv_a_b10_lora->fc_conv_b_b10_chunk0 on Chip0/Link[0] @ 4.705355 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b10_chunk0 on Chip0/ACIMTile[11,1],Chip0/ACIMTile[12,1],Chip0/ACIMTile[13,1],Chip0/ACIMTile[14,1],Chip0/ACIMTile[15,1] @ 4.705867 dur=0.028928
+[LINK] transfer fc_conv_a_b10_lora->fc_conv_b_b10_loraA_split0 on Chip0/Link[0] @ 4.705867 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_b_b10_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.706 dur=0.019824
+Scheduled layer split fc_conv_b_b10_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.726 dur=0.019824
+Scheduled fc_conv_b_b10_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.706 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b10_lora->fc_conv_b_b10_loraA_split1.
+Scheduled layer split fc_conv_b_b10_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.706 dur=0.019824
+Scheduled layer split fc_conv_b_b10_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.726 dur=0.019824
+Scheduled fc_conv_b_b10_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.706 dur=0.039648
+[LINK] transfer fc_conv_b_b10_loraA_split0->fc_conv_b_b10_loraB_split0 on Chip0/Link[0] @ 4.746027 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_b_b10_loraA_split1->fc_conv_b_b10_loraB_split0 on Chip0/Link[0] @ 4.746035 ms, dur=0.000008 ms
+Scheduled fc_conv_b_b10_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.746043 dur=0.004438
+[LINK] skip splitted layer fc_conv_b_b10_loraA_split0->fc_conv_b_b10_loraB_split1.
+Scheduled fc_conv_b_b10_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.746043 dur=0.004438
+[LINK] transfer fc_conv_b_b10_chunk0->fc_conv_b_b10_lora on Chip0/Link[0] @ 4.734795 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b10_loraB_split0->fc_conv_b_b10_lora on Chip0/Link[0] @ 4.750481 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b10_loraB_split1->fc_conv_b_b10_lora on Chip0/Link[0] @ 4.750737 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b10_lora on Chip0/PMCA_RED[0]    @ 4.750993 dur=0.033333
+[LINK] skip shared-input residual_b9_chunk0->residual_b10.
+[PPU Residual] Processing residual_b10
+[PPU Residual] no ACIM predecessor for residual_b10. TMP
+[LINK] transfer fc_conv_b_b10_lora->residual_b10_chunk0 on Chip0/Link[0] @ 4.784326 ms, dur=0.000512 ms
+Scheduled residual residual_b10 on Chip0/ACIMTile[5,0] @ 4.784838 dur=0.004480 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b10_chunk0 on Chip0/ACIMTile[5,0]  @ 4.784838 dur=0.004480
+[LINK] transfer residual_b10_chunk0->fc_conv_a_b11_chunk0 on Chip0/Link[0] @ 4.789318 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b11_chunk0 on Chip0/ACIMTile[0,2],Chip0/ACIMTile[1,2],Chip0/ACIMTile[2,2],Chip0/ACIMTile[3,2],Chip0/ACIMTile[4,2] @ 4.789830 dur=0.028928
+[LINK] transfer residual_b10_chunk0->fc_conv_a_b11_loraA_split0 on Chip0/Link[0] @ 4.789830 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_a_b11_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.790 dur=0.019824
+Scheduled layer split fc_conv_a_b11_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.810 dur=0.019824
+Scheduled fc_conv_a_b11_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.790 dur=0.039648
+[LINK] skip splitted layer residual_b10_chunk0->fc_conv_a_b11_loraA_split1.
+Scheduled layer split fc_conv_a_b11_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.790 dur=0.019824
+Scheduled layer split fc_conv_a_b11_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.810 dur=0.019824
+Scheduled fc_conv_a_b11_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.790 dur=0.039648
+[LINK] transfer fc_conv_a_b11_loraA_split0->fc_conv_a_b11_loraB_split0 on Chip0/Link[0] @ 4.829990 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_a_b11_loraA_split1->fc_conv_a_b11_loraB_split0 on Chip0/Link[0] @ 4.829998 ms, dur=0.000008 ms
+Scheduled fc_conv_a_b11_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.830006 dur=0.004438
+[LINK] skip splitted layer fc_conv_a_b11_loraA_split0->fc_conv_a_b11_loraB_split1.
+Scheduled fc_conv_a_b11_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.830006 dur=0.004438
+[LINK] transfer fc_conv_a_b11_chunk0->fc_conv_a_b11_lora on Chip0/Link[0] @ 4.818758 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b11_loraB_split0->fc_conv_a_b11_lora on Chip0/Link[0] @ 4.834444 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b11_loraB_split1->fc_conv_a_b11_lora on Chip0/Link[0] @ 4.834700 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b11_lora on Chip0/PMCA_RED[0]    @ 4.834956 dur=0.033333
+[LINK] transfer fc_conv_a_b11_lora->fc_conv_b_b11_chunk0 on Chip0/Link[0] @ 4.868289 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b11_chunk0 on Chip0/ACIMTile[5,2],Chip0/ACIMTile[6,2],Chip0/ACIMTile[7,2],Chip0/ACIMTile[8,2],Chip0/ACIMTile[9,2] @ 4.868801 dur=0.028928
+[LINK] transfer fc_conv_a_b11_lora->fc_conv_b_b11_loraA_split0 on Chip0/Link[0] @ 4.868801 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_b_b11_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.869 dur=0.019824
+Scheduled layer split fc_conv_b_b11_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.889 dur=0.019824
+Scheduled fc_conv_b_b11_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.869 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b11_lora->fc_conv_b_b11_loraA_split1.
+Scheduled layer split fc_conv_b_b11_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.869 dur=0.019824
+Scheduled layer split fc_conv_b_b11_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.889 dur=0.019824
+Scheduled fc_conv_b_b11_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.869 dur=0.039648
+[LINK] transfer fc_conv_b_b11_loraA_split0->fc_conv_b_b11_loraB_split0 on Chip0/Link[0] @ 4.908961 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_b_b11_loraA_split1->fc_conv_b_b11_loraB_split0 on Chip0/Link[0] @ 4.908969 ms, dur=0.000008 ms
+Scheduled fc_conv_b_b11_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.908977 dur=0.004438
+[LINK] skip splitted layer fc_conv_b_b11_loraA_split0->fc_conv_b_b11_loraB_split1.
+Scheduled fc_conv_b_b11_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.908977 dur=0.004438
+[LINK] transfer fc_conv_b_b11_chunk0->fc_conv_b_b11_lora on Chip0/Link[0] @ 4.897729 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b11_loraB_split0->fc_conv_b_b11_lora on Chip0/Link[0] @ 4.913414 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b11_loraB_split1->fc_conv_b_b11_lora on Chip0/Link[0] @ 4.913670 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b11_lora on Chip0/PMCA_RED[0]    @ 4.913926 dur=0.033333
+[LINK] skip shared-input residual_b10_chunk0->residual_b11.
+[PPU Residual] Processing residual_b11
+[PPU Residual] no ACIM predecessor for residual_b11. TMP
+[LINK] transfer fc_conv_b_b11_lora->residual_b11_chunk0 on Chip0/Link[0] @ 4.947260 ms, dur=0.000512 ms
+Scheduled residual residual_b11 on Chip0/ACIMTile[5,0] @ 4.947772 dur=0.004480 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b11_chunk0 on Chip0/ACIMTile[5,0]  @ 4.947772 dur=0.004480
+[LINK] transfer residual_b11_chunk0->fc_conv_a_b12_chunk0 on Chip0/Link[0] @ 4.952252 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b12_chunk0 on Chip0/ACIMTile[10,2],Chip0/ACIMTile[11,2],Chip0/ACIMTile[12,2],Chip0/ACIMTile[13,2],Chip0/ACIMTile[14,2] @ 4.952764 dur=0.028928
+[LINK] transfer residual_b11_chunk0->fc_conv_a_b12_loraA_split0 on Chip0/Link[0] @ 4.952764 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_a_b12_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 4.953 dur=0.019824
+Scheduled layer split fc_conv_a_b12_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 4.973 dur=0.019824
+Scheduled fc_conv_a_b12_loraA_split0 on Chip0/PMCA_RED[0]    @ 4.953 dur=0.039648
+[LINK] skip splitted layer residual_b11_chunk0->fc_conv_a_b12_loraA_split1.
+Scheduled layer split fc_conv_a_b12_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 4.953 dur=0.019824
+Scheduled layer split fc_conv_a_b12_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 4.973 dur=0.019824
+Scheduled fc_conv_a_b12_loraA_split1 on Chip0/PMCA_RED[1]    @ 4.953 dur=0.039648
+[LINK] transfer fc_conv_a_b12_loraA_split0->fc_conv_a_b12_loraB_split0 on Chip0/Link[0] @ 4.992923 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_a_b12_loraA_split1->fc_conv_a_b12_loraB_split0 on Chip0/Link[0] @ 4.992931 ms, dur=0.000008 ms
+Scheduled fc_conv_a_b12_loraB_split0 on Chip0/PMCA_RED[0]    @ 4.992939 dur=0.004438
+[LINK] skip splitted layer fc_conv_a_b12_loraA_split0->fc_conv_a_b12_loraB_split1.
+Scheduled fc_conv_a_b12_loraB_split1 on Chip0/PMCA_RED[1]    @ 4.992939 dur=0.004438
+[LINK] transfer fc_conv_a_b12_chunk0->fc_conv_a_b12_lora on Chip0/Link[0] @ 4.981692 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_a_b12_loraB_split0->fc_conv_a_b12_lora on Chip0/Link[0] @ 4.997377 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b12_loraB_split1->fc_conv_a_b12_lora on Chip0/Link[0] @ 4.997633 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b12_lora on Chip0/PMCA_RED[0]    @ 4.997889 dur=0.033333
+[LINK] transfer fc_conv_a_b12_lora->fc_conv_b_b12_chunk0 on Chip0/Link[0] @ 5.031223 ms, dur=0.000512 ms
+Scheduled fc_conv_b_b12_chunk0 on Chip0/ACIMTile[5,2],Chip0/ACIMTile[6,2],Chip0/ACIMTile[7,2],Chip0/ACIMTile[8,2],Chip0/ACIMTile[9,2] @ 5.031735 dur=0.028928
+[LINK] transfer fc_conv_a_b12_lora->fc_conv_b_b12_loraA_split0 on Chip0/Link[0] @ 5.031735 ms, dur=0.000512 ms
+Scheduled layer split fc_conv_b_b12_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 5.032 dur=0.019824
+Scheduled layer split fc_conv_b_b12_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 5.052 dur=0.019824
+Scheduled fc_conv_b_b12_loraA_split0 on Chip0/PMCA_RED[0]    @ 5.032 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b12_lora->fc_conv_b_b12_loraA_split1.
+Scheduled layer split fc_conv_b_b12_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 5.032 dur=0.019824
+Scheduled layer split fc_conv_b_b12_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 5.052 dur=0.019824
+Scheduled fc_conv_b_b12_loraA_split1 on Chip0/PMCA_RED[1]    @ 5.032 dur=0.039648
+[LINK] transfer fc_conv_b_b12_loraA_split0->fc_conv_b_b12_loraB_split0 on Chip0/Link[0] @ 5.071894 ms, dur=0.000008 ms
+[LINK] transfer fc_conv_b_b12_loraA_split1->fc_conv_b_b12_loraB_split0 on Chip0/Link[0] @ 5.071902 ms, dur=0.000008 ms
+Scheduled fc_conv_b_b12_loraB_split0 on Chip0/PMCA_RED[0]    @ 5.071910 dur=0.004438
+[LINK] skip splitted layer fc_conv_b_b12_loraA_split0->fc_conv_b_b12_loraB_split1.
+Scheduled fc_conv_b_b12_loraB_split1 on Chip0/PMCA_RED[1]    @ 5.071910 dur=0.004438
+[LINK] transfer fc_conv_b_b12_chunk0->fc_conv_b_b12_lora on Chip0/Link[0] @ 5.060663 ms, dur=0.000512 ms
+[LINK] transfer fc_conv_b_b12_loraB_split0->fc_conv_b_b12_lora on Chip0/Link[0] @ 5.076348 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b12_loraB_split1->fc_conv_b_b12_lora on Chip0/Link[0] @ 5.076604 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b12_lora on Chip0/PMCA_RED[0]    @ 5.076860 dur=0.033333
+[LINK] skip shared-input residual_b11_chunk0->residual_b12.
+[PPU Residual] Processing residual_b12
+[PPU Residual] no ACIM predecessor for residual_b12. TMP
+[LINK] transfer fc_conv_b_b12_lora->residual_b12_chunk0 on Chip0/Link[0] @ 5.110193 ms, dur=0.000512 ms
+Scheduled residual residual_b12 on Chip0/ACIMTile[5,0] @ 5.110705 dur=0.004480 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b12_chunk0 on Chip0/ACIMTile[5,0]  @ 5.110705 dur=0.004480
+[LINK] transfer residual_b12_chunk0->fc_conv_a_b13_chunk0 on Chip0/Link[0] @ 5.115185 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b13_chunk0 on Chip0/ACIMTile[0,3],Chip0/ACIMTile[1,3],Chip0/ACIMTile[2,3],Chip0/ACIMTile[3,3],Chip0/ACIMTile[15,2] @ 5.115697 dur=0.008256
+[LINK] transfer residual_b12_chunk0->fc_conv_a_b13_loraA_split0 on Chip0/Link[0] @ 5.115697 ms, dur=0.000512 ms
+Scheduled fc_conv_a_b13_loraA_split0 on Chip0/PMCA_RED[0]    @ 5.116209 dur=0.010627
+[LINK] skip splitted layer residual_b12_chunk0->fc_conv_a_b13_loraA_split1.
+Scheduled fc_conv_a_b13_loraA_split1 on Chip0/PMCA_RED[1]    @ 5.116209 dur=0.010627
+[LINK] skip shared-input residual_b12_chunk0->fc_proj_b13.
+Scheduled fc_proj_b13_chunk0 on Chip0/ACIMTile[4,3]  @ 5.115697 dur=0.007744
+[LINK] transfer residual_b12_chunk0->fc_proj_b13_loraA_split0 on Chip0/Link[0] @ 5.116209 ms, dur=0.000512 ms
+Scheduled fc_proj_b13_loraA_split0 on Chip0/PMCA_RED[0]    @ 5.126836 dur=0.001354
+[LINK] skip splitted layer residual_b12_chunk0->fc_proj_b13_loraA_split1.
+Scheduled fc_proj_b13_loraA_split1 on Chip0/PMCA_RED[1]    @ 5.126836 dur=0.001354
+[LINK] transfer fc_conv_a_b13_loraA_split0->fc_conv_a_b13_loraB_split0 on Chip0/Link[0] @ 5.126836 ms, dur=0.000002 ms
+[LINK] transfer fc_conv_a_b13_loraA_split1->fc_conv_a_b13_loraB_split0 on Chip0/Link[0] @ 5.126838 ms, dur=0.000002 ms
+Scheduled fc_conv_a_b13_loraB_split0 on Chip0/PMCA_RED[0]    @ 5.128189 dur=0.002443
+[LINK] skip splitted layer fc_conv_a_b13_loraA_split0->fc_conv_a_b13_loraB_split1.
+Scheduled fc_conv_a_b13_loraB_split1 on Chip0/PMCA_RED[1]    @ 5.128189 dur=0.002443
+[LINK] transfer fc_proj_b13_loraA_split0->fc_proj_b13_loraB_split0 on Chip0/Link[0] @ 5.128189 ms, dur=0.000002 ms
+[LINK] transfer fc_proj_b13_loraA_split1->fc_proj_b13_loraB_split0 on Chip0/Link[0] @ 5.128191 ms, dur=0.000002 ms
+Scheduled fc_proj_b13_loraB_split0 on Chip0/PMCA_RED[0]    @ 5.130632 dur=0.002443
+[LINK] skip splitted layer fc_proj_b13_loraA_split0->fc_proj_b13_loraB_split1.
+Scheduled fc_proj_b13_loraB_split1 on Chip0/PMCA_RED[1]    @ 5.130632 dur=0.002443
+[LINK] transfer fc_conv_a_b13_chunk0->fc_conv_a_b13_lora on Chip0/Link[0] @ 5.123953 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b13_loraB_split0->fc_conv_a_b13_lora on Chip0/Link[0] @ 5.130632 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_a_b13_loraB_split1->fc_conv_a_b13_lora on Chip0/Link[0] @ 5.130760 ms, dur=0.000128 ms
+Scheduled fc_conv_a_b13_lora on Chip0/PMCA_RED[0]    @ 5.133075 dur=0.033333
+[LINK] transfer fc_proj_b13_chunk0->fc_proj_b13_lora on Chip0/Link[0] @ 5.123441 ms, dur=0.000256 ms
+[LINK] transfer fc_proj_b13_loraB_split0->fc_proj_b13_lora on Chip0/Link[0] @ 5.133075 ms, dur=0.000128 ms
+[LINK] transfer fc_proj_b13_loraB_split1->fc_proj_b13_lora on Chip0/Link[0] @ 5.133203 ms, dur=0.000128 ms
+Scheduled fc_proj_b13_lora on Chip0/PMCA_RED[1]    @ 5.133331 dur=0.033333
+[LINK] transfer fc_conv_a_b13_lora->fc_conv_b_b13_chunk0 on Chip0/Link[0] @ 5.166408 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b13_chunk0 on Chip0/ACIMTile[5,3],Chip0/ACIMTile[6,3],Chip0/ACIMTile[7,3],Chip0/ACIMTile[8,3],Chip0/ACIMTile[9,3],Chip0/ACIMTile[10,3],Chip0/ACIMTile[11,3],Chip0/ACIMTile[12,3],Chip0/ACIMTile[13,3] @ 5.166664 dur=0.008768
+[LINK] transfer fc_conv_a_b13_lora->fc_conv_b_b13_loraA_split0 on Chip0/Link[0] @ 5.166664 ms, dur=0.000256 ms
+Scheduled layer split fc_conv_b_b13_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 5.167 dur=0.019824
+Scheduled layer split fc_conv_b_b13_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 5.187 dur=0.019824
+Scheduled fc_conv_b_b13_loraA_split0 on Chip0/PMCA_RED[0]    @ 5.167 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b13_lora->fc_conv_b_b13_loraA_split1.
+Scheduled layer split fc_conv_b_b13_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 5.167 dur=0.019824
+Scheduled layer split fc_conv_b_b13_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 5.187 dur=0.019824
+Scheduled fc_conv_b_b13_loraA_split1 on Chip0/PMCA_RED[1]    @ 5.167 dur=0.039648
+[LINK] transfer fc_conv_b_b13_loraA_split0->fc_conv_b_b13_loraB_split0 on Chip0/Link[0] @ 5.206568 ms, dur=0.000002 ms
+[LINK] transfer fc_conv_b_b13_loraA_split1->fc_conv_b_b13_loraB_split0 on Chip0/Link[0] @ 5.206570 ms, dur=0.000002 ms
+Scheduled fc_conv_b_b13_loraB_split0 on Chip0/PMCA_RED[0]    @ 5.206572 dur=0.002443
+[LINK] skip splitted layer fc_conv_b_b13_loraA_split0->fc_conv_b_b13_loraB_split1.
+Scheduled fc_conv_b_b13_loraB_split1 on Chip0/PMCA_RED[1]    @ 5.206572 dur=0.002443
+[LINK] transfer fc_conv_b_b13_chunk0->fc_conv_b_b13_lora on Chip0/Link[0] @ 5.175432 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b13_loraB_split0->fc_conv_b_b13_lora on Chip0/Link[0] @ 5.209014 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_b_b13_loraB_split1->fc_conv_b_b13_lora on Chip0/Link[0] @ 5.209142 ms, dur=0.000128 ms
+Scheduled fc_conv_b_b13_lora on Chip0/PMCA_RED[0]    @ 5.209270 dur=0.033333
+[PPU Residual] Processing residual_b13
+[PPU Residual] no ACIM predecessor for residual_b13. TMP
+[LINK] transfer fc_conv_b_b13_lora->residual_b13_chunk0 on Chip0/Link[0] @ 5.242604 ms, dur=0.000256 ms
+[LINK] transfer fc_proj_b13_lora->residual_b13_chunk0 on Chip0/Link[0] @ 5.166920 ms, dur=0.000256 ms
+Scheduled residual residual_b13 on Chip0/ACIMTile[5,0] @ 5.242860 dur=0.002144 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b13_chunk0 on Chip0/ACIMTile[5,0]  @ 5.242860 dur=0.002144
+[LINK] transfer residual_b13_chunk0->fc_conv_a_b14_chunk0 on Chip0/Link[0] @ 5.245004 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b14_chunk0 on Chip0/ACIMTile[0,4],Chip0/ACIMTile[1,4],Chip0/ACIMTile[2,4],Chip0/ACIMTile[3,4],Chip0/ACIMTile[4,4],Chip0/ACIMTile[5,4],Chip0/ACIMTile[6,4],Chip0/ACIMTile[14,3],Chip0/ACIMTile[15,3] @ 5.245260 dur=0.008768
+[LINK] transfer residual_b13_chunk0->fc_conv_a_b14_loraA_split0 on Chip0/Link[0] @ 5.245260 ms, dur=0.000256 ms
+Scheduled layer split fc_conv_a_b14_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 5.246 dur=0.019824
+Scheduled layer split fc_conv_a_b14_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 5.265 dur=0.019824
+Scheduled fc_conv_a_b14_loraA_split0 on Chip0/PMCA_RED[0]    @ 5.246 dur=0.039648
+[LINK] skip splitted layer residual_b13_chunk0->fc_conv_a_b14_loraA_split1.
+Scheduled layer split fc_conv_a_b14_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 5.246 dur=0.019824
+Scheduled layer split fc_conv_a_b14_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 5.265 dur=0.019824
+Scheduled fc_conv_a_b14_loraA_split1 on Chip0/PMCA_RED[1]    @ 5.246 dur=0.039648
+[LINK] transfer fc_conv_a_b14_loraA_split0->fc_conv_a_b14_loraB_split0 on Chip0/Link[0] @ 5.285163 ms, dur=0.000002 ms
+[LINK] transfer fc_conv_a_b14_loraA_split1->fc_conv_a_b14_loraB_split0 on Chip0/Link[0] @ 5.285165 ms, dur=0.000002 ms
+Scheduled fc_conv_a_b14_loraB_split0 on Chip0/PMCA_RED[0]    @ 5.285167 dur=0.002443
+[LINK] skip splitted layer fc_conv_a_b14_loraA_split0->fc_conv_a_b14_loraB_split1.
+Scheduled fc_conv_a_b14_loraB_split1 on Chip0/PMCA_RED[1]    @ 5.285167 dur=0.002443
+[LINK] transfer fc_conv_a_b14_chunk0->fc_conv_a_b14_lora on Chip0/Link[0] @ 5.254028 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b14_loraB_split0->fc_conv_a_b14_lora on Chip0/Link[0] @ 5.287610 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_a_b14_loraB_split1->fc_conv_a_b14_lora on Chip0/Link[0] @ 5.287738 ms, dur=0.000128 ms
+Scheduled fc_conv_a_b14_lora on Chip0/PMCA_RED[0]    @ 5.287866 dur=0.033333
+[LINK] transfer fc_conv_a_b14_lora->fc_conv_b_b14_chunk0 on Chip0/Link[0] @ 5.321199 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b14_chunk0 on Chip0/ACIMTile[7,4],Chip0/ACIMTile[8,4],Chip0/ACIMTile[9,4],Chip0/ACIMTile[10,4],Chip0/ACIMTile[11,4],Chip0/ACIMTile[12,4],Chip0/ACIMTile[13,4],Chip0/ACIMTile[14,4],Chip0/ACIMTile[15,4] @ 5.321455 dur=0.008768
+[LINK] transfer fc_conv_a_b14_lora->fc_conv_b_b14_loraA_split0 on Chip0/Link[0] @ 5.321455 ms, dur=0.000256 ms
+Scheduled layer split fc_conv_b_b14_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 5.322 dur=0.019824
+Scheduled layer split fc_conv_b_b14_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 5.342 dur=0.019824
+Scheduled fc_conv_b_b14_loraA_split0 on Chip0/PMCA_RED[0]    @ 5.322 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b14_lora->fc_conv_b_b14_loraA_split1.
+Scheduled layer split fc_conv_b_b14_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 5.322 dur=0.019824
+Scheduled layer split fc_conv_b_b14_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 5.342 dur=0.019824
+Scheduled fc_conv_b_b14_loraA_split1 on Chip0/PMCA_RED[1]    @ 5.322 dur=0.039648
+[LINK] transfer fc_conv_b_b14_loraA_split0->fc_conv_b_b14_loraB_split0 on Chip0/Link[0] @ 5.361359 ms, dur=0.000002 ms
+[LINK] transfer fc_conv_b_b14_loraA_split1->fc_conv_b_b14_loraB_split0 on Chip0/Link[0] @ 5.361361 ms, dur=0.000002 ms
+Scheduled fc_conv_b_b14_loraB_split0 on Chip0/PMCA_RED[0]    @ 5.361363 dur=0.002443
+[LINK] skip splitted layer fc_conv_b_b14_loraA_split0->fc_conv_b_b14_loraB_split1.
+Scheduled fc_conv_b_b14_loraB_split1 on Chip0/PMCA_RED[1]    @ 5.361363 dur=0.002443
+[LINK] transfer fc_conv_b_b14_chunk0->fc_conv_b_b14_lora on Chip0/Link[0] @ 5.330223 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b14_loraB_split0->fc_conv_b_b14_lora on Chip0/Link[0] @ 5.363805 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_b_b14_loraB_split1->fc_conv_b_b14_lora on Chip0/Link[0] @ 5.363933 ms, dur=0.000128 ms
+Scheduled fc_conv_b_b14_lora on Chip0/PMCA_RED[0]    @ 5.364061 dur=0.033333
+[LINK] skip shared-input residual_b13_chunk0->residual_b14.
+[PPU Residual] Processing residual_b14
+[PPU Residual] no ACIM predecessor for residual_b14. TMP
+[LINK] transfer fc_conv_b_b14_lora->residual_b14_chunk0 on Chip0/Link[0] @ 5.397395 ms, dur=0.000256 ms
+Scheduled residual residual_b14 on Chip0/ACIMTile[5,0] @ 5.397651 dur=0.002144 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b14_chunk0 on Chip0/ACIMTile[5,0]  @ 5.397651 dur=0.002144
+[LINK] transfer residual_b14_chunk0->fc_conv_a_b15_chunk0 on Chip0/Link[0] @ 5.399795 ms, dur=0.000256 ms
+Scheduled fc_conv_a_b15_chunk0 on Chip0/ACIMTile[0,5],Chip0/ACIMTile[1,5],Chip0/ACIMTile[2,5],Chip0/ACIMTile[3,5],Chip0/ACIMTile[4,5],Chip0/ACIMTile[5,5],Chip0/ACIMTile[6,5],Chip0/ACIMTile[7,5],Chip0/ACIMTile[8,5] @ 5.400051 dur=0.008768
+[LINK] transfer residual_b14_chunk0->fc_conv_a_b15_loraA_split0 on Chip0/Link[0] @ 5.400051 ms, dur=0.000256 ms
+Scheduled layer split fc_conv_a_b15_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 5.400 dur=0.019824
+Scheduled layer split fc_conv_a_b15_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 5.420 dur=0.019824
+Scheduled fc_conv_a_b15_loraA_split0 on Chip0/PMCA_RED[0]    @ 5.400 dur=0.039648
+[LINK] skip splitted layer residual_b14_chunk0->fc_conv_a_b15_loraA_split1.
+Scheduled layer split fc_conv_a_b15_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 5.400 dur=0.019824
+Scheduled layer split fc_conv_a_b15_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 5.420 dur=0.019824
+Scheduled fc_conv_a_b15_loraA_split1 on Chip0/PMCA_RED[1]    @ 5.400 dur=0.039648
+[LINK] transfer fc_conv_a_b15_loraA_split0->fc_conv_a_b15_loraB_split0 on Chip0/Link[0] @ 5.439954 ms, dur=0.000002 ms
+[LINK] transfer fc_conv_a_b15_loraA_split1->fc_conv_a_b15_loraB_split0 on Chip0/Link[0] @ 5.439956 ms, dur=0.000002 ms
+Scheduled fc_conv_a_b15_loraB_split0 on Chip0/PMCA_RED[0]    @ 5.439958 dur=0.002443
+[LINK] skip splitted layer fc_conv_a_b15_loraA_split0->fc_conv_a_b15_loraB_split1.
+Scheduled fc_conv_a_b15_loraB_split1 on Chip0/PMCA_RED[1]    @ 5.439958 dur=0.002443
+[LINK] transfer fc_conv_a_b15_chunk0->fc_conv_a_b15_lora on Chip0/Link[0] @ 5.408819 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_a_b15_loraB_split0->fc_conv_a_b15_lora on Chip0/Link[0] @ 5.442401 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_a_b15_loraB_split1->fc_conv_a_b15_lora on Chip0/Link[0] @ 5.442529 ms, dur=0.000128 ms
+Scheduled fc_conv_a_b15_lora on Chip0/PMCA_RED[0]    @ 5.442657 dur=0.033333
+[LINK] transfer fc_conv_a_b15_lora->fc_conv_b_b15_chunk0 on Chip0/Link[0] @ 5.475990 ms, dur=0.000256 ms
+Scheduled fc_conv_b_b15_chunk0 on Chip0/ACIMTile[0,6],Chip0/ACIMTile[1,6],Chip0/ACIMTile[9,5],Chip0/ACIMTile[10,5],Chip0/ACIMTile[11,5],Chip0/ACIMTile[12,5],Chip0/ACIMTile[13,5],Chip0/ACIMTile[14,5],Chip0/ACIMTile[15,5] @ 5.476246 dur=0.008768
+[LINK] transfer fc_conv_a_b15_lora->fc_conv_b_b15_loraA_split0 on Chip0/Link[0] @ 5.476246 ms, dur=0.000256 ms
+Scheduled layer split fc_conv_b_b15_loraA_split0_fit_r0 on Chip0/PMCA_RED[0]    @ 5.477 dur=0.019824
+Scheduled layer split fc_conv_b_b15_loraA_split0_fit_r1 on Chip0/PMCA_RED[0]    @ 5.496 dur=0.019824
+Scheduled fc_conv_b_b15_loraA_split0 on Chip0/PMCA_RED[0]    @ 5.477 dur=0.039648
+[LINK] skip splitted layer fc_conv_a_b15_lora->fc_conv_b_b15_loraA_split1.
+Scheduled layer split fc_conv_b_b15_loraA_split1_fit_r0 on Chip0/PMCA_RED[1]    @ 5.477 dur=0.019824
+Scheduled layer split fc_conv_b_b15_loraA_split1_fit_r1 on Chip0/PMCA_RED[1]    @ 5.496 dur=0.019824
+Scheduled fc_conv_b_b15_loraA_split1 on Chip0/PMCA_RED[1]    @ 5.477 dur=0.039648
+[LINK] transfer fc_conv_b_b15_loraA_split0->fc_conv_b_b15_loraB_split0 on Chip0/Link[0] @ 5.516150 ms, dur=0.000002 ms
+[LINK] transfer fc_conv_b_b15_loraA_split1->fc_conv_b_b15_loraB_split0 on Chip0/Link[0] @ 5.516152 ms, dur=0.000002 ms
+Scheduled fc_conv_b_b15_loraB_split0 on Chip0/PMCA_RED[0]    @ 5.516154 dur=0.002443
+[LINK] skip splitted layer fc_conv_b_b15_loraA_split0->fc_conv_b_b15_loraB_split1.
+Scheduled fc_conv_b_b15_loraB_split1 on Chip0/PMCA_RED[1]    @ 5.516154 dur=0.002443
+[LINK] transfer fc_conv_b_b15_chunk0->fc_conv_b_b15_lora on Chip0/Link[0] @ 5.485014 ms, dur=0.000256 ms
+[LINK] transfer fc_conv_b_b15_loraB_split0->fc_conv_b_b15_lora on Chip0/Link[0] @ 5.518596 ms, dur=0.000128 ms
+[LINK] transfer fc_conv_b_b15_loraB_split1->fc_conv_b_b15_lora on Chip0/Link[0] @ 5.518724 ms, dur=0.000128 ms
+Scheduled fc_conv_b_b15_lora on Chip0/PMCA_RED[0]    @ 5.518852 dur=0.033333
+[LINK] skip shared-input residual_b14_chunk0->residual_b15.
+[PPU Residual] Processing residual_b15
+[PPU Residual] no ACIM predecessor for residual_b15. TMP
+[LINK] transfer fc_conv_b_b15_lora->residual_b15_chunk0 on Chip0/Link[0] @ 5.552186 ms, dur=0.000256 ms
+Scheduled residual residual_b15 on Chip0/ACIMTile[5,0] @ 5.552442 dur=0.002144 ms (ext_tile_acc=False, not_from_analog=True)
+Scheduled residual_b15_chunk0 on Chip0/ACIMTile[5,0]  @ 5.552442 dur=0.002144
+[LINK] transfer residual_b15_chunk0->avgpool on Chip0/Link[0] @ 5.554586 ms, dur=0.000256 ms
+Scheduled avgpool on Chip0/PMCA_RED[0]    @ 5.554842 dur=0.008677
+[LINK] transfer avgpool->fc_chunk0 on Chip0/Link[0] @ 5.563519 ms, dur=0.000016 ms
+Scheduled fc_chunk0 on Chip0/ACIMTile[5,0]  @ 5.563535 dur=0.000358
+[Block level pipeline Schedule Complete (1)] total latency: 5.563894 ms
+ === Total latency: 5.563894 ms === 
+
+
+=== Execution time: 5.54 seconds ===

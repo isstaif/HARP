@@ -35,11 +35,11 @@ Total area:                    27.17 mm²
 ----------------------------------------------------------------------
 Total ACIM tiles used for single tier:   16 / 16
 Total ACIM tiles used:   84 / 128
-Total PMCA_RED used: 1 / 8
+Total PMCA_RED used: 1 / 2
 Total PMCA used: 0 / 0
 Total DA used: 0 / 0
 Total SRAM usage: 0.0625 MiB. SRAM tiles (of 1 MiB) required: 1
-TDP:   3.272450 W
+TDP:   1.724450 W
 ----------------------------------------------------------------------
 Throughput: 39.204 Inf/s
 Energy efficiency: 325.523 Inf/s/W
@@ -86,5 +86,5 @@ Overlap DDR<->DAs     : 0.000 ms
 ------------------------------------------------
 
 
-=== Execution time: 7.00 seconds ===
+=== Execution time: 6.20 seconds ===
 

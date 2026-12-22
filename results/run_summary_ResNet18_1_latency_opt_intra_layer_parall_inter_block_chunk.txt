@@ -1,4 +1,4 @@
-[Scheduler] Using 8 PMCA_RED and 0 PMCA and 0 DA0
+[Scheduler] Using 2 PMCA_RED and 0 PMCA and 0 DA0
 Scheduled fc_conv1_chunk0 on Chip0/ACIMTile[0,0]  @ 0.000000 dur=0.380928
 [LINK] transfer fc_conv1_chunk0->fc_conv_a_b0_chunk0 on Chip0/Link[0] @ 0.380928 ms, dur=0.002048 ms
 Scheduled fc_conv_a_b0_chunk0 on Chip0/ACIMTile[1,0],Chip0/ACIMTile[2,0] @ 0.382976 dur=0.389120
@@ -86,4 +86,4 @@ Scheduled fc_chunk0 on Chip0/ACIMTile[5,0]  @ 2.540725 dur=0.000358
  === Total latency: 2.541084 ms === 
 
 
-=== Execution time: 2.37 seconds ===
+=== Execution time: 1.12 seconds ===
