@@ -41,7 +41,7 @@ CONFIG_PATH = os.path.join(REPO_ROOT, "nodes", "accelerator_config.py")
 # TABLE III -- Architecture Configurations (HARP, IEEE TPDS 2026).
 # Values are (dict_name, key) -> value. "Each ACIM has 8 tiers."
 MODEL_ARCH = {
-    "MobileBERT": {"acim_tiles": 16,  "pmca_red": 4,  "pmca": 0,  "sram_mib": 1,  "link_bw": 512, "ddr_bw": 800},
+    "MobileBERT": {"acim_tiles": 16,  "pmca_red": 2,  "pmca": 0,  "sram_mib": 1,  "link_bw": 512, "ddr_bw": 800},
     "BERT_B":     {"acim_tiles": 96,  "pmca_red": 12, "pmca": 20, "sram_mib": 8,  "link_bw": 512, "ddr_bw": 800},
     "BERT_L":     {"acim_tiles": 144, "pmca_red": 12, "pmca": 20, "sram_mib": 12, "link_bw": 512, "ddr_bw": 800},
     "GPT2_small": {"acim_tiles": 96,  "pmca_red": 12, "pmca": 20, "sram_mib": 8,  "link_bw": 512, "ddr_bw": 800},
