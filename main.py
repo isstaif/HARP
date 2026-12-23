@@ -165,7 +165,9 @@ def main():
     clear_logs(MODEL)
 
     # ------------------ Logger Setup ------------------
-    log_suffix = f"{MODEL}_{SL}_{OPT_LEVEL}_opt"
+    # ResNet base and LoRA runs share the same MODEL name, so tag LoRA runs to keep their outputs apart
+    lora_tag = "LoRA" if MODEL.startswith("ResNet") and LORA_RANK > 0 and LORA_STAGES else ""
+    log_suffix = f"{MODEL}{lora_tag}_{SL}_{OPT_LEVEL}_opt"
     log_suffix += f"{'_intra_layer_parall' if PARALL_TYPE in ('intra_layer') else ''}{'_intra_layer_pipe' if PIPE_TYPE in ('intra_layer', 'inter_intra_layer') else ''}{'_inter_block' if PIPE_TYPE in ('inter_block') else ''}"
     log_suffix += f"{'_chunk' if PARALL_TYPE in ('intra_layer', 'both') else '_nochunk'}"
     log_suffix += f"{'_FA' if FLASH_ATTENTION else ''}{'_' + str(SL_WARP) if SL_WARP is not None and FLASH_ATTENTION==True else ''}"
