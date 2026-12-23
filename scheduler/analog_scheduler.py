@@ -854,7 +854,7 @@ def schedule_acim_pmca_pipelined_blocks(
 
 
             if latency_key not in latency_cache:
-                print(f"Latency estimation for the {acc.type_tag} accelerator type: (chunk_size={inter_layer_chunk_size})")
+                # print(f"Latency estimation for the {acc.type_tag} accelerator type: (chunk_size={inter_layer_chunk_size})")
                 result = acc.estimate_cost(layer, pipelining=pipelining, parallelism=parallelism, inter_layer_chunk_size=inter_layer_chunk_size)
 
                 if isinstance(result, tuple):
@@ -875,7 +875,7 @@ def schedule_acim_pmca_pipelined_blocks(
                     chunk_ready_time_cache[chunk_ready_time_key] = {}
 
                 latency_cache[latency_key] = latency
-                print(f"{latency:.3f}")
+                # print(f"{latency:.3f}")
             
             latencies_by_type[acc.name] = latency_cache[latency_key]
             chunk_ready_times_by_type[acc.name] = chunk_ready_time_cache.get(chunk_ready_time_key, {})
@@ -1502,7 +1502,7 @@ def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelin
             latency_key = (layer.type, pipelining, parallelism, acc_type, layer.input_shape, layer.output_shape, layer.attention_type)
 
             if latency_key not in latency_cache:
-                print(f"Latency estimation for the {acc.type_tag} accelerator type")
+                # print(f"Latency estimation for the {acc.type_tag} accelerator type")
                 latency = acc.estimate_cost(layer, pipelining=pipelining, parallelism=parallelism)
                 latency_cache[latency_key] = latency
 
@@ -2064,11 +2064,11 @@ def schedule_block_level_pipeline(
             acc_type = dechip(acc.name).split('[')[0]
             latency_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size, layer.input_shape, layer.output_shape, layer.attention_type)
             chunk_ready_time_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size)
-            print(latency_key)
+            # print(latency_key)
 
 
             if latency_key not in latency_cache:
-                print(f"Latency estimation for the {acc.type_tag}, accelerator type: (chunk_size={inter_layer_chunk_size})")
+                # print(f"Latency estimation for the {acc.type_tag}, accelerator type: (chunk_size={inter_layer_chunk_size})")
                 if "LoRA" in  layer.type: # inter-block pipelining path
                     values = defaultdict(float, {
                         0: 0.0023899357,
@@ -2112,13 +2112,13 @@ def schedule_block_level_pipeline(
                     chunk_ready_time_cache[chunk_ready_time_key] = {}
 
                 latency_cache[latency_key] = latency
-                print(f"{latency:.6f}")
+                # print(f"{latency:.6f}")
 
             latencies_by_type[acc.name] = latency_cache[latency_key]
             chunk_ready_times_by_type[acc.name] = chunk_ready_time_cache.get(chunk_ready_time_key, {})
 
-        print(latencies_by_type)
-        print(chunk_ready_times_by_type)
+        # print(latencies_by_type)
+        # print(chunk_ready_times_by_type)
 
         scored_cands = []
         for acc in cands:
@@ -2132,7 +2132,7 @@ def schedule_block_level_pipeline(
             scored_cands.append((end_time, power, latency, acc, ready_time))
 
         best_end_time, best_power, latency, best_accel, ready_time = pick_best(scored_cands,digital_opt)
-        print(latency, ready_time)
+        # print(latency, ready_time)
         return best_accel, latency, ready_time
     
     def compute_ready_time(node, scheduled, graph, chunk_ready_time_cache=None, chunk_size=None, link=0):
