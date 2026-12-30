@@ -16,7 +16,8 @@ Outputs:
                                     tiles_A estimated for 2-byte elements (Deeploy's own count reported too).
                                     A plain least-squares fit is dominated by 16x4608->512 at ranks 16/64 (0.9-3.1M
                                     cycles, over-tiled by Deeploy) and overpredicts the other points.
-  data/fig_fp16.pdf/png        rank sweeps; predicted vs measured; measured / calibrated vs L1 tiles
+  data/fig_fp16.pdf/png        rank sweeps (MobileBERT, CCT); predicted vs measured; measured / calibrated vs
+                               L1 tiles; rank sweeps of the five wide-input ResNet18/34 shapes
 
 Usage (HARP's environment, from this folder):
   python scripts/compare_fp16.py <logdir> <tiles_fp16.txt>   or without arguments to redo fit and figure from the CSV
@@ -46,6 +47,8 @@ L1_BYTES, L1_FRACTION = 128000, 0.5  # tile estimate: fewest tiles that fit half
 OUT_CSV = os.path.join(DATA, "results_fp16_sample.csv")
 TILES_COPY = os.path.join(DATA, "tiles_fp16_sample.txt")
 FIT_SET_1 = {name(*p) for p in SAMPLE_1}
+# The wide-input ResNet18/34 shapes (3x3 convs), measured at ranks 2, 8, 16, 64 (SAMPLE_2)
+RESNET_PANELS = [(16, 2304, 512), (16, 4608, 512), (64, 1152, 256), (64, 2304, 256), (256, 1152, 128)]
 
 
 def name16(M, d_in, d_out, r):
@@ -221,8 +224,9 @@ def plot(rows, cal):
     panels = [((128, 128, 128), "(a) MobileBERT Q/K/O\n128×128→128"),
               ((64, 128, 128), "(b) CCT2/4 (CIFAR)\n64×128→128"),
               ((256, 256, 256), "(c) CCT6/7 (CIFAR)\n256×256→256")]
-    fig = plt.figure(figsize=(7.16, 5.8))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.15], hspace=0.62, wspace=0.34)
+    fig = plt.figure(figsize=(7.16, 8.0))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.15], hspace=0.62, wspace=0.34,
+                          left=0.08, right=0.99, top=0.885, bottom=0.355)
     axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
     for i, (ax, (shape, title)) in enumerate(zip(axes, panels)):
         q = sorted((r for r in rows if (int(r["M"]), int(r["d_in"]), int(r["d_out"])) == shape),
@@ -285,14 +289,40 @@ def plot(rows, cal):
     ax.grid(color=GRID, lw=0.5)
     ax.set_axisbelow(True)
 
+    # (f-j) rank sweeps of the wide-input ResNet18/34 shapes
+    gs3 = fig.add_gridspec(1, 5, wspace=0.5, left=0.08, right=0.99, top=0.235, bottom=0.055)
+    for i, shape in enumerate(RESNET_PANELS):
+        ax = fig.add_subplot(gs3[0, i])
+        q = sorted((r for r in rows if (int(r["M"]), int(r["d_in"]), int(r["d_out"])) == shape),
+                   key=lambda r: int(r["rank"]))
+        rk = [int(r["rank"]) for r in q]
+        v = lambda k: np.array([float(r[k]) for r in q]) / 1e3
+        d, h, c = v("deeploy_total"), v("harp_total"), v("harp_cal_total")
+        ax.plot(rk, h, color=CH, lw=1.6, marker="s", ms=3.5, mec="white", mew=0.8)
+        ax.plot(rk, c, color=CC, lw=1.3, ls=(0, (4, 2)), marker="^", ms=4, mec="white", mew=0.7)
+        ax.plot(rk, d, color=C16, lw=1.6, marker="o", ms=3.5, mec="white", mew=0.8, zorder=3)
+        ax.text(0.04, 0.97, f"÷ orig. {np.min(d / h):.1f}–{np.max(d / h):.1f}×\n"
+                f"÷ cal. {np.min(d / c):.2f}–{np.max(d / c):.2f}×",
+                transform=ax.transAxes, va="top", fontsize=5.6, color=TEXT, linespacing=1.3)
+        ax.set_title(f"({'fghij'[i]}) ResNet18/34\n{shape[0]}×{shape[1]}→{shape[2]}", loc="left", fontsize=7,
+                     color=TEXT)
+        ax.set_xticks([2, 16, 32, 64])
+        ax.set_xlim(0, 68)
+        ax.set_ylim(0, max(d.max(), h.max(), c.max()) * 1.4)
+        ax.set_xlabel("LoRA rank r", fontsize=7)
+        ax.tick_params(labelsize=6.5)
+        if i == 0:
+            ax.set_ylabel("Latency (k cycles)")
+        ax.grid(axis="y", color=GRID, lw=0.6)
+        ax.set_axisbelow(True)
+
     hd, lb = axes[0].get_legend_handles_labels()
     order = [lb.index(x) for x in (LD, LH, LC)]
     fig.legend([hd[i] for i in order], [lb[i] for i in order], loc="upper center", ncol=3, fontsize=7,
                handlelength=2.2, bbox_to_anchor=(0.5, 1.0))
-    fig.text(0.5, 0.945, f"FP16 calibrated HARP = {cal['alpha']:.2f} × HARP GEMM(A, B; r' = max(r, 12)) + "
+    fig.text(0.5, 0.958, f"FP16 calibrated HARP = {cal['alpha']:.2f} × HARP GEMM(A, B; r' = max(r, 12)) + "
              f"{cal['beta']:.2f} × M·(d_in + 2·d_out) + {cal['gamma']:.2f} × (tiles_A − 1)·d_in   [cycles]",
              ha="center", fontsize=6.3, color=TEXT2)
-    fig.subplots_adjust(left=0.08, right=0.99, top=0.85, bottom=0.08)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(DATA, f"fig_fp16.{ext}"), dpi=300)
     print("wrote data/fig_fp16.pdf / .png")

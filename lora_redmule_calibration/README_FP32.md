@@ -16,6 +16,8 @@ T_cal = 1.30 · [ HARP_GEMM(M, d_in → r') + HARP_GEMM(M, r' → d_out) ]      
 
 has a **mean error of 13.5%** over the same 39 points (15.8% when each point is left out of the γ fit in turn), with 31 of 39 within ±25%. On the first 20 sample points with narrow inputs it stays within **0.93–1.12×**. Coefficients and fit statistics are in [`data/calibration.json`](data/calibration.json).
 
+The bottom row (f–j) shows the five wide-input ResNet18/34 shapes (the 3×3 convolutions; ResNet18 and ResNet34 have the same LoRA shapes on CIFAR) across rank. The model follows them up to rank 8 and on `16×4608→512` at all ranks (0.69–0.97×), but the d_in = 2304 shapes jump at rank 16, where Deeploy cuts A into 32–128 L1 tiles, and stay **3.4–3.6× above the model** (`16×2304→512` at ranks 16 and 64, `64×2304→256` at rank 16; §4). `256×1152→128` has no FP32 result at any rank and `64×2304→256` none at rank 64 (§5).
+
 ## 2. Why HARP's original model diverges from Deeploy
 
 ### 2.1 Causes in HARP's model (what the calibration corrects)
@@ -186,7 +188,7 @@ python scripts/plot_sample.py data/results_sample.csv            # -> data/fig_s
 | `data/deeploy_runs.csv` | one row per Deeploy run across all milestones (int8 on the cores, FP32 on the cores, RedMulE before and after the fixes, double buffering, the 44-point sweep sample) |
 | `data/logs/deeploy_logs.tar.gz` | the raw Deeploy logs behind `deeploy_runs.csv` (including the sweep's console output and tile counts), the gvsoc build log, the RedMulE smoke test and generated `Network.c` files |
 | `data/logs/deeploy_memory_summary.txt` | Deeploy's memory report and tile counts per point, from code generation only |
-| `data/fig_sample.pdf`, `.png` | the figure above |
+| `data/fig_sample.pdf`, `.png` | the figure above: (a–c) rank sweeps of MobileBERT Q/K/O and the two CCT shapes, (d) every sampled shape at rank 8, (e) predicted vs measured for all 39 finished points, (f–j) rank sweeps (2, 8, 16, 64) of the five wide-input ResNet18/34 shapes, with ranks that have no FP32 result marked × |
 
 Shared: `data/harp_predictions.csv` (HARP's prediction and the calibration features for all 84 points; [README.md](README.md)).
 

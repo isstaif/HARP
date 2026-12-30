@@ -70,7 +70,7 @@ Wide-input ResNet shapes and held-out points (`SAMPLE_2`, plus the two rank-8 wi
 What the measurements show:
 - **Compute grows with rank more slowly than HARP predicts.** A linear fit in rank gives 0.76k cycles per rank step against HARP's 1.07k (MobileBERT Q/K/O; 0.44k vs 0.53k for CCT2/4, 3.23k vs 4.39k for CCT6/7). Hence **α = 0.84**.
 - **Data movement is missing from HARP.** The measured cost has a rank-independent offset of 0.36–0.40 cycles per element of the input, `analog_base` and output (MobileBERT Q/K/O 17.7k cycles for 49k elements, CCT2/4 9.9k for 24.6k, CCT6/7 70.2k for 197k). That is why HARP is 5–6.6× too low at rank 2 and right at rank 64. Hence **β = 0.28 cycles/element** (≈ 7.2 B/cycle).
-- **Wide inputs need extra L1 tiles.** Deeploy's RedMulE tiler never splits the inner dimension d_in, so wide inputs and high ranks are cut into several tiles, each with its own setup and transfers. The calibrated model follows this within 0.74–1.45× for every wide point with up to 32 tiles, except two: **`16×4608→512` at ranks 16 and 64 is over-tiled**: Deeploy uses 32 and 96 tiles where 8 and 26 tiles of that shape would fit in L1, and these two points stay 2.3–2.7× above the model.
+- **Wide inputs need extra L1 tiles** (figure, bottom row: the five wide-input ResNet18/34 shapes, the 3×3 convolutions; ResNet18 and ResNet34 have the same LoRA shapes on CIFAR). Deeploy's RedMulE tiler never splits the inner dimension d_in, so wide inputs and high ranks are cut into several tiles, each with its own setup and transfers. The calibrated model follows this within 0.74–1.45× for every wide point with up to 32 tiles, except two: **`16×4608→512` at ranks 16 and 64 is over-tiled**: Deeploy uses 32 and 96 tiles where 8 and 26 tiles of that shape would fit in L1, and these two points stay 2.3–2.7× above the model.
 
 ### Memory: HARP's model vs Deeploy's allocation
 
@@ -177,7 +177,7 @@ python scripts/mem_compare.py --fp16 build/memory_fp16/summary.txt      # HARP's
 | `data/logs/deeploy_memory_fp16_summary.txt` | Deeploy's FP16 memory report and tile counts per point, from code generation only |
 | `data/tiles_fp16_sample.txt` | Deeploy's per-layer L1 tile counts of the FP16 runs |
 | `data/calibration_fp16.json` | α, β, γ, the tile-estimate settings (2-byte elements) and fit statistics, including the held-out test |
-| `data/fig_fp16.pdf`, `.png` | the figure above: (a–c) rank sweeps, (d) predicted vs measured for all 44 points, (e) measured ÷ calibrated against Deeploy's tile count |
+| `data/fig_fp16.pdf`, `.png` | the figure above: (a–c) rank sweeps of MobileBERT Q/K/O and the two CCT shapes, (d) predicted vs measured for all 44 points, (e) measured ÷ calibrated against Deeploy's tile count, (f–j) rank sweeps (2, 8, 16, 64) of the five wide-input ResNet18/34 shapes |
 | `data/logs/deeploy_fp16_logs.tar.gz` | the FP16 run logs (44 points plus the smoke/regression runs), the console output and the tile counts. Compiler warning blocks are removed; each log ends with a note of how many were removed |
 
 Shared: `data/harp_predictions.csv` (HARP's prediction and the calibration features for all 84 points; [README.md](README.md)).
