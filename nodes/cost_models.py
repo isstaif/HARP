@@ -14,6 +14,22 @@ from pathlib import Path
 
 # Global latency cache for attention chunk evaluation
 global_chunk_latency_cache = {}
+_lora_calibrations = {}
+
+
+def calibrated_lora_cost(layer, lora_cost):
+    """Latency (ms) of one LoRA branch node (layer.lora_role: A, B or merge) from the RedMulE calibration against
+    Deeploy in lora_redmule_calibration/ (--lora_cost calibrated_fp16). The three nodes of a branch add up to
+    lora_latency() for that projection."""
+    from lora_redmule_calibration.harp_lora_redmule import CALIBRATIONS, CLOCK_MS, lora_node_cycles
+    import json
+    precision = {"calibrated_fp16": "fp16"}[lora_cost]
+    if precision not in _lora_calibrations:
+        with open(CALIBRATIONS[precision]) as f:
+            _lora_calibrations[precision] = json.load(f)
+    M, k = layer.input_shape[0], layer.input_shape[-1]
+    n = layer.output_shape[-1]
+    return lora_node_cycles(layer.lora_role, M, k, n, calibration=_lora_calibrations[precision]) * CLOCK_MS
 global_warp_latency_cache = {}
 
 class CostModel:
@@ -36,6 +52,11 @@ class CostModel:
         Estimate the latency of a layer running on a PMCA or PMCA_RED tile.
         Supports attention, layernorm, and gelu.
         """
+        # LoRA branch nodes with --lora_cost calibrated_*: RedMulE calibration (PMCA_RED only, see can_run);
+        # all other layers, and every layer by default, use HARP's models below
+        lora_cost = getattr(layer, "lora_cost", None)
+        if lora_cost and getattr(layer, "lora", False) and gemm_fast:
+            return calibrated_lora_cost(layer, lora_cost)
 
         if layer.type == "atten":
             sl, head_d = layer.input_shape

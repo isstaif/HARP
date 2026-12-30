@@ -549,7 +549,8 @@ def build_chunked_graph(original_graph, chunk_size, SL, chunkable_types=None,
                 L.force_serial = True
                 L.intra_layer_splits = LayerSplitter.split_sublayer_to_fit_tcdm(L, cap_kb)
 
-        elif L.type in ("gemm", "LoRAresidual"):
+        elif L.type in ("gemm", "LoRAresidual") and not getattr(L, "lora_cost", None):
+            # (calibrated LoRA nodes are not split: their cost already includes Deeploy's L1 tiling)
             cap_kb = get_min_tcdm_capacity_for_op(L.type, accelerators)
             mem_kb = MemoryEstimator.estimate_memory_kb(L, flash_attention=False)
             if mem_kb > cap_kb:
@@ -845,7 +846,8 @@ def schedule_acim_pmca_pipelined_blocks(
 
         for acc in cands:
             acc_type = dechip(acc.name).split('[')[0]
-            latency_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size, layer.input_shape, layer.output_shape, layer.attention_type)
+            latency_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size, layer.input_shape, layer.output_shape, layer.attention_type,
+                           getattr(layer, "lora_cost", None) and getattr(layer, "lora_role", None))
             chunk_ready_time_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size)
 
 
@@ -1478,7 +1480,8 @@ def schedule_model_serial(graph, accel_instances, mapping_summary, SL=1, pipelin
         latencies_by_type = {}
         for acc in cands:
             acc_type = dechip(acc.name).split('[')[0]  # e.g., "PMCA" or "PMCA_RED"
-            latency_key = (layer.type, pipelining, parallelism, acc_type, layer.input_shape, layer.output_shape, layer.attention_type)
+            latency_key = (layer.type, pipelining, parallelism, acc_type, layer.input_shape, layer.output_shape, layer.attention_type,
+                           getattr(layer, "lora_cost", None) and getattr(layer, "lora_role", None))
 
             if latency_key not in latency_cache:
                 # print(f"Latency estimation for the {acc.type_tag} accelerator type")
@@ -2025,7 +2028,8 @@ def schedule_block_level_pipeline(
 
         for acc in cands:
             acc_type = dechip(acc.name).split('[')[0]
-            latency_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size, layer.input_shape, layer.output_shape, layer.attention_type)
+            latency_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size, layer.input_shape, layer.output_shape, layer.attention_type,
+                           getattr(layer, "lora_cost", None) and getattr(layer, "lora_role", None))
             chunk_ready_time_key = (layer.type, pipelining, parallelism, acc_type, inter_layer_chunk_size)
             # print(latency_key)
 

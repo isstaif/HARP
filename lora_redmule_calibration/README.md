@@ -67,6 +67,22 @@ lora_latency(M=16, d_in=4608, d_out=512, r=8, tiles_A=18)         # with Deeploy
 
 It reuses HARP's own `CostModel.PMCA_cost` and `LayerSplitter`, so it inherits HARP's GEMM predictor and TCDM splitting. The FP16 calibration also emulates Deeploy's RedMulE tiler (`deeploy_tiles_A`, which reproduces Deeploy's tile count for A at all 162 points with code generation) to cost the L1 tiling of A; see [README_FP16.md](README_FP16.md) §5. HARP's own `fp_precision` setting (`nodes/accelerator_config.py`) changes only memory and DMA sizing, not its latency predictors; see [README_FP32.md](README_FP32.md) §4.
 
+### In HARP's CLI (`--lora_cost`)
+
+`main.py --lora_cost calibrated_fp16` costs the LoRA branches with the FP16 calibration and everything else with HARP's own models (default `--lora_cost harp`: HARP's models everywhere, unchanged):
+
+```bash
+python main.py --model ResNet18 --dataset cifar10 --lora_rank 8 --lora_cost calibrated_fp16
+python main.py --model MobileBERT --lora_rank 8 --lora_cost calibrated_fp16
+```
+
+- **Only LoRA nodes.** The three nodes `_add_lora` builds per adapted layer (`…_loraA`, `…_loraB`, merge `…_lora`, marked `lora` and given a `lora_role`) get the calibrated cost; analog layers, attention, layernorm, GELU, other GEMMs and residuals keep HARP's models. In digital-only CCT runs the converted `gemm`/`LoRAresidual` layers are not LoRA nodes and keep HARP's cost too; the latency cache key includes the LoRA role, so they never share a cached value with a LoRA node of the same shape.
+- **Per node.** `lora_node_cycles` (`harp_lora_redmule.py`) divides the calibrated branch cost: A gets the compute of A, the input and `W_down` transfers and the tiling of A; B the compute of B and the `W_up` transfer; the merge the `analog_base` read and the output write. The three add up to `lora_latency()` for the same projection.
+- **RedMulE only, not split.** Calibrated LoRA nodes run on `PMCA_RED` (the run stops if the configuration has none) and skip HARP's TCDM splitter, since the calibration already includes Deeploy's L1 tiling.
+- **Run name.** Outputs get the suffix `_calibrated_fp16`, so they never overwrite the default run's.
+- **Checked:** with `--lora_cost harp` the full output of 8 configurations (MobileBERT, ResNet18/34, CCT2/7, with and without LoRA, pipelining and digital-only) is identical to before the change, apart from `main.py` line numbers in warnings and the printed `LORA_COST` option; the chunked one (`--lora_chunk True --pipe_type inter_layer --chunk_opt True`) is identical with a fixed `PYTHONHASHSEED` (it varies slightly from run to run without one, before and after the change, at the same total latency); with `calibrated_fp16` every LoRA node's scheduled duration equals its calibrated cost (MobileBERT 288, ResNet18 57, CCT7 84 nodes) and every other node's cost equals the default run's. Layers that run after LoRA nodes on the same unit can start later, as the LoRA durations change.
+- **Limits.** The calibration was measured on unchunked projections; with `--lora_chunk` each chunk is costed with its own rows, which wasn't measured.
+
 ## Design space and sample
 
 **Design space:** the LoRA projections HARP builds for MobileBERT (SL = 128), CCT2/4/6/7 on CIFAR and ResNet18/34 on CIFAR (both depths use the same LoRA shapes): 14 shapes × ranks {2, 4, 8, 16, 32, 64} = 84 points ([`scripts/sweep_points.py`](scripts/sweep_points.py); every shape HARP builds is listed in [`data/harp_lora_space.json`](data/harp_lora_space.json)). One shape (`1024×576→64`) needs L3; all others run from L2.

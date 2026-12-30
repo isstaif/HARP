@@ -60,6 +60,8 @@ def resolve_lora_args(parser, args):
         parser.error("--lora_rank cannot be negative")
     if args.lora_rank == 0 and (selected or args.lora_chunk):
         parser.error("--lora_blocks, --lora_stages and --lora_chunk need --lora_rank of at least 1")
+    if args.lora_rank == 0 and args.lora_cost != 'harp':
+        parser.error("--lora_cost needs --lora_rank of at least 1")
     if args.lora_rank > 0 and not args.model.startswith(('MobileBERT', 'ResNet', 'CCT')):
         parser.error(f"LoRA is not supported for {args.model}; use a MobileBERT, ResNet or CCT model")
     if args.digital_only and not args.model.startswith('CCT'):
@@ -224,6 +226,16 @@ def parse_args():
         type=int_list,
         default=None,
         help='ResNet only, instead of --lora_blocks: stages (1-4) that get LoRA, e.g. "3,4" (default: all)'
+    )
+
+    parser.add_argument(
+        '--lora_cost',
+        choices=['harp', 'calibrated_fp16'],
+        default='harp',
+        help="Cost model for the LoRA branch nodes only (A, B, merge); every other layer keeps HARP's cost model. "
+             "'calibrated_fp16': the FP16 RedMulE calibration against Deeploy (lora_redmule_calibration/); "
+             "LoRA nodes then run on PMCA_RED only and are not split by HARP's TCDM splitter, as the calibration "
+             "includes Deeploy's L1 tiling (default: harp)"
     )
 
     parser.add_argument(

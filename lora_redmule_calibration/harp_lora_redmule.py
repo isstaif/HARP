@@ -172,6 +172,40 @@ def lora_latency(M, d_in, d_out, r, calibration=None, tiles_A=None, precision="f
     }
 
 
+def lora_node_cycles(role, M, k, n, calibration=None, precision="fp16"):
+    """Calibrated cost of ONE node of HARP's LoRA branch (models/model_trial.py, _add_lora), in cycles.
+
+    role "A":     gemm (M, k=d_in) -> (M, n=r)
+    role "B":     gemm (M, k=r) -> (M, n=d_out)
+    role "merge": LoRAresidual (M, k=d_out) -> (M, n=d_out)
+    The three parts add up to lora_latency(...)["total_cycles"] for the same projection: A carries the compute of A,
+    the input and W_down transfers and the tiling of A; B the compute of B and the W_up transfer; merge the
+    analog_base read and the output write (RedMulE adds analog_base itself, so there is no separate add).
+    """
+    if calibration is None:
+        calibration = CALIBRATIONS[precision]
+    cal = json.load(open(calibration)) if isinstance(calibration, str) else calibration
+    deeploy_form = cal.get("tile_model") == "deeploy"
+    elem_bytes = cal.get("elem_bytes", 4)
+    if role == "A":
+        d_in, r = k, n
+        cyc = cal["alpha"] * gemm_cycles(M, d_in, max(r, cal["r_min"])) + cal["beta"] * M * d_in
+        if deeploy_form:
+            t, _, o = deeploy_tiles_A(M, d_in, r, elem_bytes, cal.get("l1_bytes", 128000))
+            cyc += cal["beta"] * d_in * r + cal["gamma"] * (t - 1) * d_in + cal["gamma_x"] * (math.ceil(r / o) - 1) * M * d_in
+        elif cal.get("gamma") is not None:
+            t = estimate_tiles_A(M, d_in, r, cal.get("l1_bytes", 128000), cal.get("l1_fraction", 0.5), elem_bytes)
+            cyc += cal["gamma"] * (t - 1) * d_in
+        return cyc
+    if role == "B":
+        r, d_out = k, n
+        cyc = cal["alpha"] * gemm_cycles(M, max(r, cal["r_min"]), d_out)
+        return cyc + (cal["beta"] * r * d_out if deeploy_form else 0.0)
+    if role == "merge":
+        return cal["beta"] * 2 * M * n
+    raise ValueError(f"unknown LoRA node role {role!r}")
+
+
 if __name__ == "__main__":
     if len(sys.argv) not in (5, 6):
         raise SystemExit("usage: harp_lora_redmule.py M d_in d_out r [fp32|fp16]")

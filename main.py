@@ -74,6 +74,7 @@ def main():
     LORA_CHUNK        = args.lora_chunk                 #True / False: pipeline LoRA in SL chunks (no effect on ResNet)
     LORA_BLOCKS       = args.lora_blocks                #blocks with LoRA, e.g. (5, 6); None = all
     LORA_STAGES       = args.lora_stages                #ResNet only: stages with LoRA, e.g. (3, 4); None = all
+    LORA_COST         = args.lora_cost                  #"harp" / "calibrated_fp16": cost model for the LoRA nodes only
     DIGITAL_ONLY      = args.digital_only               #True / False, CCT only: no ACIM tiles, all layers on the PMCAs
     DATASET           = args.dataset                    #ResNet only: "cifar10", "cifar100", "imagenet"
     NUM_CLASSES       = args.num_classes or {"cifar10": 10, "cifar100": 100, "imagenet": 1000}[DATASET]
@@ -161,6 +162,7 @@ def main():
         RUN_NAME += "_blocks" + "-".join(map(str, LORA_BLOCKS)) if LORA_BLOCKS else ""
         RUN_NAME += "_stages" + "-".join(map(str, LORA_STAGES)) if LORA_STAGES else ""
         RUN_NAME += "_lorachunk" if LORA_CHUNK else ""
+        RUN_NAME += "_" + LORA_COST if LORA_COST != "harp" else ""
     
     if MODEL in ["NanoGPT","GPT2_small", "T5_decoder"] and AUTOREGRESSIVE==True and (CHUNK_OPT == True or CHUNK_SIZE_D != 1):
         warnings.warn("Chunk optimization and chunk size different than 1 are not supported for autoregressive models! Setting CHUNK_OPT=False and CHUNK_SIZE_D=1.")
@@ -173,6 +175,12 @@ def main():
         raise ValueError(f"Prefill size ({PREFILL_SIZE}) must be at least 1 for autoregressive models!")
 
     G = model_i.get_graph()
+    if LORA_COST != "harp":
+        # only the LoRA branch nodes (A, B, merge from _add_lora) get the calibrated cost; all other layers keep HARP's
+        lora_nodes = [n for n in G.nodes if getattr(G.nodes[n]['layer'], "lora", False)]
+        for n in lora_nodes:
+            G.nodes[n]['layer'].lora_cost = LORA_COST
+        print(f"--lora_cost {LORA_COST}: {len(lora_nodes)} LoRA nodes use the calibrated RedMulE cost")
     if MODEL in ["T5_decoder"] and AUTOREGRESSIVE==True and PREFILL_SIZE > 1:
         if "emb_enc_out" in G:
             G.remove_node("emb_enc_out")
@@ -249,6 +257,9 @@ def main():
         digital_opt=DIGITAL_OPT)
 
     # ----------------- Run Mapping & Scheduling -----------------
+    if LORA_COST != "harp" and scheduler.num_pmca_red < 1:
+        raise RuntimeError(f"--lora_cost {LORA_COST} runs LoRA nodes on PMCA_RED, but this configuration has none")
+
     ''' 1) Analog mapping '''
     mapping_summary, max_tile_used_single_tier, max_tile_used = scheduler.analog_mapping(G, DISPLAY_PLOTS)
 

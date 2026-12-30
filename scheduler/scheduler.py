@@ -159,6 +159,8 @@ class Scheduler:
         for node in list(graph.nodes()):
             layer = graph.nodes[node]['layer']
             if layer.type in ("gemm", "LoRAresidual"):
+                if getattr(layer, "lora_cost", None):
+                    continue  # calibrated LoRA cost already includes Deeploy's L1 tiling
                 cap_kb = get_min_tcdm_capacity_for_op(layer.type, accelerators)
                 if MemoryEstimator.estimate_memory_kb(layer) > cap_kb:
                     layer.force_serial = True

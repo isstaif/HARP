@@ -16,6 +16,9 @@ class AcceleratorInstance:
         self.chip_id          = chip_id
 
     def can_run(self, layer):
+        # LoRA nodes costed with a RedMulE calibration (--lora_cost calibrated_*) run on PMCA_RED only
+        if getattr(layer, "lora_cost", None) and self.type_tag != "PMCA_RED":
+            return False
         return layer.type in self.supported_ops
 
     def estimate_cost(self, layer, **kwargs): # pipelining=None, parallelism=None, inter_layer_chunk_size=None):

@@ -552,8 +552,9 @@ def _add_lora(model, base, src, d_in, d_out, r, rows, chunk=False):
     A     = Layer(f"{base.name}_loraA", "gemm",         (rows, d_in),  (rows, r))
     B     = Layer(f"{base.name}_loraB", "gemm",         (rows, r),     (rows, d_out))
     merge = Layer(f"{base.name}_lora",  "LoRAresidual", (rows, d_out), (rows, d_out))
-    for L in (A, B, merge):
+    for L, role in ((A, "A"), (B, "B"), (merge, "merge")):
         L.lora = True
+        L.lora_role = role                                # used by --lora_cost calibrated_* (nodes/cost_models.py)
         L.analog_rows = getattr(base, "analog_rows", 1)   # rows per SL step (pixels for convs), scales link transfers
         L.fixed_rows = not chunk
     model.add_layer(A,     [src])
