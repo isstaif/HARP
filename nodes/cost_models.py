@@ -64,7 +64,7 @@ class CostModel:
             else: 
                 return latency
         
-        elif layer.type in ("layernorm", "gelu", "softmax", "residual"):
+        elif layer.type in ("layernorm", "gelu", "softmax", "residual", "LoRAresidual"):
             in_r,in_c = layer.input_shape
             if in_r < PMCA_TILE_CONFIG["num_cores"]:
                 in_r = PMCA_TILE_CONFIG["num_cores"]
@@ -76,7 +76,7 @@ class CostModel:
                 model_type = "GeLU"
             elif layer.type == "softmax":
                 model_type = "Softmax"
-            elif layer.type == "residual":
+            elif layer.type in ("residual", "LoRAresidual"):
                 model_type = "ElementwiseSum"
 
             pmca_model = PMCA_pred_models(M=in_r, N=in_c, K=0)
@@ -283,6 +283,8 @@ class MemoryEstimator:
 
         elif layer_type == "layernorm" or layer_type == "gelu" or layer_type == "residual":
             total_bytes = sl * head_d if chunk_size==None else chunk_size* head_d
+        elif layer_type == "LoRAresidual":   # both operands resident, sum written in place
+            total_bytes = 2 * (sl if chunk_size==None else chunk_size) * head_d
         elif layer_type == "gemm":
             total_bytes = sl * head_d + head_d*hidden_size+sl*hidden_size if chunk_size==None else chunk_size* head_d + head_d*hidden_size+chunk_size*hidden_size
         else:

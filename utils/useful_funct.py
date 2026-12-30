@@ -146,8 +146,9 @@ def summarize_area(analog_tiles, pmca_red_tiles, pmca_tiles, das_tiles, sram_til
     TotalArea = analog_A + digital_A
     return TotalArea
 
-def summarize_required_sram(hidden_size, SL, PREFILL, num_blocks, model_name, autoregressive, SL_CROSS=None):
-    if model_name in ['BERT_B', 'BERT_L', 'MobileBERT', "T5_encoder", "ALBERT_B"]: #Encoder only model
+def summarize_required_sram(hidden_size, SL, PREFILL, num_blocks, model_name, autoregressive, SL_CROSS=None, adapter_bytes=0):
+    model_name = model_name.split("LoRA")[0]     # LoRA runs are named <model>LoRA[_tags]
+    if model_name in ['BERT_B', 'BERT_L', 'MobileBERT', "T5_encoder", "ALBERT_B"] or model_name.startswith("CCT"): #Encoder only model
         size_attention = hidden_size*SL * 4 * ACIM_TILE_CONFIG["precision"]/8/(1024**2) #size in MiB: only single block attention needs to be stored
     elif model_name in ['NanoGPT', "GPT2_small"]:
         if not autoregressive :
@@ -174,6 +175,7 @@ def summarize_required_sram(hidden_size, SL, PREFILL, num_blocks, model_name, au
     else :
         warnings.warn(f"No attention layer in the selected model / Unknown model name {model_name} for SRAM estimation.")
         size_attention = 0
+    size_attention += adapter_bytes/(1024**2)   # LoRA A/B weights
     num_sram = math.ceil(size_attention/SRAM_TILE_CONFIG["size"])
     return num_sram, size_attention
 
@@ -253,7 +255,8 @@ def schedule_summary_and_plots(schedule_dict, accelerators, scheduler, model_nam
     system_TDP = summarize_TDPsystem(ACIM_TILE_CONFIG['num_tiles'])
     system_Area = summarize_Areasystem()
 
-    required_sram_tiles, sram_usage = summarize_required_sram(hidden_size, sl_full, prefill, num_blocks, model_name, autoregressive, SL_CROSS)
+    required_sram_tiles, sram_usage = summarize_required_sram(hidden_size, sl_full, prefill, num_blocks, model_name, autoregressive, SL_CROSS,
+                                                              adapter_bytes=getattr(scheduler, "adapter_bytes", 0))
     ae, de, te, power, breakdown_dict = summarize_energy(accelerators, total_latency, mapping_summary, breakdown=True)
     area_usage = summarize_area(max_tile_used_single_tier,len(used_pmca_red),len(used_pmca),len(used_da0), min(required_sram_tiles,SRAM_TILE_CONFIG['num_tiles']))
     
@@ -281,7 +284,7 @@ def schedule_summary_and_plots(schedule_dict, accelerators, scheduler, model_nam
                 fc_intervals.append((start, end))
             elif op_name.startswith("KV_load"):
                 KV_load_intervals.append((start, end))
-            elif op_name.startswith("gelu") or op_name.startswith("layernorm"):
+            elif op_name.startswith(("gelu", "layernorm", "dfc", "dresidual")):
                 others_intervals.append((start, end))
 
     # Union length per category (same units as your schedule_dict times)

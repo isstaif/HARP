@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 import argparse
+import sys
 
 
 def none_or_int(x):
@@ -26,6 +27,53 @@ def str2bool(v):
     if low in ('false', '0', 'f'):
         return False
     raise argparse.ArgumentTypeError(f"Boolean value expected, got '{v}'")
+
+
+def int_list(v):
+    """
+    Convert a comma-separated string such as "3,4" to a sorted tuple of ints; "all" gives None.
+    """
+    if v.lower() == 'all':
+        return None
+    try:
+        values = tuple(sorted({int(x) for x in v.split(',')}))
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected comma-separated integers or 'all', got '{v}'")
+    if values[0] < 0:
+        raise argparse.ArgumentTypeError(f"values cannot be negative, got '{v}'")
+    return values
+
+
+def resolve_lora_args(parser, args):
+    """
+    Check the LoRA options and fill in the default rank.
+    """
+    if args.model == 'MobileBERTLoRA':      # old name, kept so existing commands still work
+        rank = 8 if args.lora_rank is None else args.lora_rank
+        print(f"--model MobileBERTLoRA is deprecated; use --model MobileBERT --lora_rank {rank}", file=sys.stderr)
+        args.model, args.lora_rank = 'MobileBERT', rank
+    if args.lora_rank is None:
+        args.lora_rank = 0
+
+    selected = args.lora_blocks is not None or args.lora_stages is not None
+    if args.lora_rank < 0:
+        parser.error("--lora_rank cannot be negative")
+    if args.lora_rank == 0 and (selected or args.lora_chunk):
+        parser.error("--lora_blocks, --lora_stages and --lora_chunk need --lora_rank of at least 1")
+    if args.lora_rank > 0 and not args.model.startswith(('MobileBERT', 'ResNet', 'CCT')):
+        parser.error(f"LoRA is not supported for {args.model}; use a MobileBERT, ResNet or CCT model")
+    if args.digital_only and not args.model.startswith('CCT'):
+        parser.error("--digital_only is for CCT models only")
+    if args.digital_only and args.pipe_type != 'none':
+        parser.error("--digital_only has no analog stages to pipeline; use it without --pipe_type")
+    if args.lora_stages is not None:
+        if not args.model.startswith('ResNet'):
+            parser.error("--lora_stages is for ResNet models only; use --lora_blocks")
+        if args.lora_blocks is not None:
+            parser.error("use either --lora_blocks or --lora_stages, not both")
+        if not set(args.lora_stages) <= {1, 2, 3, 4}:
+            parser.error("--lora_stages takes values from 1 to 4")
+    return args
 
 
 def parse_args():
@@ -156,11 +204,43 @@ def parse_args():
         help='Optimization level (default: latency)'
     )
 
+    # LoRA: the same options for MobileBERT, ResNet* and CCT*
     parser.add_argument(
         '--lora_rank',
         type=int,
-        default=8,
-        help="LoRA rank for ResNet and CCT models; 0 disables LoRA (default: 8)"
+        default=None,
+        help='LoRA rank for MobileBERT, ResNet and CCT models; 0 = no LoRA (default: 0)'
+    )
+
+    parser.add_argument(
+        '--lora_blocks',
+        type=int_list,
+        default=None,
+        help='Blocks that get LoRA, 0-based and comma-separated, e.g. "5,6", or "all" (default: all)'
+    )
+
+    parser.add_argument(
+        '--lora_stages',
+        type=int_list,
+        default=None,
+        help='ResNet only, instead of --lora_blocks: stages (1-4) that get LoRA, e.g. "3,4" (default: all)'
+    )
+
+    parser.add_argument(
+        '--lora_chunk',
+        type=str2bool,
+        choices=[True, False],
+        default=False,
+        help='Pipeline LoRA A/B/merge in sequence chunks; no effect on ResNet, whose layers are not chunked. '
+             'Slightly lower latency on MobileBERT, but more energy and slower simulation (default: False)'
+    )
+
+    parser.add_argument(
+        '--digital_only',
+        type=str2bool,
+        choices=[True, False],
+        default=False,
+        help='CCT only: use no ACIM tiles; all layers run on the PMCAs, with their weights in SRAM (default: False)'
     )
 
     parser.add_argument(
@@ -171,20 +251,6 @@ def parse_args():
     )
 
     parser.add_argument(
-        '--lora_stages',
-        type=str,
-        default='1,2,3,4',
-        help='ResNet stages (1-4) whose convs get LoRA, comma-separated, e.g. "4" or "3,4" (default: 1,2,3,4)'
-    )
-
-    parser.add_argument(
-        '--lora_blocks',
-        type=str,
-        default='all',
-        help='CCT transformer blocks (0-based) whose Q/K/V/proj get LoRA, e.g. "5,6" (default: all)'
-    )
-
-    parser.add_argument(
         '--dataset',
         choices=['cifar10', 'cifar100', 'imagenet'],
         default='cifar10',
@@ -192,4 +258,4 @@ def parse_args():
              'imagenet = 224x224, 7x7 stem + maxpool (default: cifar10)'
     )
 
-    return parser.parse_args()
+    return resolve_lora_args(parser, parser.parse_args())

@@ -48,10 +48,18 @@ MODEL_ARCH = {
     # T5_Small is a single row in TABLE III; it covers both the encoder and the
     # decoder, which share the same platform sizing.
     "T5_small":   {"acim_tiles": 96,  "pmca_red": 12, "pmca": 20, "sram_mib": 8,  "link_bw": 512, "ddr_bw": 800},
+    # --- Not in TABLE III: ResNet + LoRA (CIFAR, rank 8) on the MobileBERT platform. SRAM is sized to hold
+    # the FP16 adapter weights: ResNet18 0.54 MiB, ResNet34 1.11 MiB, ResNet50 1.21 MiB.
+    "ResNet18":   {"acim_tiles": 16,  "pmca_red": 2,  "pmca": 0,  "sram_mib": 1,  "link_bw": 512, "ddr_bw": 800},
+    "ResNet34":   {"acim_tiles": 16,  "pmca_red": 2,  "pmca": 0,  "sram_mib": 2,  "link_bw": 512, "ddr_bw": 800},
+    "ResNet50":   {"acim_tiles": 16,  "pmca_red": 2,  "pmca": 0,  "sram_mib": 2,  "link_bw": 512, "ddr_bw": 800},
 }
 
 # main.py --model values that map onto a TABLE III row.
 MODEL_ALIASES = {
+    # Not in TABLE III: the CCT LoRA experiments run on the MobileBERT platform.
+    "CCT2": "MobileBERT",
+    "CCT7": "MobileBERT",
     "T5_encoder": "T5_small",
     "T5_decoder": "T5_small",
 }
@@ -135,7 +143,7 @@ def do_list():
     for name, r in MODEL_ARCH.items():
         print(f"{name:<12} {r['acim_tiles']:>6} {r['pmca_red']:>11} {r['pmca']:>6} "
               f"{r['sram_mib']:>10} {r['link_bw']:>12} {r['ddr_bw']:>11}")
-    print("\nEach ACIM has 8 tiers.")
+    print("\nEach ACIM has 8 tiers. ResNet rows are not part of TABLE III (added for the LoRA experiments).")
     if MODEL_ALIASES:
         print("Aliases: " + ", ".join(f"{k} -> {v}" for k, v in MODEL_ALIASES.items()))
 

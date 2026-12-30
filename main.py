@@ -70,9 +70,11 @@ def main():
     DISPLAY_PLOTS     = args.display_plots              #True / False: set to False to disable plots and capture correct runtime
     DIGITAL_OPT       = args.digital_opt                #options: "latency", "power"
     DUMPLAYER_SIZE    = args.dumplayer_size             #int, default 128
-    LORA_RANK         = args.lora_rank                  #int, ResNet only (0 = no LoRA)
-    LORA_BLOCKS       = None if args.lora_blocks == "all" else tuple(int(x) for x in args.lora_blocks.split(",") if x.strip())  #CCT only
-    LORA_STAGES       = tuple(int(x) for x in args.lora_stages.split(",") if x.strip())  #ResNet only, e.g. (3, 4)
+    LORA_RANK         = args.lora_rank                  #int, MobileBERT/ResNet/CCT (0 = no LoRA)
+    LORA_CHUNK        = args.lora_chunk                 #True / False: pipeline LoRA in SL chunks (no effect on ResNet)
+    LORA_BLOCKS       = args.lora_blocks                #blocks with LoRA, e.g. (5, 6); None = all
+    LORA_STAGES       = args.lora_stages                #ResNet only: stages with LoRA, e.g. (3, 4); None = all
+    DIGITAL_ONLY      = args.digital_only               #True / False, CCT only: no ACIM tiles, all layers on the PMCAs
     DATASET           = args.dataset                    #ResNet only: "cifar10", "cifar100", "imagenet"
     NUM_CLASSES       = args.num_classes or {"cifar10": 10, "cifar100": 100, "imagenet": 1000}[DATASET]
 
@@ -94,17 +96,18 @@ def main():
     SL_CROSS = SL_ARG
     # ------------------ Model Loading ------------------
     if MODEL == "MobileBERT":
-        model_i, SL, num_blocks = get_model_mobileBERT(num_blocks=24, SL=SL_ARG)
-        AUTOREGRESSIVE = False
-    elif MODEL == "MobileBERTLoRA":
-        model_i, SL, num_blocks = get_model_mobileBERT_LORA(num_blocks=24, SL=SL_ARG, lora_rank=8)
+        if LORA_RANK > 0:
+            model_i, SL, num_blocks = get_model_mobileBERT_LORA(num_blocks=24, SL=SL_ARG, lora_rank=LORA_RANK,
+                                                                lora_blocks=LORA_BLOCKS, lora_chunk=LORA_CHUNK)
+        else:
+            model_i, SL, num_blocks = get_model_mobileBERT(num_blocks=24, SL=SL_ARG)
         AUTOREGRESSIVE = False
     elif MODEL.startswith("ResNet"):
         depth = int(MODEL[len("ResNet"):] or 18)       # "ResNet" alone = ResNet18
         cifar = DATASET.startswith("cifar")
         model_i, SL, num_blocks = get_model_resnet(depth=depth, IMG=32 if cifar else 224,
                                                    num_classes=NUM_CLASSES, lora_rank=LORA_RANK, cifar=cifar,
-                                                   lora_stages=LORA_STAGES)
+                                                   lora_stages=LORA_STAGES or (1, 2, 3, 4), lora_blocks=LORA_BLOCKS)
         AUTOREGRESSIVE = False
     elif MODEL.startswith("CCT"):
         variant = int(MODEL[len("CCT"):] or 7)          # "CCT" alone = CCT-7
@@ -114,7 +117,8 @@ def main():
             img, kernel, n_conv = 224, 7, 2
         model_i, SL, num_blocks = get_model_cct(variant=variant, IMG=img, num_classes=NUM_CLASSES,
                                                 kernel=kernel, n_conv=n_conv, lora_rank=LORA_RANK,
-                                                lora_blocks=LORA_BLOCKS)
+                                                lora_blocks=LORA_BLOCKS, lora_chunk=LORA_CHUNK,
+                                                digital_only=DIGITAL_ONLY)
         AUTOREGRESSIVE = False
     elif MODEL == "BERT_B":
         model_i, SL, num_blocks = get_model_BERT_B(num_blocks=12, SL=SL_ARG)
@@ -145,6 +149,18 @@ def main():
         PREFILL_SIZE = PREFILL_SIZE + SL
     else :
         raise ValueError("Unsupported model.")
+    if LORA_BLOCKS and LORA_BLOCKS[-1] >= num_blocks:
+        raise ValueError(f"--lora_blocks: {MODEL} has blocks 0 to {num_blocks - 1}, got {LORA_BLOCKS[-1]}")
+
+    # LoRA runs get their own name, so their outputs never overwrite the baseline's:
+    # <model>LoRA, plus a tag for each LoRA option that is not at its default (rank 8, all blocks, no chunking)
+    RUN_NAME = MODEL + ("Digital" if DIGITAL_ONLY else "")
+    if LORA_RANK > 0:
+        RUN_NAME += "LoRA"
+        RUN_NAME += f"_r{LORA_RANK}" if LORA_RANK != 8 else ""
+        RUN_NAME += "_blocks" + "-".join(map(str, LORA_BLOCKS)) if LORA_BLOCKS else ""
+        RUN_NAME += "_stages" + "-".join(map(str, LORA_STAGES)) if LORA_STAGES else ""
+        RUN_NAME += "_lorachunk" if LORA_CHUNK else ""
     
     if MODEL in ["NanoGPT","GPT2_small", "T5_decoder"] and AUTOREGRESSIVE==True and (CHUNK_OPT == True or CHUNK_SIZE_D != 1):
         warnings.warn("Chunk optimization and chunk size different than 1 are not supported for autoregressive models! Setting CHUNK_OPT=False and CHUNK_SIZE_D=1.")
@@ -162,12 +178,10 @@ def main():
             G.remove_node("emb_enc_out")
     share_map = detect_share_inputs(G)
 
-    clear_logs(MODEL)
+    clear_logs(RUN_NAME)
 
     # ------------------ Logger Setup ------------------
-    # ResNet base and LoRA runs share the same MODEL name, so tag LoRA runs to keep their outputs apart
-    lora_tag = "LoRA" if MODEL.startswith("ResNet") and LORA_RANK > 0 and LORA_STAGES else ""
-    log_suffix = f"{MODEL}{lora_tag}_{SL}_{OPT_LEVEL}_opt"
+    log_suffix = f"{RUN_NAME}_{SL}_{OPT_LEVEL}_opt"
     log_suffix += f"{'_intra_layer_parall' if PARALL_TYPE in ('intra_layer') else ''}{'_intra_layer_pipe' if PIPE_TYPE in ('intra_layer', 'inter_intra_layer') else ''}{'_inter_block' if PIPE_TYPE in ('inter_block') else ''}"
     log_suffix += f"{'_chunk' if PARALL_TYPE in ('intra_layer', 'both') else '_nochunk'}"
     log_suffix += f"{'_FA' if FLASH_ATTENTION else ''}{'_' + str(SL_WARP) if SL_WARP is not None and FLASH_ATTENTION==True else ''}"
@@ -187,7 +201,7 @@ def main():
     
     draw_model_graph_html(
         model_i,
-        out_name=f"{MODEL}"
+        out_name=f"{RUN_NAME}"
     )
 
     logging.basicConfig(
@@ -223,7 +237,7 @@ def main():
         num_tiles=NUM_TILES, 
         num_tiers=NUM_TIERS,
         share_map=share_map, 
-        model_name=MODEL, 
+        model_name=RUN_NAME, 
         SL=SL,
         flash_attention=FLASH_ATTENTION,
         sl_warp=SL_WARP,
@@ -252,7 +266,7 @@ def main():
         SL=SL, 
         pipelining=scheduler.pipelining_type, 
         parallelism=scheduler.parallelism_type, 
-        model_name=MODEL,
+        model_name=RUN_NAME,
         chunk_optimization=CHUNK_OPT, 
         chunk_size_d=CHUNK_SIZE_D,
         analog_pool=scheduler.analog_pool,
@@ -293,17 +307,17 @@ def main():
                     attn_name = getattr(attn_layer, "name", "atten")  # e.g., "atten_b0"
                     if attention_runs_on_DA(schedule_dict,DA_KEY_RE,PMCA_KEY_RE, attn_name):
                         attn_estimator = AttentionLatencyEstimatorDAs(
-                            sl, head_d, hidden_size, MODEL,
+                            sl, head_d, hidden_size, RUN_NAME,
                             max_size_vect_parall=DA0_TILE_CONFIG["max_parallel"]
                         )
                     else:
                         attn_estimator = AttentionLatencyEstimator(
-                            sl, head_d, hidden_size, MODEL,
+                            sl, head_d, hidden_size, RUN_NAME,
                             gemm_fast=True,
                             prefill_size=PREFILL_SIZE,
                             autoregressive=AUTOREGRESSIVE
                         )
-                    #attn_estimator = AttentionLatencyEstimator(sl, head_d, hidden_size, MODEL, gemm_fast=True)
+                    #attn_estimator = AttentionLatencyEstimator(sl, head_d, hidden_size, RUN_NAME, gemm_fast=True)
                     attn_estimator.sl_full = sl_full
                     attn_estimator.optimize_attention_chunk = scheduler.optimize_attention_chunk
                     attn_estimator.total_latency(intra_layer_pipelining=scheduler.intra_layer_pipelining, 
@@ -337,7 +351,7 @@ def main():
         schedule_dict,
         best_acc_inst,
         scheduler=scheduler,
-        model_name=MODEL,
+        model_name=RUN_NAME,
         SL=SL,
         prefill=PREFILL_SIZE,
         total_latency=total_lat,

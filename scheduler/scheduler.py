@@ -158,6 +158,12 @@ class Scheduler:
         min_tcdm_capacity_gelu = get_min_tcdm_capacity_for_op("gelu", accelerators)
         for node in list(graph.nodes()):
             layer = graph.nodes[node]['layer']
+            if layer.type in ("gemm", "LoRAresidual"):
+                cap_kb = get_min_tcdm_capacity_for_op(layer.type, accelerators)
+                if MemoryEstimator.estimate_memory_kb(layer) > cap_kb:
+                    layer.force_serial = True
+                    layer.intra_layer_splits = LayerSplitter.split_sublayer_to_fit_tcdm(layer, cap_kb)
+                continue
             if layer.type not in ("atten", "layernorm", "gelu"):
                 continue  # Only check digital layers
 
@@ -193,7 +199,7 @@ class Scheduler:
             accelerator_instances.append(AcceleratorInstance(
                 inst_name, 
                 "PMCA_RED", 
-                ["atten", "layernorm", "gelu", "softmax", "gemm", "residual"], 
+                ["atten", "layernorm", "gelu", "softmax", "gemm", "residual", "LoRAresidual"], 
                 lambda layer, pipelining=None, parallelism=None, inter_layer_chunk_size=None: 
                 CostModel.PMCA_cost(layer, 
                                     intra_layer_parallelism=self.intra_layer_parallelism, 
@@ -218,7 +224,7 @@ class Scheduler:
             accelerator_instances.append(AcceleratorInstance(
                 inst_name, 
                 "PMCA", 
-                ["atten", "layernorm", "gelu", "softmax", "gemm", "residual"], 
+                ["atten", "layernorm", "gelu", "softmax", "gemm", "residual", "LoRAresidual"], 
                 lambda layer, pipelining=None, parallelism=None, inter_layer_chunk_size=None: 
                 CostModel.PMCA_cost(layer, 
                                     intra_layer_parallelism=self.intra_layer_parallelism, 
@@ -380,6 +386,13 @@ class Scheduler:
         total_sram_bytes = sram_tile_bytes * SRAM_TILE_CONFIG['num_tiles']
         tot_bytes_per_model = 0   
         bytes_per_block = 0
+
+        # LoRA A/B weights, and the frozen weights of digital-only models, stay resident in SRAM (reported in the SRAM summary; not checked against capacity here)
+        self.adapter_bytes = sum(
+            L.input_shape[1] * L.output_shape[1] * PMCA_TILE_CONFIG['fp_precision'] / 8
+            for L in (graph.nodes[n]['layer'] for n in graph.nodes())
+            if L.type == "gemm" and (getattr(L, "lora", False) or getattr(L, "static_weights", False))
+        )
 
         for node in list(graph.nodes()):
             layer = graph.nodes[node]['layer']
