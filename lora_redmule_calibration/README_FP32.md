@@ -85,7 +85,7 @@ The second sample (`SAMPLE_2`) was **not** used for α and β, so its narrow poi
 
 ## 4. Memory: HARP's model vs Deeploy's allocation
 
-[`scripts/mem_compare.py`](scripts/mem_compare.py) compares HARP's memory model (`MemoryEstimator` footprint per LoRA layer and `LayerSplitter` pieces to fit the 128 KB TCDM) with Deeploy's FP32 allocation from code generation only ([`deeploy/run_deeploy_memory.sh`](deeploy/run_deeploy_memory.sh): L1/L2/L3 bytes and per-layer L1 tile counts), for all 84 design-space points ([`data/memory_compare.csv`](data/memory_compare.csv)).
+[`scripts/mem_compare.py`](scripts/mem_compare.py) compares HARP's memory model (`MemoryEstimator` footprint per LoRA layer and `LayerSplitter` pieces to fit the 128 KB TCDM) with Deeploy's FP32 allocation from code generation only ([`deeploy/run_deeploy_memory.sh`](deeploy/run_deeploy_memory.sh): L1/L2/L3 bytes and per-layer L1 tile counts), for all 84 design-space points ([`data/memory_compare.csv`](data/memory_compare.csv)). The figure of this comparison, beside the FP16 one, is in [README.md](README.md) (Memory in both precisions).
 
 | HARP split count for A | Equal to Deeploy's tiles | Within 1.5× | Deeploy uses more | Median Deeploy ÷ HARP |
 |---|---|---|---|---|

@@ -13,7 +13,10 @@ Deeploy (from code generation), per network:
 Usage (HARP's environment, from this folder):
   python scripts/mem_compare.py data/logs/deeploy_memory_summary.txt     (from deeploy/run_deeploy_memory.sh)
   python scripts/mem_compare.py --logs <logdir> tiles.txt [out.csv]      (older verbose run logs + tiles.txt)
-Output: data/memory_compare.csv (default)
+  python scripts/mem_compare.py --fp16 data/logs/deeploy_memory_fp16_summary.txt
+                                                     (PRECISION=fp16 run_deeploy_memory.sh: all 84 FP16 models)
+Output: data/memory_compare.csv, or data/memory_compare_fp16.csv with --fp16 (default)
+The FP16 CSV has the same columns; HARP's pieces are then at HARP's own FP16 sizing and tensors_kb is FP16.
 """
 import csv
 import glob
@@ -106,8 +109,16 @@ def load_logs(logdir, tiles_txt):
     return out
 
 
+def name16(M, d_in, d_out, r):
+    return f"XAB_H_M{M}_{d_in}x{r}x{r}x{d_out}"
+
+
 def main():
-    if sys.argv[1] == "--logs":
+    fp16 = sys.argv[1] == "--fp16"
+    if fp16:
+        deeploy = load_summary(sys.argv[2])
+        out_csv = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(HERE), "data", "memory_compare_fp16.csv")
+    elif sys.argv[1] == "--logs":
         deeploy = load_logs(sys.argv[2], sys.argv[3])
         out_csv = sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(HERE), "data", "memory_compare.csv")
     else:
@@ -115,11 +126,12 @@ def main():
         out_csv = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(HERE), "data", "memory_compare.csv")
 
     rows = []
+    elem = 2 if fp16 else 4
     for M, d_in, d_out, r in ALL:
-        model = name(M, d_in, d_out, r)
+        model = name16(M, d_in, d_out, r) if fp16 else name(M, d_in, d_out, r)
         (akb, ap), (bkb, bp), (gkb, gp), ap32, bp32 = harp_memory(M, d_in, d_out, r)
-        # whole LoRA branch tensors, as Deeploy has to hold them in L2 (FP32): x, base, out, W_down, W_up, lora_down
-        tensors_fp32 = 4 * (M * d_in + 2 * M * d_out + d_in * r + r * d_out + M * r)
+        # whole LoRA branch tensors, as Deeploy has to hold them in L2: x, base, out, W_down, W_up, lora_down
+        tensors = elem * (M * d_in + 2 * M * d_out + d_in * r + r * d_out + M * r)
         row = {
             "model": model, "family": family((M, d_in, d_out)), "shape_label": SHAPES[(M, d_in, d_out)],
             "M": M, "d_in": d_in, "d_out": d_out, "rank": r,
@@ -128,7 +140,7 @@ def main():
             "harp_peak_layer_kb_fp32": round(2 * max(akb, bkb, gkb), 1),
             "harp_pieces_A": ap, "harp_pieces_B": bp, "harp_pieces_merge": gp,
             "harp_pieces_A_fp32": ap32, "harp_pieces_B_fp32": bp32,
-            "tensors_kb_fp32": round(tensors_fp32 / 1024, 1),
+            ("tensors_kb_fp16" if fp16 else "tensors_kb_fp32"): round(tensors / 1024, 1),
         }
         d = deeploy.get(model)
         if d:
@@ -149,12 +161,12 @@ def main():
         w.writerows(rows)
     have = [r for r in rows if r.get("deeploy_L1_bytes") is not None]
     print(f"wrote {out_csv}: {len(rows)} points, {len(have)} with Deeploy memory data")
-    print(f"{'model':28s} {'HARP A/B/merge KB(fp16)':>24s} {'pieces A/B/m':>12s} {'tens KB(fp32)':>13s} "
+    print(f"{'model':28s} {'HARP A/B/merge KB(fp16)':>24s} {'pieces A/B/m':>12s} {'tensors KB':>13s} "
           f"{'Deeploy L1 B':>12s} {'L2 B':>10s} {'tiles A/B':>9s} {'HARP A@fp32':>11s}")
     for r in have:
         print(f"{r['model'][7:]:28s} {r['harp_A_kb_fp16']:7.1f}/{r['harp_B_kb_fp16']:6.1f}/{r['harp_merge_kb_fp16']:6.1f}"
               f"  {r['harp_pieces_A']:4d}/{r['harp_pieces_B']}/{r['harp_pieces_merge']}"
-              f"  {r['tensors_kb_fp32']:12.1f} {r['deeploy_L1_bytes']:12,d} {r['deeploy_L2_bytes']:10,d}"
+              f"  {r.get('tensors_kb_fp32', r.get('tensors_kb_fp16')):12.1f} {r['deeploy_L1_bytes']:12,d} {r['deeploy_L2_bytes']:10,d}"
               f"  {r.get('deeploy_tiles_A')}/{r.get('deeploy_tiles_B_merge')}   {r['harp_pieces_A_fp32']}")
 
 

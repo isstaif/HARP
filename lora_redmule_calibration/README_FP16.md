@@ -72,6 +72,20 @@ What the measurements show:
 - **Data movement is missing from HARP.** The measured cost has a rank-independent offset of 0.36–0.40 cycles per element of the input, `analog_base` and output (MobileBERT Q/K/O 17.7k cycles for 49k elements, CCT2/4 9.9k for 24.6k, CCT6/7 70.2k for 197k). That is why HARP is 5–6.6× too low at rank 2 and right at rank 64. Hence **β = 0.28 cycles/element** (≈ 7.2 B/cycle).
 - **Wide inputs need extra L1 tiles.** Deeploy's RedMulE tiler never splits the inner dimension d_in, so wide inputs and high ranks are cut into several tiles, each with its own setup and transfers. The calibrated model follows this within 0.74–1.45× for every wide point with up to 32 tiles, except two: **`16×4608→512` at ranks 16 and 64 is over-tiled**: Deeploy uses 32 and 96 tiles where 8 and 26 tiles of that shape would fit in L1, and these two points stay 2.3–2.7× above the model.
 
+### Memory: HARP's model vs Deeploy's allocation
+
+Deeploy's FP16 allocation from code generation only (`PRECISION=fp16 deeploy/run_deeploy_memory.sh`, §7), for all 84 design-space points (the 40 outside the sample have no FP16 latency measurement), compared with HARP's memory model as it is (FP16 elements) by [`scripts/mem_compare.py`](scripts/mem_compare.py) `--fp16` ([`data/memory_compare_fp16.csv`](data/memory_compare_fp16.csv)); figure in [README.md](README.md) (Memory in both precisions).
+
+| HARP split count for A vs Deeploy's L1 tiles | Equal | Within 1.5× | Median Deeploy ÷ HARP |
+|---|---|---|---|
+| all 84 points | **66 / 84** | **81** | **1.00** |
+| the 44 sample points | 36 / 44 | 42 | 1.00 |
+
+- At the 44 sample points the tile counts from code generation are identical to those of the FP16 runs.
+- **The 3 outliers** are `16×4608→512` at ranks 16, 32 and 64: Deeploy 32, 48 and 96 tiles, HARP 8, 16 and 32. Ranks 16 and 64 are the two points the calibrated latency model underestimates (2.3–2.7×); rank 32 isn't in the sample.
+- **L1:** at the 57 points whose largest LoRA layer exceeds L1, Deeploy fills 65–100% of it; at the other 27 it allocates about the layer's footprint (median 1.13×). 5 points go over the 128,000 bytes, by 20–60 bytes (tile tables not counted).
+- **L2:** 0.67–0.98× (median 0.86×) of all LoRA tensors; all 84 points fit in 2 MB, including `1024×576→64` (1.3–1.5 MB), which needs L3 in FP32.
+
 ## 5. The FP16 calibration
 
 The model reuses HARP's own `CostModel.PMCA_cost` (the GEMM predictor) and `LayerSplitter`, and adds the terms above. It is fitted in stages:
@@ -143,6 +157,13 @@ python scripts/compare_fp16.py build/fp16_sample/xab_logs_fp16/redmule/L2_noprof
 3. runs the FP16 points with `PLATFORM=redmule MEM_LEVELS=L2 PROFILE=no TIMEOUT=900` (logs in the container under `xab_logs_fp16/`), skipping points with a finished log;
 4. copies the logs back and records Deeploy's per-layer L1 tile counts from each generated `Network.c` (`tiles_fp16.txt`).
 
+Memory comparison (code generation only, a few minutes):
+```bash
+python scripts/generate_sweep_fp16.py all                                # all 84 FP16 models (the 44 above unchanged)
+PRECISION=fp16 bash deeploy/run_deeploy_memory.sh                        # -> build/memory_fp16/summary.txt
+python scripts/mem_compare.py --fp16 build/memory_fp16/summary.txt      # HARP's environment -> data/memory_compare_fp16.csv
+```
+
 [`scripts/compare_fp16.py`](scripts/compare_fp16.py) turns the logs into `data/results_fp16_sample.csv`, fits `data/calibration_fp16.json` and draws `data/fig_fp16.pdf/png`; without arguments it redoes the fit and the figure from the CSV. The data reproduces exactly from the archived logs.
 
 **Compiler warnings**: every FP16 constant in the generated C files produces a `double` → `float16_t` conversion warning, so the raw FP16 logs are large (699 MB for the 44 points). `run_xab_tests.sh` hides warning blocks in its live output; the archived logs have them removed (§8).
@@ -152,6 +173,8 @@ python scripts/compare_fp16.py build/fp16_sample/xab_logs_fp16/redmule/L2_noprof
 | File | Content |
 |---|---|
 | `data/results_fp16_sample.csv` | the 44 points: measured total, Deeploy's L1 tile counts, HARP original and FP16-calibrated predictions (with the estimated and with Deeploy's tile counts), the output-check mismatch per run |
+| `data/memory_compare_fp16.csv` | HARP's memory model (FP16) vs Deeploy's FP16 allocation and tile counts, all 84 points (§4) |
+| `data/logs/deeploy_memory_fp16_summary.txt` | Deeploy's FP16 memory report and tile counts per point, from code generation only |
 | `data/tiles_fp16_sample.txt` | Deeploy's per-layer L1 tile counts of the FP16 runs |
 | `data/calibration_fp16.json` | α, β, γ, the tile-estimate settings (2-byte elements) and fit statistics, including the held-out test |
 | `data/fig_fp16.pdf`, `.png` | the figure above: (a–c) rank sweeps, (d) predicted vs measured for all 44 points, (e) measured ÷ calibrated against Deeploy's tile count |

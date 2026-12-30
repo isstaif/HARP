@@ -1,0 +1,504 @@
+MODEL XAB_H_M128_128x2x2x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 67,072 ( 1,024 + 66,048) ( 3.4%)
+[Deeploy] L1 128,000 66,564 ( 4 + 66,560) ( 52.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_128x4x4x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 68,608 ( 2,048 + 66,560) ( 3.4%)
+[Deeploy] L1 128,000 67,588 ( 4 + 67,584) ( 52.8%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_128x8x8x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 71,680 ( 4,096 + 67,584) ( 3.6%)
+[Deeploy] L1 128,000 69,636 ( 4 + 69,632) ( 54.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_128x16x16x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 77,824 ( 8,192 + 69,632) ( 3.9%)
+[Deeploy] L1 128,000 73,732 ( 4 + 73,728) ( 57.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_128x32x32x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 90,112 ( 16,384 + 73,728) ( 4.5%)
+[Deeploy] L1 128,000 81,924 ( 4 + 81,920) ( 64.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_128x64x64x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 114,688 ( 32,768 + 81,920) ( 5.7%)
+[Deeploy] L1 128,000 98,308 ( 4 + 98,304) ( 76.8%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_512x2x2x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 166,912 ( 2,560 + 164,352) ( 8.3%)
+[Deeploy] L1 128,000 117,208 ( 24 + 117,184) ( 91.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_512x4x4x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 169,984 ( 5,120 + 164,864) ( 8.5%)
+[Deeploy] L1 128,000 119,704 ( 24 + 119,680) ( 93.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_512x8x8x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 176,128 ( 10,240 + 165,888) ( 8.8%)
+[Deeploy] L1 128,000 124,696 ( 24 + 124,672) ( 97.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_512x16x16x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 188,416 ( 20,480 + 167,936) ( 9.4%)
+[Deeploy] L1 128,000 117,784 ( 24 + 117,760) ( 92.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_512x32x32x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 212,992 ( 40,960 + 172,032) ( 10.6%)
+[Deeploy] L1 128,000 119,832 ( 24 + 119,808) ( 93.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M128_512x64x64x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 262,144 ( 81,920 + 180,224) ( 13.1%)
+[Deeploy] L1 128,000 120,866 ( 34 + 120,832) ( 94.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 3}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x2x2x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 34,048 ( 1,024 + 33,024) ( 1.7%)
+[Deeploy] L1 128,000 33,540 ( 4 + 33,536) ( 26.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x4x4x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 35,328 ( 2,048 + 33,280) ( 1.8%)
+[Deeploy] L1 128,000 34,308 ( 4 + 34,304) ( 26.8%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x8x8x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 37,888 ( 4,096 + 33,792) ( 1.9%)
+[Deeploy] L1 128,000 35,844 ( 4 + 35,840) ( 28.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x16x16x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 43,008 ( 8,192 + 34,816) ( 2.2%)
+[Deeploy] L1 128,000 38,916 ( 4 + 38,912) ( 30.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x32x32x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 53,248 ( 16,384 + 36,864) ( 2.7%)
+[Deeploy] L1 128,000 45,060 ( 4 + 45,056) ( 35.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x64x64x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 73,728 ( 32,768 + 40,960) ( 3.7%)
+[Deeploy] L1 128,000 57,348 ( 4 + 57,344) ( 44.8%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M256_256x2x2x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 265,216 ( 2,048 + 263,168) ( 13.3%)
+[Deeploy] L1 128,000 127,543 ( 75 + 127,468) ( 99.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M256_256x4x4x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 268,288 ( 4,096 + 264,192) ( 13.4%)
+[Deeploy] L1 128,000 128,027 ( 75 + 127,952) (100.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M256_256x8x8x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 274,432 ( 8,192 + 266,240) ( 13.7%)
+[Deeploy] L1 128,000 127,931 ( 75 + 127,856) ( 99.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M256_256x16x16x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 286,720 ( 16,384 + 270,336) ( 14.3%)
+[Deeploy] L1 128,000 127,595 ( 75 + 127,520) ( 99.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M256_256x32x32x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 311,296 ( 32,768 + 278,528) ( 15.6%)
+[Deeploy] L1 128,000 127,435 ( 75 + 127,360) ( 99.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M256_256x64x64x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 360,448 ( 65,536 + 294,912) ( 18.0%)
+[Deeploy] L1 128,000 127,324 ( 92 + 127,232) ( 99.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 4}
+MODEL XAB_H_M16_256x2x2x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 35,904 ( 3,072 + 32,832) ( 1.8%)
+[Deeploy] L1 128,000 34,884 ( 4 + 34,880) ( 27.3%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_256x4x4x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 39,040 ( 6,144 + 32,896) ( 2.0%)
+[Deeploy] L1 128,000 36,996 ( 4 + 36,992) ( 28.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_256x8x8x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 45,312 ( 12,288 + 33,024) ( 2.3%)
+[Deeploy] L1 128,000 41,220 ( 4 + 41,216) ( 32.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_256x16x16x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 57,856 ( 24,576 + 33,280) ( 2.9%)
+[Deeploy] L1 128,000 49,668 ( 4 + 49,664) ( 38.8%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_256x32x32x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 82,944 ( 49,152 + 33,792) ( 4.1%)
+[Deeploy] L1 128,000 66,564 ( 4 + 66,560) ( 52.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_256x64x64x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 133,120 ( 98,304 + 34,816) ( 6.7%)
+[Deeploy] L1 128,000 100,356 ( 4 + 100,352) ( 78.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_2304x2x2x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 101,440 ( 11,264 + 90,176) ( 5.1%)
+[Deeploy] L1 128,000 83,012 ( 4 + 83,008) ( 64.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_2304x4x4x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 112,768 ( 22,528 + 90,240) ( 5.6%)
+[Deeploy] L1 128,000 92,292 ( 4 + 92,288) ( 72.1%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_2304x8x8x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 135,424 ( 45,056 + 90,368) ( 6.8%)
+[Deeploy] L1 128,000 110,852 ( 4 + 110,848) ( 86.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_2304x16x16x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 180,736 ( 90,112 + 90,624) ( 9.0%)
+[Deeploy] L1 128,000 124,792 ( 24 + 124,768) ( 97.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_2304x32x32x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 271,360 ( 180,224 + 91,136) ( 13.6%)
+[Deeploy] L1 128,000 124,808 ( 40 + 124,768) ( 97.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 3}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_2304x64x64x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 452,608 ( 360,448 + 92,160) ( 22.6%)
+[Deeploy] L1 128,000 124,844 ( 76 + 124,768) ( 97.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 6}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_4608x2x2x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 184,384 ( 20,480 + 163,904) ( 9.2%)
+[Deeploy] L1 128,000 119,876 ( 24 + 119,852) ( 93.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_4608x4x4x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 204,928 ( 40,960 + 163,968) ( 10.2%)
+[Deeploy] L1 128,000 119,904 ( 24 + 119,880) ( 93.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_4608x8x8x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 246,016 ( 81,920 + 164,096) ( 12.3%)
+[Deeploy] L1 128,000 119,932 ( 44 + 119,888) ( 93.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 4}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_4608x16x16x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 328,192 ( 163,840 + 164,352) ( 16.4%)
+[Deeploy] L1 128,000 120,444 ( 612 + 119,832) ( 94.1%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 32}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_4608x32x32x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 492,544 ( 327,680 + 164,864) ( 24.6%)
+[Deeploy] L1 128,000 120,748 ( 916 + 119,832) ( 94.3%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 48}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M16_4608x64x64x512 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 821,248 ( 655,360 + 165,888) ( 41.1%)
+[Deeploy] L1 128,000 121,660 ( 1,828 + 119,832) ( 95.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 96}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x2x2x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 67,328 ( 1,536 + 65,792) ( 3.4%)
+[Deeploy] L1 128,000 66,820 ( 4 + 66,816) ( 52.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x4x4x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 69,120 ( 3,072 + 66,048) ( 3.5%)
+[Deeploy] L1 128,000 68,100 ( 4 + 68,096) ( 53.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x8x8x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 72,704 ( 6,144 + 66,560) ( 3.6%)
+[Deeploy] L1 128,000 70,660 ( 4 + 70,656) ( 55.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x16x16x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 79,872 ( 12,288 + 67,584) ( 4.0%)
+[Deeploy] L1 128,000 75,780 ( 4 + 75,776) ( 59.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x32x32x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 94,208 ( 24,576 + 69,632) ( 4.7%)
+[Deeploy] L1 128,000 86,020 ( 4 + 86,016) ( 67.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_128x64x64x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 122,880 ( 49,152 + 73,728) ( 6.1%)
+[Deeploy] L1 128,000 106,500 ( 4 + 106,496) ( 83.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_1152x2x2x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 186,112 ( 5,632 + 180,480) ( 9.3%)
+[Deeploy] L1 128,000 115,416 ( 24 + 115,392) ( 90.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_1152x4x4x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 192,000 ( 11,264 + 180,736) ( 9.6%)
+[Deeploy] L1 128,000 120,216 ( 24 + 120,192) ( 93.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_1152x8x8x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 203,776 ( 22,528 + 181,248) ( 10.2%)
+[Deeploy] L1 128,000 92,676 ( 4 + 92,672) ( 72.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_1152x16x16x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 227,328 ( 45,056 + 182,272) ( 11.4%)
+[Deeploy] L1 128,000 111,620 ( 4 + 111,616) ( 87.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 2}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_1152x32x32x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 274,432 ( 90,112 + 184,320) ( 13.7%)
+[Deeploy] L1 128,000 111,620 ( 4 + 111,616) ( 87.2%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 4}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_1152x64x64x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 368,640 ( 180,224 + 188,416) ( 18.4%)
+[Deeploy] L1 128,000 121,116 ( 156 + 120,960) ( 94.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 8}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_2304x2x2x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 338,176 ( 10,240 + 327,936) ( 16.9%)
+[Deeploy] L1 128,000 83,012 ( 4 + 83,008) ( 64.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 4}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_2304x4x4x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 348,672 ( 20,480 + 328,192) ( 17.4%)
+[Deeploy] L1 128,000 92,292 ( 4 + 92,288) ( 72.1%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 4}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_2304x8x8x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 369,664 ( 40,960 + 328,704) ( 18.5%)
+[Deeploy] L1 128,000 110,852 ( 4 + 110,848) ( 86.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 4}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_2304x16x16x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 411,648 ( 81,920 + 329,728) ( 20.6%)
+[Deeploy] L1 128,000 124,832 ( 64 + 124,768) ( 97.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 6}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_2304x32x32x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 495,616 ( 163,840 + 331,776) ( 24.8%)
+[Deeploy] L1 128,000 125,000 ( 232 + 124,768) ( 97.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 12}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M64_2304x64x64x256 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 663,552 ( 327,680 + 335,872) ( 33.2%)
+[Deeploy] L1 128,000 125,228 ( 460 + 124,768) ( 97.8%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 24}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 1}
+MODEL XAB_H_M256_64x2x2x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 132,864 ( 768 + 132,096) ( 6.6%)
+[Deeploy] L1 128,000 127,506 ( 38 + 127,468) ( 99.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_64x4x4x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 134,656 ( 1,536 + 133,120) ( 6.7%)
+[Deeploy] L1 128,000 127,990 ( 38 + 127,952) (100.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_64x8x8x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 138,240 ( 3,072 + 135,168) ( 6.9%)
+[Deeploy] L1 128,000 127,894 ( 38 + 127,856) ( 99.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_64x16x16x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 145,408 ( 6,144 + 139,264) ( 7.3%)
+[Deeploy] L1 128,000 127,558 ( 38 + 127,520) ( 99.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_64x32x32x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 159,744 ( 12,288 + 147,456) ( 8.0%)
+[Deeploy] L1 128,000 127,398 ( 38 + 127,360) ( 99.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_64x64x64x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 188,416 ( 24,576 + 163,840) ( 9.4%)
+[Deeploy] L1 128,000 127,270 ( 38 + 127,232) ( 99.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 1}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_576x2x2x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 364,288 ( 2,816 + 361,472) ( 18.2%)
+[Deeploy] L1 128,000 127,536 ( 68 + 127,468) ( 99.6%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 3}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_576x4x4x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 368,128 ( 5,632 + 362,496) ( 18.4%)
+[Deeploy] L1 128,000 128,020 ( 68 + 127,952) (100.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 3}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_576x8x8x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 375,808 ( 11,264 + 364,544) ( 18.8%)
+[Deeploy] L1 128,000 127,924 ( 68 + 127,856) ( 99.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 3}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_576x16x16x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 391,168 ( 22,528 + 368,640) ( 19.6%)
+[Deeploy] L1 128,000 127,598 ( 78 + 127,520) ( 99.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 4}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_576x32x32x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 421,888 ( 45,056 + 376,832) ( 21.1%)
+[Deeploy] L1 128,000 127,398 ( 38 + 127,360) ( 99.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 4}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_576x64x64x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 483,328 ( 90,112 + 393,216) ( 24.2%)
+[Deeploy] L1 128,000 127,270 ( 38 + 127,232) ( 99.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 8}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_1152x2x2x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 661,504 ( 5,120 + 656,384) ( 33.1%)
+[Deeploy] L1 128,000 127,566 ( 98 + 127,468) ( 99.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 6}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_1152x4x4x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 667,648 ( 10,240 + 657,408) ( 33.4%)
+[Deeploy] L1 128,000 128,050 ( 98 + 127,952) (100.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 6}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_1152x8x8x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 679,936 ( 20,480 + 659,456) ( 34.0%)
+[Deeploy] L1 128,000 127,894 ( 38 + 127,856) ( 99.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 8}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_1152x16x16x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 704,512 ( 40,960 + 663,552) ( 35.2%)
+[Deeploy] L1 128,000 127,558 ( 38 + 127,520) ( 99.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 8}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_1152x32x32x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 753,664 ( 81,920 + 671,744) ( 37.7%)
+[Deeploy] L1 128,000 127,398 ( 38 + 127,360) ( 99.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 16}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M256_1152x64x64x128 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 851,968 ( 163,840 + 688,128) ( 42.6%)
+[Deeploy] L1 128,000 127,878 ( 646 + 127,232) ( 99.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 32}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 2}
+MODEL XAB_H_M1024_576x2x2x64 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 1,317,376 ( 2,560 + 1,314,816) ( 65.9%)
+[Deeploy] L1 128,000 127,261 ( 165 + 127,096) ( 99.4%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 11}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M1024_576x4x4x64 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 1,324,032 ( 5,120 + 1,318,912) ( 66.2%)
+[Deeploy] L1 128,000 127,373 ( 165 + 127,208) ( 99.5%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 11}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M1024_576x8x8x64 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 1,337,344 ( 10,240 + 1,327,104) ( 66.9%)
+[Deeploy] L1 128,000 127,573 ( 165 + 127,408) ( 99.7%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 11}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M1024_576x16x16x64 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 1,363,968 ( 20,480 + 1,343,488) ( 68.2%)
+[Deeploy] L1 128,000 127,897 ( 185 + 127,712) ( 99.9%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 13}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 3}
+MODEL XAB_H_M1024_576x32x32x64 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 1,417,216 ( 40,960 + 1,376,256) ( 70.9%)
+[Deeploy] L1 128,000 128,025 ( 89 + 127,936) (100.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 16}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 5}
+MODEL XAB_H_M1024_576x64x64x64 rc=0
+[Deeploy] L3 64,000,000 0 ( 0 + 0) ( 0.0%)
+[Deeploy] L2 2,000,000 1,523,712 ( 81,920 + 1,441,792) ( 76.2%)
+[Deeploy] L1 128,000 128,060 ( 60 + 128,000) (100.0%)
+TILING_CODEGEN_L1_lora_down_numTiles[2] = {0, 32}
+TILING_CODEGEN_L1_lora_up_merge_numTiles[2] = {0, 4}

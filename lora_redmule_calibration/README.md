@@ -29,6 +29,16 @@ The same 44 sample points ran in both precisions; 39 have both measurements (the
 - **Data movement:** the rank-independent offset (intercept of a linear fit in rank, minus HARP's) is 0.36–0.40 cycles per element in FP16 and 0.57–0.66 in FP32, and β is 0.28 vs 0.44 cycles/element. Half the bytes cost about **0.6×**, not 0.5×: part of each transfer is a fixed cost.
 - **Tiling:** where FP32 needs many tiles, FP16 gains much more than half (panel d). The d_in = 2304 shapes at ranks 16–64 need 2–6 tiles for A in FP16 against 32–128 in FP32, and run at **0.07–0.11×** the FP32 latency. The over-tiling reappears in FP16 for `16×4608→512` at ranks 16 and 64 (32 and 96 tiles): an FP16 row of 4608 has the same byte size as an FP32 row of 2304. The γ terms are close (1.81 FP16, 1.78 FP32) because the tile estimate already accounts for the element size.
 
+### Memory in both precisions
+
+[`scripts/plot_memory.py`](scripts/plot_memory.py) compares HARP's memory model with Deeploy's allocation from code generation for all 84 design-space points, each precision against HARP sized in that precision ([README_FP32.md](README_FP32.md) §4, [README_FP16.md](README_FP16.md) §4). In FP32 the 6 points of `1024×576→64` run from L3 and are left out (78 points); in FP16 they fit in L2 (1.3–1.5 MB) and are drawn hollow. Statistics, also on the 78 shared points and on the 44 sample points, in [`data/memory_summary.json`](data/memory_summary.json).
+
+![HARP's memory model vs Deeploy's allocation, FP32 and FP16](data/fig_memory.png)
+
+- **Tiles for A (a, d):** on the 78 points both precisions have in L2, HARP's split count equals Deeploy's tile count at 48 in FP32 and 64 in FP16 (71 and 75 within 1.5×; median ratio 1.00 in both; 66 of all 84 in FP16). Deeploy over-tiles the shapes whose input rows are 9 KB, d_in = 2304 in FP32 and d_in = 4608 in FP16, at ranks 16–64 (up to 4× HARP's count), plus `128×128→128` at rank 64 in FP32 (2 vs 1). The 44 sample points over-represent these shapes: there the match is 22 of 44 in FP32 and 36 of 44 in FP16.
+- **L1 (b, e):** where HARP's largest layer doesn't fit in L1, Deeploy fills L1 with the largest tiles that fit (86–106% in FP32, 65–100% in FP16); where it fits, Deeploy allocates about the layer's footprint (median 1.19× in FP32, 1.13× in FP16). Deeploy goes over the 128,000-byte L1 at 18 FP32 points (up to 105.5%) and at 5 FP16 points (by 20–60 bytes), because it doesn't count its tile tables.
+- **L2 (c, f):** HARP has no L2 model for digital LoRA layers. Deeploy's L2 is 0.67–0.98× (median 0.85× in FP32, 0.86× in FP16) of all LoRA tensors: buffers are reused once dead, and FP16 halves the bytes.
+
 ## Folder layout
 
 - [`harp_lora_redmule.py`](harp_lora_redmule.py): the calibrated model, importable from HARP, both precisions.
@@ -111,6 +121,7 @@ python scripts/validate_graphs.py --manifest <models Deeploy ran> # rewrite data
 | `data/harp_lora_space.json` | every LoRA projection shape HARP builds for MobileBERT, ResNet18–152 and CCT2–14 (CIFAR and ImageNet), with counts. `python scripts/harp_lora_space.py data/harp_lora_space.json` |
 | `data/graph_validation.csv`, `data/graph_pairs.json`, `data/fig_graphs.pdf/png` | the graph comparison above |
 | `data/models_manifest.csv` | content hashes of the 84 FP32 models Deeploy ran |
+| `data/fig_memory.pdf/png`, `data/memory_summary.json` | the memory figure above and its statistics; `python scripts/plot_memory.py` (from `data/memory_compare.csv` and `data/memory_compare_fp16.csv`) |
 | `data/fp16_vs_fp32.csv`, `data/fp16_vs_fp32_summary.json`, `data/fig_fp16_vs_fp32.pdf/png` | the FP16-vs-FP32 comparison above: per point FP16 and FP32 totals, their ratio and the tile counts for A in both (for the 5 points without an FP32 result, the FP32 tile counts come from Deeploy's generated code); rank-sweep fits and calibration coefficients side by side. `python scripts/compare_precisions.py` (after both per-mode analyses) |
 
 The per-precision data files are listed in [README_FP32.md](README_FP32.md) §7 and [README_FP16.md](README_FP16.md) §8.
