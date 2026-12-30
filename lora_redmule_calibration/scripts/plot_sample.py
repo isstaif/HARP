@@ -3,6 +3,7 @@
 (a-c) Rank sweeps on MobileBERT's Q/K/O projection and on the CCT2/4 and CCT6/7 (CIFAR) projections:
       measured total, HARP's original prediction and the calibrated HARP model (calibrate.py).
 (d)   One rank-8 point per shape family (log scale), with measured / predicted ratios for both models.
+(e)   Predicted vs measured for every finished point, both models.
 
 Usage: python plot_sample.py results.csv [calibration.json] [out_prefix]
 """
@@ -50,8 +51,7 @@ plt.rcParams.update({
 def load(path):
     rows = [r for r in csv.DictReader(open(path)) if r["status"] == "pass"]
     for r in rows:
-        for k in ("M", "d_in", "d_out", "rank", "deeploy_total", "harp_total", "harp_cal_total",
-                  "harp_cal_in_range"):
+        for k in ("M", "d_in", "d_out", "rank", "deeploy_total", "harp_total", "harp_cal_total"):
             r[k] = int(r[k])
     return rows
 
@@ -91,8 +91,7 @@ def panel_rank(ax, rows, shape, title, show_ylabel):
 
 def panel_shapes(ax, rows):
     pts = sorted((r for r in rows if r["rank"] == 8), key=lambda r: r["deeploy_total"])
-    labels = [f"{r['shape_label']}\n{r['M']}×{r['d_in']}→{r['d_out']}" + ("" if r["harp_cal_in_range"] else " †")
-              for r in pts]
+    labels = [f"{r['shape_label'].replace('ResNet18/34', 'ResNet')}  {r['M']}×{r['d_in']}→{r['d_out']}" for r in pts]
     y = np.arange(len(pts))
     hgt = 0.26
     d = np.array([r["deeploy_total"] for r in pts]) / 1e3
@@ -100,20 +99,43 @@ def panel_shapes(ax, rows):
     c = np.array([r["harp_cal_total"] for r in pts]) / 1e3
     ax.barh(y + hgt + 0.02, d, height=hgt, color=DEEPLOY, label=LBL_D)
     ax.barh(y, h, height=hgt, color=HARP, label=LBL_H)
-    ax.barh(y - hgt - 0.02, c, height=hgt, color=HARPCAL, label=LBL_C,
-            hatch=["" if r["harp_cal_in_range"] else "////" for r in pts], edgecolor="white", linewidth=0)
+    ax.barh(y - hgt - 0.02, c, height=hgt, color=HARPCAL, label=LBL_C)
     for yi, di, hi, ci in zip(y, d, h, c):
-        ax.text(di * 1.08, yi + hgt + 0.02, f"{di / hi:.1f}× | {di / ci:.2f}×", va="center", fontsize=6.5, color=TEXT)
+        ax.text(max(di, ci, hi) * 1.08, yi, f"{di / hi:.1f}× | {di / ci:.2f}×", va="center", fontsize=6, color=TEXT)
     ax.set_xscale("log")
     ax.set_xlim(2, 4000)
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=6.5)
+    ax.set_yticklabels(labels, fontsize=6)
     ax.set_xlabel("Latency (k cycles, log scale)", labelpad=2)
-    ax.text(0.5, -0.30, "labels: measured ÷ original | measured ÷ calibrated      "
-            "† outside the calibrated model's fitted range (d_in ≥ 1000)",
+    ax.text(0.5, -0.215, "labels: measured ÷ original | measured ÷ calibrated",
             transform=ax.transAxes, ha="center", fontsize=6.5, color=TEXT2)
-    ax.set_title("(d) One shape per model family, rank 8", loc="left", fontsize=8, color=TEXT)
+    ax.set_title("(d) All sampled shapes at rank 8", loc="left", fontsize=8, color=TEXT)
     ax.grid(axis="x", color=GRID, lw=0.6, which="major")
+    ax.set_axisbelow(True)
+
+
+def panel_scatter(ax, rows):
+    """Predicted vs measured for every finished point, both models (log-log), with the y = x line."""
+    d = np.array([r["deeploy_total"] for r in rows]) / 1e3
+    h = np.array([r["harp_total"] for r in rows]) / 1e3
+    c = np.array([r["harp_cal_total"] for r in rows]) / 1e3
+    lo, hi = 1.5, max(d.max(), c.max()) * 2
+    ax.plot([lo, hi], [lo, hi], color=TEXT2, lw=0.7)
+    ax.fill_between([lo, hi], [lo / 1.25, hi / 1.25], [lo * 1.25, hi * 1.25], color=TEXT2, alpha=0.08, lw=0)
+    ax.scatter(d, h, s=14, marker="s", color=HARP, edgecolor="white", linewidth=0.6, label=LBL_H, zorder=3)
+    ax.scatter(d, c, s=18, marker="^", color=HARPCAL, edgecolor="white", linewidth=0.6, label=LBL_C, zorder=3)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(lo, hi)
+    ax.set_ylim(lo, hi)
+    ax.set_aspect("equal")
+    ax.set_xlabel("Measured (k cycles)")
+    ax.set_ylabel("Predicted (k cycles)")
+    eh, ec = np.mean(np.abs(h - d) / d), np.mean(np.abs(c - d) / d)
+    ax.set_title(f"(e) All {len(rows)} finished points", loc="left", fontsize=8, color=TEXT)
+    ax.text(0.04, 0.96, f"mean error\noriginal {eh * 100:.0f}%\ncalibrated {ec * 100:.0f}%\nband: ±25%",
+            transform=ax.transAxes, va="top", fontsize=6.3, color=TEXT, linespacing=1.35)
+    ax.grid(color=GRID, lw=0.5, which="major")
     ax.set_axisbelow(True)
 
 
@@ -133,22 +155,22 @@ def main():
     cal = json.load(open(cal_json))
     rows = load(src)
 
-    fig = plt.figure(figsize=(7.16, 5.9))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.25], hspace=0.6, wspace=0.32)
+    fig = plt.figure(figsize=(7.16, 6.6))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.45], hspace=0.55, wspace=0.32)
     rank_axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
     for i, (ax, (shape, title)) in enumerate(zip(rank_axes, RANK_PANELS)):
         panel_rank(ax, rows, shape, title, show_ylabel=(i == 0))
-    panel_shapes(fig.add_subplot(gs[1, :]), rows)
+    panel_shapes(fig.add_subplot(gs[1, :2]), rows)
+    panel_scatter(fig.add_subplot(gs[1, 2]), rows)
 
     handles, labels = rank_axes[0].get_legend_handles_labels()
     order = [labels.index(l) for l in (LBL_D, LBL_H, LBL_C)]
     fig.legend([handles[i] for i in order], [labels[i] for i in order], loc="upper center", ncol=3, fontsize=7,
                handlelength=2.4, bbox_to_anchor=(0.5, 1.0))
-    fig.text(0.5, 0.955, f"calibrated HARP: {cal['alpha']:.2f} × HARP GEMM(A, B; r' = max(r, {cal['r_min']}))"
-             f" + {cal['beta']:.2f} cycles × M·(d_in + 2·d_out)    "
-             f"(fit on {cal['n_points']} points, mean error {cal['fit_mape'] * 100:.1f}%)",
+    fig.text(0.5, 0.955, f"calibrated HARP = {cal['alpha']:.2f} × HARP GEMM(A, B; r' = max(r, {cal['r_min']}))"
+             f" + {cal['beta']:.2f} × M·(d_in + 2·d_out) + {cal['gamma']:.2f} × (tiles_A − 1)·d_in   [cycles]",
              ha="center", fontsize=6.5, color=TEXT2)
-    fig.subplots_adjust(left=0.15, right=0.98, top=0.86, bottom=0.13)
+    fig.subplots_adjust(left=0.235, right=0.98, top=0.87, bottom=0.10)
     for ext in ("pdf", "png"):
         fig.savefig(f"{prefix}.{ext}", dpi=300)
     print(f"wrote {prefix}.pdf / .png")

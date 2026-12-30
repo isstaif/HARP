@@ -1,0 +1,10670 @@
+{
+ "XAB_SW_M128_128x2x2x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     2
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    128
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    2
+   ],
+   "lora_down.weight": [
+    128,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_128x4x4x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     4
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    128
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    4
+   ],
+   "lora_down.weight": [
+    128,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_128x8x8x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     8
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    128
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    8
+   ],
+   "lora_down.weight": [
+    128,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_128x16x16x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     16
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    128
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    16
+   ],
+   "lora_down.weight": [
+    128,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_128x32x32x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     32
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    128
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    32
+   ],
+   "lora_down.weight": [
+    128,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_128x64x64x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     64
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    128
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    64
+   ],
+   "lora_down.weight": [
+    128,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_512x2x2x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     512
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     512
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     512
+    ],
+    "out": [
+     128,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     2
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    512
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    2
+   ],
+   "lora_down.weight": [
+    512,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_512x4x4x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     512
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     512
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     512
+    ],
+    "out": [
+     128,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     4
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    512
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    4
+   ],
+   "lora_down.weight": [
+    512,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_512x8x8x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     512
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     512
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     512
+    ],
+    "out": [
+     128,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     8
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    512
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    8
+   ],
+   "lora_down.weight": [
+    512,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_512x16x16x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     512
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     512
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     512
+    ],
+    "out": [
+     128,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     16
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    512
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    16
+   ],
+   "lora_down.weight": [
+    512,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_512x32x32x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     512
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     512
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     512
+    ],
+    "out": [
+     128,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     32
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    512
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    32
+   ],
+   "lora_down.weight": [
+    512,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M128_512x64x64x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     128
+    ],
+    "out": [
+     512
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     512
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     128,
+     512
+    ],
+    "out": [
+     128,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     128,
+     64
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     128,
+     128
+    ],
+    "out": [
+     128,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    128,
+    512
+   ],
+   "analog_base": [
+    128,
+    128
+   ],
+   "lora_out": [
+    128,
+    128
+   ],
+   "lora_down": [
+    128,
+    64
+   ],
+   "lora_down.weight": [
+    512,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M64_128x2x2x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     2
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    128
+   ],
+   "lora_out": [
+    64,
+    128
+   ],
+   "lora_down": [
+    64,
+    2
+   ],
+   "lora_down.weight": [
+    128,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M64_128x4x4x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     4
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    128
+   ],
+   "lora_out": [
+    64,
+    128
+   ],
+   "lora_down": [
+    64,
+    4
+   ],
+   "lora_down.weight": [
+    128,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M64_128x8x8x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     8
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    128
+   ],
+   "lora_out": [
+    64,
+    128
+   ],
+   "lora_down": [
+    64,
+    8
+   ],
+   "lora_down.weight": [
+    128,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M64_128x16x16x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     16
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    128
+   ],
+   "lora_out": [
+    64,
+    128
+   ],
+   "lora_down": [
+    64,
+    16
+   ],
+   "lora_down.weight": [
+    128,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M64_128x32x32x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     32
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    128
+   ],
+   "lora_out": [
+    64,
+    128
+   ],
+   "lora_down": [
+    64,
+    32
+   ],
+   "lora_down.weight": [
+    128,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M64_128x64x64x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     64
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    128
+   ],
+   "lora_out": [
+    64,
+    128
+   ],
+   "lora_down": [
+    64,
+    64
+   ],
+   "lora_down.weight": [
+    128,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_256x2x2x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     2
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    256
+   ],
+   "analog_base": [
+    256,
+    256
+   ],
+   "lora_out": [
+    256,
+    256
+   ],
+   "lora_down": [
+    256,
+    2
+   ],
+   "lora_down.weight": [
+    256,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M256_256x4x4x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     4
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    256
+   ],
+   "analog_base": [
+    256,
+    256
+   ],
+   "lora_out": [
+    256,
+    256
+   ],
+   "lora_down": [
+    256,
+    4
+   ],
+   "lora_down.weight": [
+    256,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M256_256x8x8x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     8
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    256
+   ],
+   "analog_base": [
+    256,
+    256
+   ],
+   "lora_out": [
+    256,
+    256
+   ],
+   "lora_down": [
+    256,
+    8
+   ],
+   "lora_down.weight": [
+    256,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M256_256x16x16x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     16
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    256
+   ],
+   "analog_base": [
+    256,
+    256
+   ],
+   "lora_out": [
+    256,
+    256
+   ],
+   "lora_down": [
+    256,
+    16
+   ],
+   "lora_down.weight": [
+    256,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M256_256x32x32x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     32
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    256
+   ],
+   "analog_base": [
+    256,
+    256
+   ],
+   "lora_out": [
+    256,
+    256
+   ],
+   "lora_down": [
+    256,
+    32
+   ],
+   "lora_down.weight": [
+    256,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M256_256x64x64x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     256
+    ],
+    "out": [
+     256,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    256
+   ],
+   "analog_base": [
+    256,
+    256
+   ],
+   "lora_out": [
+    256,
+    256
+   ],
+   "lora_down": [
+    256,
+    64
+   ],
+   "lora_down.weight": [
+    256,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M16_256x2x2x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     256
+    ],
+    "out": [
+     16,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     2
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    256
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    2
+   ],
+   "lora_down.weight": [
+    256,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_256x4x4x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     256
+    ],
+    "out": [
+     16,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     4
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    256
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    4
+   ],
+   "lora_down.weight": [
+    256,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_256x8x8x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     256
+    ],
+    "out": [
+     16,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     8
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    256
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    8
+   ],
+   "lora_down.weight": [
+    256,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_256x16x16x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     256
+    ],
+    "out": [
+     16,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     16
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    256
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    16
+   ],
+   "lora_down.weight": [
+    256,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_256x32x32x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     256
+    ],
+    "out": [
+     16,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     32
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    256
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    32
+   ],
+   "lora_down.weight": [
+    256,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_256x64x64x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     256
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     256
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     256
+    ],
+    "out": [
+     16,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     64
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    256
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    64
+   ],
+   "lora_down.weight": [
+    256,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_2304x2x2x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     2304
+    ],
+    "out": [
+     16,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     2
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    2304
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    2
+   ],
+   "lora_down.weight": [
+    2304,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_2304x4x4x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     2304
+    ],
+    "out": [
+     16,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     4
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    2304
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    4
+   ],
+   "lora_down.weight": [
+    2304,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_2304x8x8x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     2304
+    ],
+    "out": [
+     16,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     8
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    2304
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    8
+   ],
+   "lora_down.weight": [
+    2304,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_2304x16x16x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     2304
+    ],
+    "out": [
+     16,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     16
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    2304
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    16
+   ],
+   "lora_down.weight": [
+    2304,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_2304x32x32x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     2304
+    ],
+    "out": [
+     16,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     32
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    2304
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    32
+   ],
+   "lora_down.weight": [
+    2304,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_2304x64x64x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     2304
+    ],
+    "out": [
+     16,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     64
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    2304
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    64
+   ],
+   "lora_down.weight": [
+    2304,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_4608x2x2x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     4608
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     4608
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     4608
+    ],
+    "out": [
+     16,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     2
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    4608
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    2
+   ],
+   "lora_down.weight": [
+    4608,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_4608x4x4x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     4608
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     4608
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     4608
+    ],
+    "out": [
+     16,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     4
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    4608
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    4
+   ],
+   "lora_down.weight": [
+    4608,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_4608x8x8x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     4608
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     4608
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     4608
+    ],
+    "out": [
+     16,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     8
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    4608
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    8
+   ],
+   "lora_down.weight": [
+    4608,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_4608x16x16x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     4608
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     4608
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     4608
+    ],
+    "out": [
+     16,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     16
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    4608
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    16
+   ],
+   "lora_down.weight": [
+    4608,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_4608x32x32x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     4608
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     4608
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     4608
+    ],
+    "out": [
+     16,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     32
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    4608
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    32
+   ],
+   "lora_down.weight": [
+    4608,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M16_4608x64x64x512": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     16
+    ],
+    "out": [
+     4608
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     4608
+    ],
+    "out": [
+     512
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     16,
+     4608
+    ],
+    "out": [
+     16,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     16,
+     64
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     16,
+     512
+    ],
+    "out": [
+     16,
+     512
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    16,
+    4608
+   ],
+   "analog_base": [
+    16,
+    512
+   ],
+   "lora_out": [
+    16,
+    512
+   ],
+   "lora_down": [
+    16,
+    64
+   ],
+   "lora_down.weight": [
+    4608,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    512
+   ]
+  }
+ },
+ "XAB_SW_M64_128x2x2x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     2
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    2
+   ],
+   "lora_down.weight": [
+    128,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_128x4x4x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     4
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    4
+   ],
+   "lora_down.weight": [
+    128,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_128x8x8x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     8
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    8
+   ],
+   "lora_down.weight": [
+    128,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_128x16x16x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     16
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    16
+   ],
+   "lora_down.weight": [
+    128,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_128x32x32x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     32
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    32
+   ],
+   "lora_down.weight": [
+    128,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_128x64x64x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     128
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     128
+    ],
+    "out": [
+     64,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     64
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    128
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    64
+   ],
+   "lora_down.weight": [
+    128,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_1152x2x2x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     1152
+    ],
+    "out": [
+     64,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     2
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    1152
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    2
+   ],
+   "lora_down.weight": [
+    1152,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_1152x4x4x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     1152
+    ],
+    "out": [
+     64,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     4
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    1152
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    4
+   ],
+   "lora_down.weight": [
+    1152,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_1152x8x8x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     1152
+    ],
+    "out": [
+     64,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     8
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    1152
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    8
+   ],
+   "lora_down.weight": [
+    1152,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_1152x16x16x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     1152
+    ],
+    "out": [
+     64,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     16
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    1152
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    16
+   ],
+   "lora_down.weight": [
+    1152,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_1152x32x32x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     1152
+    ],
+    "out": [
+     64,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     32
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    1152
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    32
+   ],
+   "lora_down.weight": [
+    1152,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_1152x64x64x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     1152
+    ],
+    "out": [
+     64,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     64
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    1152
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    64
+   ],
+   "lora_down.weight": [
+    1152,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_2304x2x2x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     2304
+    ],
+    "out": [
+     64,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     2
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    2304
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    2
+   ],
+   "lora_down.weight": [
+    2304,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_2304x4x4x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     2304
+    ],
+    "out": [
+     64,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     4
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    2304
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    4
+   ],
+   "lora_down.weight": [
+    2304,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_2304x8x8x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     2304
+    ],
+    "out": [
+     64,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     8
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    2304
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    8
+   ],
+   "lora_down.weight": [
+    2304,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_2304x16x16x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     2304
+    ],
+    "out": [
+     64,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     16
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    2304
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    16
+   ],
+   "lora_down.weight": [
+    2304,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_2304x32x32x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     2304
+    ],
+    "out": [
+     64,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     32
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    2304
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    32
+   ],
+   "lora_down.weight": [
+    2304,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M64_2304x64x64x256": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     64
+    ],
+    "out": [
+     2304
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     2304
+    ],
+    "out": [
+     256
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     64,
+     2304
+    ],
+    "out": [
+     64,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     64,
+     64
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     64,
+     256
+    ],
+    "out": [
+     64,
+     256
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    64,
+    2304
+   ],
+   "analog_base": [
+    64,
+    256
+   ],
+   "lora_out": [
+    64,
+    256
+   ],
+   "lora_down": [
+    64,
+    64
+   ],
+   "lora_down.weight": [
+    2304,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    256
+   ]
+  }
+ },
+ "XAB_SW_M256_64x2x2x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     64
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     2
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    64
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    2
+   ],
+   "lora_down.weight": [
+    64,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_64x4x4x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     64
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     4
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    64
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    4
+   ],
+   "lora_down.weight": [
+    64,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_64x8x8x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     64
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     8
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    64
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    8
+   ],
+   "lora_down.weight": [
+    64,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_64x16x16x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     64
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     16
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    64
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    16
+   ],
+   "lora_down.weight": [
+    64,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_64x32x32x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     64
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     32
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    64
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    32
+   ],
+   "lora_down.weight": [
+    64,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_64x64x64x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     64
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     64
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    64
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    64
+   ],
+   "lora_down.weight": [
+    64,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_576x2x2x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     576
+    ],
+    "out": [
+     256,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     2
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    576
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    2
+   ],
+   "lora_down.weight": [
+    576,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_576x4x4x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     576
+    ],
+    "out": [
+     256,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     4
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    576
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    4
+   ],
+   "lora_down.weight": [
+    576,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_576x8x8x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     576
+    ],
+    "out": [
+     256,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     8
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    576
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    8
+   ],
+   "lora_down.weight": [
+    576,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_576x16x16x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     576
+    ],
+    "out": [
+     256,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     16
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    576
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    16
+   ],
+   "lora_down.weight": [
+    576,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_576x32x32x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     576
+    ],
+    "out": [
+     256,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     32
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    576
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    32
+   ],
+   "lora_down.weight": [
+    576,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_576x64x64x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     576
+    ],
+    "out": [
+     256,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    576
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    64
+   ],
+   "lora_down.weight": [
+    576,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_1152x2x2x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     1152
+    ],
+    "out": [
+     256,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     2
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    1152
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    2
+   ],
+   "lora_down.weight": [
+    1152,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_1152x4x4x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     1152
+    ],
+    "out": [
+     256,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     4
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    1152
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    4
+   ],
+   "lora_down.weight": [
+    1152,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_1152x8x8x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     1152
+    ],
+    "out": [
+     256,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     8
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    1152
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    8
+   ],
+   "lora_down.weight": [
+    1152,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_1152x16x16x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     1152
+    ],
+    "out": [
+     256,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     16
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    1152
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    16
+   ],
+   "lora_down.weight": [
+    1152,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_1152x32x32x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     1152
+    ],
+    "out": [
+     256,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     32
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    1152
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    32
+   ],
+   "lora_down.weight": [
+    1152,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M256_1152x64x64x128": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     256
+    ],
+    "out": [
+     1152
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     1152
+    ],
+    "out": [
+     128
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     256,
+     1152
+    ],
+    "out": [
+     256,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     256,
+     64
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     256,
+     128
+    ],
+    "out": [
+     256,
+     128
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    256,
+    1152
+   ],
+   "analog_base": [
+    256,
+    128
+   ],
+   "lora_out": [
+    256,
+    128
+   ],
+   "lora_down": [
+    256,
+    64
+   ],
+   "lora_down.weight": [
+    1152,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    128
+   ]
+  }
+ },
+ "XAB_SW_M1024_576x2x2x64": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     1024
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     1024,
+     576
+    ],
+    "out": [
+     1024,
+     2
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     1024,
+     2
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     1024,
+     64
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    1024,
+    576
+   ],
+   "analog_base": [
+    1024,
+    64
+   ],
+   "lora_out": [
+    1024,
+    64
+   ],
+   "lora_down": [
+    1024,
+    2
+   ],
+   "lora_down.weight": [
+    576,
+    2
+   ],
+   "lora_up.weight": [
+    2,
+    64
+   ]
+  }
+ },
+ "XAB_SW_M1024_576x4x4x64": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     1024
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     1024,
+     576
+    ],
+    "out": [
+     1024,
+     4
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     1024,
+     4
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     1024,
+     64
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    1024,
+    576
+   ],
+   "analog_base": [
+    1024,
+    64
+   ],
+   "lora_out": [
+    1024,
+    64
+   ],
+   "lora_down": [
+    1024,
+    4
+   ],
+   "lora_down.weight": [
+    576,
+    4
+   ],
+   "lora_up.weight": [
+    4,
+    64
+   ]
+  }
+ },
+ "XAB_SW_M1024_576x8x8x64": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     1024
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     1024,
+     576
+    ],
+    "out": [
+     1024,
+     8
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     1024,
+     8
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     1024,
+     64
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    1024,
+    576
+   ],
+   "analog_base": [
+    1024,
+    64
+   ],
+   "lora_out": [
+    1024,
+    64
+   ],
+   "lora_down": [
+    1024,
+    8
+   ],
+   "lora_down.weight": [
+    576,
+    8
+   ],
+   "lora_up.weight": [
+    8,
+    64
+   ]
+  }
+ },
+ "XAB_SW_M1024_576x16x16x64": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     1024
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     1024,
+     576
+    ],
+    "out": [
+     1024,
+     16
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     1024,
+     16
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     1024,
+     64
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    1024,
+    576
+   ],
+   "analog_base": [
+    1024,
+    64
+   ],
+   "lora_out": [
+    1024,
+    64
+   ],
+   "lora_down": [
+    1024,
+    16
+   ],
+   "lora_down.weight": [
+    576,
+    16
+   ],
+   "lora_up.weight": [
+    16,
+    64
+   ]
+  }
+ },
+ "XAB_SW_M1024_576x32x32x64": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     1024
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     1024,
+     576
+    ],
+    "out": [
+     1024,
+     32
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     1024,
+     32
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     1024,
+     64
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    1024,
+    576
+   ],
+   "analog_base": [
+    1024,
+    64
+   ],
+   "lora_out": [
+    1024,
+    64
+   ],
+   "lora_down": [
+    1024,
+    32
+   ],
+   "lora_down.weight": [
+    576,
+    32
+   ],
+   "lora_up.weight": [
+    32,
+    64
+   ]
+  }
+ },
+ "XAB_SW_M1024_576x64x64x64": {
+  "harp": {
+   "src": {
+    "type": "embedding",
+    "in": [
+     1024
+    ],
+    "out": [
+     576
+    ],
+    "preds": []
+   },
+   "fc_base": {
+    "type": "fc",
+    "in": [
+     576
+    ],
+    "out": [
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraA": {
+    "type": "gemm",
+    "in": [
+     1024,
+     576
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "src"
+    ]
+   },
+   "fc_base_loraB": {
+    "type": "gemm",
+    "in": [
+     1024,
+     64
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base_loraA"
+    ]
+   },
+   "fc_base_lora": {
+    "type": "LoRAresidual",
+    "in": [
+     1024,
+     64
+    ],
+    "out": [
+     1024,
+     64
+    ],
+    "preds": [
+     "fc_base",
+     "fc_base_loraB"
+    ]
+   }
+  },
+  "onnx": [
+   {
+    "op": "MatMul",
+    "name": "lora_down",
+    "inputs": [
+     "lora_in",
+     "lora_down.weight"
+    ],
+    "outputs": [
+     "lora_down"
+    ],
+    "attrs": {}
+   },
+   {
+    "op": "Gemm",
+    "name": "lora_up_merge",
+    "inputs": [
+     "lora_down",
+     "lora_up.weight",
+     "analog_base"
+    ],
+    "outputs": [
+     "lora_out"
+    ],
+    "attrs": {
+     "alpha": 1.0,
+     "beta": 1.0,
+     "transA": 0,
+     "transB": 0
+    }
+   }
+  ],
+  "onnx_shapes": {
+   "lora_in": [
+    1024,
+    576
+   ],
+   "analog_base": [
+    1024,
+    64
+   ],
+   "lora_out": [
+    1024,
+    64
+   ],
+   "lora_down": [
+    1024,
+    64
+   ],
+   "lora_down.weight": [
+    576,
+    64
+   ],
+   "lora_up.weight": [
+    64,
+    64
+   ]
+  }
+ }
+}

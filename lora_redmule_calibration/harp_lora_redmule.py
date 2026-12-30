@@ -2,7 +2,9 @@
 
 The LoRA branch (A: d_in -> r, B: r -> d_out, merge into the analog layer's output) is costed as
 
-    T_cal = alpha * [ HARP_GEMM(M, d_in -> r')  +  HARP_GEMM(M, r' -> d_out) ]  +  beta * M * (d_in + 2 * d_out)
+    T_cal = alpha * [ HARP_GEMM(M, d_in -> r')  +  HARP_GEMM(M, r' -> d_out) ]
+          + beta  * M * (d_in + 2 * d_out)
+          + gamma * (tiles_A - 1) * d_in
     with  r' = max(r, r_min)
 
   HARP_GEMM   HARP's own PMCA/RedMulE GEMM latency predictor (nodes.cost_models.CostModel.PMCA_cost), with HARP's
@@ -12,10 +14,12 @@ The LoRA branch (A: d_in -> r, B: r -> d_out, merge into the analog layer's outp
   beta        cycles per FP32 element of the input, the analog output (analog_base) and the LoRA output moved
               between L2 and L1; HARP's GEMM cost has no data-movement term.
   merge       no separate term: in the fused form RedMulE adds analog_base itself (Z = X*W + Y).
+  gamma       cycles per extra L1 tile of A per input channel: Deeploy's RedMulE tiler never splits the inner
+              dimension d_in, so wide inputs (ResNet 3x3 convs) and high ranks are cut into many tiles.
+  tiles_A     estimated with estimate_tiles_A (fewest tiles that fit half of L1 with d_in unsplit), or pass
+              Deeploy's own count (from the generated Network.c) when known.
 
 Fitted values are in data/calibration.json (see README.md for how they were obtained and their limits).
-Valid range: d_in < 1000. Wider inputs (ResNet 3x3 convs) need extra tiling in Deeploy that this model does not
-capture yet; for them `in_range` is False and the prediction is a lower bound.
 
 Usage from HARP's root:
     from lora_redmule_calibration.harp_lora_redmule import lora_latency
@@ -25,6 +29,7 @@ or from the command line (HARP's environment):
     python lora_redmule_calibration/harp_lora_redmule.py 128 128 128 8
 """
 import json
+import math
 import os
 import sys
 import warnings
@@ -66,23 +71,45 @@ def original_harp_cycles(M, d_in, d_out, r):
     return gemm_cycles(M, d_in, r) + gemm_cycles(M, r, d_out) + merge
 
 
-def lora_latency(M, d_in, d_out, r, calibration=DEFAULT_CALIBRATION):
+def estimate_tiles_A(M, d_in, r, l1_bytes=128000, fraction=0.5):
+    """Fewest L1 tiles for A = (M, d_in) x (d_in, r) with d_in never split, as Deeploy's RedMulE tiler does:
+    a tile of m rows and o rank columns needs m*d_in + d_in*o + m*o FP32 elements within fraction * L1."""
+    budget = l1_bytes / 4 * fraction
+    best = None
+    for o in range(1, r + 1):
+        free = budget - d_in * o
+        if free <= 0:
+            break
+        m = min(int(free // (d_in + o)), M)
+        if m >= 1:
+            t = math.ceil(M / m) * math.ceil(r / o)
+            best = t if best is None else min(best, t)
+    return best if best is not None else math.ceil(d_in * r / budget) * M
+
+
+def lora_latency(M, d_in, d_out, r, calibration=DEFAULT_CALIBRATION, tiles_A=None):
     """Calibrated latency of one fused LoRA projection (rows M, d_in -> r -> d_out) on RedMulE.
 
-    Returns a dict: total_cycles, compute_cycles, data_cycles, total_ms, original_harp_cycles, in_range.
+    tiles_A: Deeploy's L1 tile count for A if known; estimated otherwise.
+    Returns a dict: total_cycles, compute_cycles, data_cycles, tiling_cycles, tiles_A, total_ms,
+    original_harp_cycles.
     """
     cal = json.load(open(calibration)) if isinstance(calibration, str) else calibration
     r_eff = max(r, cal["r_min"])
+    if tiles_A is None:
+        tiles_A = estimate_tiles_A(M, d_in, r, cal.get("l1_bytes", 128000), cal.get("l1_fraction", 0.5))
     compute = cal["alpha"] * (gemm_cycles(M, d_in, r_eff) + gemm_cycles(M, r_eff, d_out))
     data = cal["beta"] * M * (d_in + 2 * d_out)
-    total = compute + data
+    tiling = cal.get("gamma", 0.0) * (tiles_A - 1) * d_in
+    total = compute + data + tiling
     return {
         "total_cycles": total,
         "compute_cycles": compute,
         "data_cycles": data,
+        "tiling_cycles": tiling,
+        "tiles_A": tiles_A,
         "total_ms": total * CLOCK_MS,
         "original_harp_cycles": original_harp_cycles(M, d_in, d_out, r),
-        "in_range": d_in < cal["d_in_max"],
     }
 
 
@@ -93,7 +120,6 @@ if __name__ == "__main__":
     res = lora_latency(M, d_in, d_out, r)
     print(f"LoRA projection M={M}, {d_in} -> {r} -> {d_out}")
     print(f"  calibrated: {res['total_cycles']:,.0f} cycles ({res['total_ms'] * 1e3:.1f} us) = "
-          f"compute {res['compute_cycles']:,.0f} + data movement {res['data_cycles']:,.0f}")
+          f"compute {res['compute_cycles']:,.0f} + data movement {res['data_cycles']:,.0f}"
+          f" + tiling {res['tiling_cycles']:,.0f} ({res['tiles_A']} tiles for A)")
     print(f"  original HARP: {res['original_harp_cycles']:,.0f} cycles")
-    if not res["in_range"]:
-        print("  note: d_in >= 1000 is outside the fitted range; the calibrated value is a lower bound")

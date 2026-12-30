@@ -1,13 +1,17 @@
 {
   "alpha": 1.3037985480468208,
   "beta": 0.4396864743802257,
+  "gamma": 1.7764116090530142,
   "r_min": 12,
-  "d_in_max": 1000,
-  "fitted_on": "results_sample.csv",
-  "n_points": 20,
-  "fit_mape": 0.04465873514878863,
-  "fit_max_abs_err": 0.11042996010915812,
-  "loo_mape": 0.0501561585053041,
-  "loo_max_abs_err": 0.11072782630507896,
-  "effective_bandwidth_B_per_cycle": 9.097391512073074
+  "l1_bytes": 128000,
+  "l1_fraction": 0.5,
+  "effective_bandwidth_B_per_cycle": 9.097391512073074,
+  "stage1_points": 20,
+  "all_points": 39,
+  "mape_all": 0.13526471870391643,
+  "max_err_all": 0.7228161450715832,
+  "loo_mape_all": 0.1582658241316611,
+  "loo_max_err_all": 0.9739504486144868,
+  "mape_second_sample": 0.25841517169704287,
+  "original_harp_mape_all": 0.7485595220462467
 }

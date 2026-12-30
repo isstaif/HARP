@@ -29,8 +29,11 @@ def status(log):
         return "not run"
     if re.search(r"Errors: 0 out of", log):
         return "pass"
-    if "TIMED OUT" in log or "timeout" in log.lower() and total(log) is None:
+    if "TIMED OUT" in log:
         return "timeout"
+    if total(log) is None and "POST_BUILD" in log and "Errors:" not in log:
+        # built, but the simulation never reported: stopped by the run's time limit or by hand
+        return "sim_incomplete"
     m = re.search(r"Errors: (\d+) out of", log)
     if m:
         return f"wrong ({m.group(1)} errors)"
@@ -102,7 +105,8 @@ def main():
         c = cal.get(model)
         if c:
             row["harp_cal_total"] = int(c["harp_cal_total"])
-            row["harp_cal_in_range"] = int(c["harp_cal_in_range"])
+            row["harp_cal_tiling"] = int(c["harp_cal_tiling"])
+            row["tiles_A_est"] = int(c["tiles_A_est"])
             row["ratio_cal"] = round(t / int(c["harp_cal_total"]), 3) if t else None
         rows.append(row)
     with open(out_csv, "w", newline="") as f:

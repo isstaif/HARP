@@ -26,6 +26,8 @@ def parse(path):
         status = "pass" if e.group(1) == "0" else f"wrong ({e.group(1)}/{e.group(2)})"
     elif "TIMED OUT" in text:
         status = "timeout"
+    elif runtime is None and "POST_BUILD" in text:
+        status = "sim_incomplete"  # built, but the simulation never reported (time limit or stopped by hand)
     else:
         status = "failed"
     steps, name = [], None
