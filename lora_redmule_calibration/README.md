@@ -9,7 +9,7 @@ The analysis is split by number format, each with its own results, figure, data 
 | Deeploy | TrainDeeploy's own RedMulE kernels (FP32), with three fixes | plus an FP16 path added to TrainDeeploy (8-file patch) |
 | Points measured | 39 of the 44-point sample (5 didn't finish) | all 44 |
 | Original HARP | 1.5–29× too low, mean error 75% | 5–6.6× too low at rank 2, right at rank 64; mean error 56% |
-| Calibrated HARP | `1.30·GEMM + 0.44·M(d_in+2d_out) + 1.78·(tiles_A−1)·d_in`: **13.5%** | `0.84·GEMM + 0.28·M(d_in+2d_out) + 1.81·(tiles_A−1)·d_in`: **11.4%** |
+| Calibrated HARP | `1.30·GEMM + 0.44·M(d_in+2d_out) + 1.78·(tiles_A−1)·d_in`: **13.5%** | `0.79·GEMM + 0.28·[M(d_in+2d_out) + weights] + 5.17·(tiles_A−1)·d_in + 0.35·(col_tiles_A−1)·M·d_in`, Deeploy's tiling emulated: **7.1%**, all 44 within ±25% |
 | Also | HARP-vs-Deeploy memory comparison (84 points) | — |
 
 Common to both: HARP's original LoRA cost leaves out the **data movement** between L2 and L1 (a rank-independent offset), and Deeploy's RedMulE tiler never splits the inner dimension, so wide inputs need many **L1 tiles**. The comparison between the two precisions is in [FP16 vs FP32](#fp16-vs-fp32) below.
@@ -25,9 +25,9 @@ The same 44 sample points ran in both precisions; 39 have both measurements (the
 ![FP16 vs FP32 on RedMulE](data/fig_fp16_vs_fp32.png)
 
 - **FP16 runs at a median 0.63× the FP32 cycles** over the 39 points (range 0.07–0.82). On the rank sweeps it is a steady 0.63–0.69 (MobileBERT Q/K/O), 0.68–0.77 (CCT2/4) and 0.63–0.65 (CCT6/7).
-- **Compute:** the cost per rank step is 0.70× (MobileBERT Q/K/O, 0.76k vs 1.09k cycles), 0.82× (CCT2/4) and 0.63× (CCT6/7) of FP32. In the calibrations, HARP's FP16 GEMM predictor is scaled by α = 0.84 in FP16 and 1.30 in FP32, so precision accounts for about **1.56×** of RedMulE compute, and the FP32 factor 1.30 is mostly the cost of FP32 rather than a modelling error in HARP's predictor.
-- **Data movement:** the rank-independent offset (intercept of a linear fit in rank, minus HARP's) is 0.36–0.40 cycles per element in FP16 and 0.57–0.66 in FP32, and β is 0.28 vs 0.44 cycles/element. Half the bytes cost about **0.6×**, not 0.5×: part of each transfer is a fixed cost.
-- **Tiling:** where FP32 needs many tiles, FP16 gains much more than half (panel d). The d_in = 2304 shapes at ranks 16–64 need 2–6 tiles for A in FP16 against 32–128 in FP32, and run at **0.07–0.11×** the FP32 latency. The over-tiling reappears in FP16 for `16×4608→512` at ranks 16 and 64 (32 and 96 tiles): an FP16 row of 4608 has the same byte size as an FP32 row of 2304. The γ terms are close (1.81 FP16, 1.78 FP32) because the tile estimate already accounts for the element size.
+- **Compute:** the cost per rank step is 0.70× (MobileBERT Q/K/O, 0.76k vs 1.09k cycles), 0.82× (CCT2/4) and 0.63× (CCT6/7) of FP32. Fitted in the same form (the FP32 terms; `previous_form` in `calibration_fp16.json`), HARP's FP16 GEMM predictor is scaled by α = 0.84 in FP16 and 1.30 in FP32, so precision accounts for about **1.56×** of RedMulE compute, and the FP32 factor 1.30 is mostly the cost of FP32 rather than a modelling error in HARP's predictor.
+- **Data movement:** the rank-independent offset (intercept of a linear fit in rank, minus HARP's) is 0.36–0.40 cycles per element in FP16 and 0.57–0.66 in FP32, and β (same form) is 0.28 vs 0.44 cycles/element. Half the bytes cost about **0.6×**, not 0.5×: part of each transfer is a fixed cost.
+- **Tiling:** where FP32 needs many tiles, FP16 gains much more than half (panel d). The d_in = 2304 shapes at ranks 16–64 need 2–6 tiles for A in FP16 against 32–128 in FP32, and run at **0.07–0.11×** the FP32 latency. The over-tiling reappears in FP16 for `16×4608→512` at ranks 16 and 64 (32 and 96 tiles): an FP16 row of 4608 has the same byte size as an FP32 row of 2304. In the same form the γ terms are close (1.81 FP16, 1.78 FP32) because the tile estimate already accounts for the element size. The emulation of Deeploy's tiler (`deeploy_tiles_A`) reproduces the tile counts of both precisions; so far only the FP16 calibration uses it.
 
 ### Memory in both precisions
 
@@ -61,11 +61,11 @@ from lora_redmule_calibration.harp_lora_redmule import lora_latency
 lora_latency(M=128, d_in=128, d_out=128, r=8)
 # {'total_cycles': 38913, 'compute_cycles': 17075, 'data_cycles': 21611, 'tiling_cycles': 227, 'tiles_A': 2,
 #  'total_ms': 0.0778, 'original_harp_cycles': 11020, 'precision': 'fp32', 'tiling_modelled': True}
-lora_latency(M=128, d_in=128, d_out=128, r=8, precision="fp16")   # 24,608 cycles (measured 25,776)
+lora_latency(M=128, d_in=128, d_out=128, r=8, precision="fp16")   # 24,919 cycles (measured 25,776)
 lora_latency(M=16, d_in=4608, d_out=512, r=8, tiles_A=18)         # with Deeploy's own tile count
 ```
 
-It reuses HARP's own `CostModel.PMCA_cost` and `LayerSplitter`, so it inherits HARP's GEMM predictor and TCDM splitting. HARP's own `fp_precision` setting (`nodes/accelerator_config.py`) changes only memory and DMA sizing, not its latency predictors; see [README_FP32.md](README_FP32.md) §4.
+It reuses HARP's own `CostModel.PMCA_cost` and `LayerSplitter`, so it inherits HARP's GEMM predictor and TCDM splitting. The FP16 calibration also emulates Deeploy's RedMulE tiler (`deeploy_tiles_A`, which reproduces Deeploy's tile count for A at all 162 points with code generation) to cost the L1 tiling of A; see [README_FP16.md](README_FP16.md) §5. HARP's own `fp_precision` setting (`nodes/accelerator_config.py`) changes only memory and DMA sizing, not its latency predictors; see [README_FP32.md](README_FP32.md) §4.
 
 ## Design space and sample
 

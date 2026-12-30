@@ -20,8 +20,19 @@ The LoRA branch (A: d_in -> r, B: r -> d_out, merge into the analog layer's outp
               Deeploy's own count (from the generated Network.c) when known.
 
 Fitted values are in data/calibration.json for FP32 (the precision of TrainDeeploy's RedMulE kernels) and in
-data/calibration_fp16.json for FP16 (with the FP16 RedMulE path from deeploy/setup_fp16_redmule.sh; tiles_A is then
-estimated for 2-byte elements). See README.md for how the values were obtained and their limits.
+data/calibration_fp16.json for FP16 (with the FP16 RedMulE path from deeploy/setup_fp16_redmule.sh).
+
+The FP16 calibration ("tile_model": "deeploy") uses a refined form:
+
+    T_cal = alpha * [ HARP_GEMM(M, d_in -> r') + HARP_GEMM(M, r' -> d_out) ]
+          + beta  * [ M * (d_in + 2 * d_out) + d_in * r + r * d_out ]      inputs, outputs and the LoRA weights
+          + gamma * (tiles_A - 1) * d_in                                   per extra L1 tile of A
+          + gamma_x * (col_tiles_A - 1) * M * d_in                         the input reloaded for each column tile
+
+  with tiles_A = row_tiles_A * col_tiles_A from deeploy_tiles_A, an emulation of TrainDeeploy's RedMulE MatMul tiler
+  that reproduces Deeploy's tile count for A at all 162 points with code generation (78 FP32, 84 FP16).
+
+See README.md, README_FP32.md and README_FP16.md for how the values were obtained and their limits.
 
 Usage from HARP's root:
     from lora_redmule_calibration.harp_lora_redmule import lora_latency
@@ -94,11 +105,38 @@ def estimate_tiles_A(M, d_in, r, l1_bytes=128000, fraction=0.5, elem_bytes=4):
     return best if best is not None else math.ceil(d_in * r / budget) * M
 
 
+def deeploy_tiles_A(M, d_in, r, elem_bytes=2, l1_bytes=128000):
+    """Deeploy's L1 tiling of A = (M, d_in) x (d_in, r) on RedMulE, emulating TrainDeeploy's tiler
+    (Deeploy/Targets/Redmule/TileConstraints/MatmulTileConstraint.py, feat/redmule):
+      - d_in is never split; a tile of m rows and o columns needs m*d_in + d_in*o + m*o elements in L1;
+      - the performance hints, in order, each kept only if a tiling still fits: o = r; m a multiple of 16
+        (m = M if M < 16); o a multiple of 12 (o = r if r < 12);
+      - among the tilings left, the solver takes the one that fills L1 most (its objective), then the largest m.
+    Returns (tiles, m, o) with tiles = ceil(M/m) * ceil(r/o)."""
+    def size(m, o):
+        return elem_bytes * (m * d_in + d_in * o + m * o)
+
+    cand = [(m, o) for m in range(1, M + 1) for o in range(1, r + 1) if size(m, o) <= l1_bytes]
+    if not cand:
+        raise ValueError(f"no L1 tiling of A for M={M}, d_in={d_in}, r={r}: one input row and one weight column "
+                         f"({elem_bytes * (2 * d_in + 1)} B) exceed {l1_bytes} B")
+    hints = [lambda m, o: o == r,
+             (lambda m, o: m % 16 == 0) if M >= 16 else (lambda m, o: m == M),
+             (lambda m, o: o % 12 == 0) if r >= 12 else (lambda m, o: o == r)]
+    for hint in hints:
+        kept = [c for c in cand if hint(*c)]
+        if kept:
+            cand = kept
+    m, o = max(cand, key=lambda c: (size(*c), c[0]))
+    return math.ceil(M / m) * math.ceil(r / o), m, o
+
+
 def lora_latency(M, d_in, d_out, r, calibration=None, tiles_A=None, precision="fp32"):
     """Calibrated latency of one fused LoRA projection (rows M, d_in -> r -> d_out) on RedMulE.
 
     precision: "fp32" or "fp16"; selects the calibration file unless `calibration` is given.
-    tiles_A: Deeploy's L1 tile count for A if known; estimated otherwise.
+    tiles_A: Deeploy's L1 tile count for A if known; estimated otherwise (with "tile_model": "deeploy" the
+             column-tile count for the input-reload term always comes from deeploy_tiles_A).
     Returns a dict: total_cycles, compute_cycles, data_cycles, tiling_cycles, tiles_A, total_ms,
     original_harp_cycles, precision, tiling_modelled.
     """
@@ -107,12 +145,19 @@ def lora_latency(M, d_in, d_out, r, calibration=None, tiles_A=None, precision="f
     cal = json.load(open(calibration)) if isinstance(calibration, str) else calibration
     elem_bytes = cal.get("elem_bytes", 4)
     r_eff = max(r, cal["r_min"])
-    if tiles_A is None:
-        tiles_A = estimate_tiles_A(M, d_in, r, cal.get("l1_bytes", 128000), cal.get("l1_fraction", 0.5), elem_bytes)
     compute = cal["alpha"] * (gemm_cycles(M, d_in, r_eff) + gemm_cycles(M, r_eff, d_out))
-    data = cal["beta"] * M * (d_in + 2 * d_out)
     gamma = cal.get("gamma")
-    tiling = (gamma or 0.0) * (tiles_A - 1) * d_in
+    if cal.get("tile_model") == "deeploy":
+        t, _, o = deeploy_tiles_A(M, d_in, r, elem_bytes, cal.get("l1_bytes", 128000))
+        tiles_A = t if tiles_A is None else tiles_A
+        data = cal["beta"] * (M * (d_in + 2 * d_out) + d_in * r + r * d_out)
+        tiling = gamma * (tiles_A - 1) * d_in + cal["gamma_x"] * (math.ceil(r / o) - 1) * M * d_in
+    else:
+        if tiles_A is None:
+            tiles_A = estimate_tiles_A(M, d_in, r, cal.get("l1_bytes", 128000), cal.get("l1_fraction", 0.5),
+                                       elem_bytes)
+        data = cal["beta"] * M * (d_in + 2 * d_out)
+        tiling = (gamma or 0.0) * (tiles_A - 1) * d_in
     total = compute + data + tiling
     return {
         "total_cycles": total,

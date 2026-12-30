@@ -10,12 +10,13 @@ Inputs:
 Outputs:
   data/results_fp16_sample.csv per point: FP16 total and tile counts, HARP original, FP16-calibrated predictions
   data/tiles_fp16_sample.txt   copy of the FP16 tile counts
-  data/calibration_fp16.json   FP16 calibration, fitted in stages:
-                                 1. alpha, beta on SAMPLE_1 points with d_in < 1000 (SAMPLE_2 narrow points held out)
-                                 2. gamma on all measured points with alpha, beta fixed, minimising RELATIVE error;
-                                    tiles_A estimated for 2-byte elements (Deeploy's own count reported too).
-                                    A plain least-squares fit is dominated by 16x4608->512 at ranks 16/64 (0.9-3.1M
-                                    cycles, over-tiled by Deeploy) and overpredicts the other points.
+  data/calibration_fp16.json   FP16 calibration (form in harp_lora_redmule.py, "tile_model": "deeploy"), in stages:
+                                 1. alpha, beta on SAMPLE_1 points with d_in < 1000 (SAMPLE_2 narrow points held out);
+                                    beta covers inputs, outputs and the LoRA weights
+                                 2. gamma (per extra L1 tile of A) and gamma_x (input reloaded per column tile) on all
+                                    points with alpha, beta fixed, minimising RELATIVE error; Deeploy's tiling of A
+                                    from deeploy_tiles_A (checked against Deeploy's tile counts)
+                               The previous form's fit is recorded under "previous_form" for comparison.
   data/fig_fp16.pdf/png        rank sweeps (MobileBERT, CCT); predicted vs measured; measured / calibrated vs
                                L1 tiles; rank sweeps of the five wide-input ResNet18/34 shapes
 
@@ -37,7 +38,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT)
 from sweep_points import SAMPLE, SAMPLE_1, name  # noqa: E402
+from harp_lora_redmule import deeploy_tiles_A  # noqa: E402
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 R_MIN = 12
@@ -130,56 +133,80 @@ def mape(p, y):
     return float(np.mean(np.abs(p - y) / y))
 
 
+def weighted_fit(X, target, w):
+    """Least squares on relative error (weights w = 1 / measured^2) with leave-one-out errors."""
+    sw = np.sqrt(w)
+    c = np.linalg.lstsq(X * sw[:, None], target * sw, rcond=None)[0]
+    loo = []
+    for i in range(len(target)):
+        k = np.arange(len(target)) != i
+        ci = np.linalg.lstsq(X[k] * sw[k, None], target[k] * sw[k], rcond=None)[0]
+        loo.append(abs(X[i] @ ci - target[i]))
+    return c, np.array(loo)
+
+
 def fit_and_apply():
     harp = {h["model"]: h for h in csv.DictReader(open(os.path.join(DATA, "harp_predictions.csv")))}
     rows = [r for r in csv.DictReader(open(OUT_CSV)) if r["deeploy_total"]]
     y = np.array([float(r["deeploy_total"]) for r in rows])
     F = np.array([feats(harp[r["point"]]) for r in rows])
-    d_in = np.array([int(r["d_in"]) for r in rows])
+    M, d_in, d_out, rk = (np.array([int(r[k]) for r in rows]) for k in ("M", "d_in", "d_out", "rank"))
     s1 = np.array([r["sample"] == "1" for r in rows])
-
-    # stage 1: alpha, beta on SAMPLE_1 narrow points
     fit1 = s1 & (d_in < D_IN_FIT)
-    (alpha, beta), *_ = np.linalg.lstsq(F[fit1], y[fit1], rcond=None)
-    loo1 = [abs(F[fit1][i] @ np.linalg.lstsq(np.delete(F[fit1], i, 0), np.delete(y[fit1], i), rcond=None)[0]
-                - y[fit1][i]) / y[fit1][i] for i in range(int(fit1.sum()))]
-    base = alpha * F[:, 0] + beta * F[:, 1]
     held = (~s1) & (d_in < D_IN_FIT)
-
-    # stage 2: gamma on all points (relative-error weights), tiles estimated or Deeploy's own count
+    wide = d_in >= D_IN_FIT
     w = 1 / y ** 2
-    t_est = np.array([estimate_tiles_A(int(r["M"]), int(r["d_in"]), int(r["rank"])) for r in rows])
+    p_orig = np.array([float(r["harp_total"]) for r in rows])
     t_dep = np.array([float(r["tiles_A"]) for r in rows])
 
-    def gamma_fit(t):
-        x = (t - 1) * d_in
+    # Deeploy's tiling of A, emulated (reproduces Deeploy's count at every point)
+    shapes = [deeploy_tiles_A(int(a), int(b), int(c), ELEM_BYTES, L1_BYTES) for a, b, c in zip(M, d_in, rk)]
+    t_emu = np.array([sh[0] for sh in shapes], float)
+    col_tiles = np.ceil(rk / np.array([sh[2] for sh in shapes]))
+    assert (t_emu == t_dep).all(), "tiler emulation differs from Deeploy's tile counts"
 
-        def g_of(m):
-            return float(np.sum(w[m] * x[m] * (y[m] - base[m])) / np.sum(w[m] * x[m] ** 2))
+    # stage 1: alpha, beta on SAMPLE_1 narrow points; data = inputs, outputs and the LoRA weights
+    X1 = np.c_[F[:, 0], F[:, 1] + d_in * rk + rk * d_out]
+    (alpha, beta), *_ = np.linalg.lstsq(X1[fit1], y[fit1], rcond=None)
+    loo1 = [abs(X1[fit1][i] @ np.linalg.lstsq(np.delete(X1[fit1], i, 0), np.delete(y[fit1], i), rcond=None)[0]
+                - y[fit1][i]) / y[fit1][i] for i in range(int(fit1.sum()))]
+    base = X1 @ np.array([alpha, beta])
 
-        g = g_of(np.ones(len(y), bool))
-        loo = [abs(base[i] + g_of(np.arange(len(y)) != i) * x[i] - y[i]) / y[i] for i in range(len(y))]
-        return g, base + g * x, float(np.mean(loo)), float(np.max(loo))
+    # stage 2: gamma (per extra tile) and gamma_x (input reloaded per column tile), all points, relative error
+    X2 = np.c_[(t_emu - 1) * d_in, (col_tiles - 1) * M * d_in]
+    (gamma, gamma_x), loo_abs = weighted_fit(X2, y - base, w)
+    p = base + X2 @ np.array([gamma, gamma_x])
+    loo = loo_abs / y
 
-    g_est, p_est, loo_est, loo_est_max = gamma_fit(t_est)
-    g_dep, p_dep, loo_dep, _ = gamma_fit(t_dep)
-    p_orig = np.array([float(r["harp_total"]) for r in rows])
-    x_abs = (t_est - 1) * d_in
-    g_plain = float(x_abs @ (y - base) / (x_abs @ x_abs))
-    wide = d_in >= D_IN_FIT
+    # the previous form (FP16 calibration before tile emulation), for comparison: two-term base, gamma on the
+    # half-L1 tile estimate
+    (a0, b0), *_ = np.linalg.lstsq(F[fit1], y[fit1], rcond=None)
+    base0 = F @ np.array([a0, b0])
+    t_est = np.array([estimate_tiles_A(int(a), int(b), int(c)) for a, b, c in zip(M, d_in, rk)])
+    x0 = (t_est - 1) * d_in
+    g0 = float(np.sum(w * x0 * (y - base0)) / np.sum(w * x0 ** 2))
+    p0 = base0 + g0 * x0
 
-    for r, pe, pd, te in zip(rows, p_est, p_dep, t_est):
-        r["tiles_A_est"] = int(te)
+    for r, pe, te, ct in zip(rows, p, t_emu, col_tiles):
+        r["tiles_A_model"] = int(te)
+        r["col_tiles_A_model"] = int(ct)
         r["harp_cal_total"] = round(pe)
-        r["harp_cal_total_deeploy_tiles"] = round(pd)
+    for r in rows:
+        for k in ("tiles_A_est", "harp_cal_total_deeploy_tiles"):
+            r.pop(k, None)
+    added = ["tiles_A_model", "col_tiles_A_model", "harp_cal_total"]
     with open(OUT_CSV, "w", newline="") as f:
-        wr = csv.DictWriter(f, fieldnames=list(rows[0]))
+        wr = csv.DictWriter(f, fieldnames=[k for k in rows[0] if k not in added] + added)
         wr.writeheader()
         wr.writerows(rows)
 
+    e, e0 = np.abs(p - y) / y, np.abs(p0 - y) / y
     cal = {
-        "precision": "fp16", "alpha": float(alpha), "beta": float(beta), "gamma": g_est, "r_min": R_MIN,
-        "elem_bytes": ELEM_BYTES, "l1_bytes": L1_BYTES, "l1_fraction": L1_FRACTION,
+        "precision": "fp16", "tile_model": "deeploy",
+        "form": "alpha*GEMM(r') + beta*[M(d_in+2 d_out) + d_in r + r d_out] + gamma*(tiles_A-1) d_in"
+                " + gamma_x*(col_tiles_A-1) M d_in",
+        "alpha": float(alpha), "beta": float(beta), "gamma": float(gamma), "gamma_x": float(gamma_x),
+        "r_min": R_MIN, "elem_bytes": ELEM_BYTES, "l1_bytes": L1_BYTES,
         "effective_bandwidth_B_per_cycle": float(ELEM_BYTES / beta),
         "stage1_points": int(fit1.sum()), "all_points": len(rows),
         "stage1_mape": mape(base[fit1], y[fit1]),
@@ -187,19 +214,23 @@ def fit_and_apply():
         "stage1_loo_mape": float(np.mean(loo1)),
         "heldout_narrow_points": int(held.sum()),
         "heldout_narrow_mape_two_terms": mape(base[held], y[held]),
-        "heldout_narrow_mape_with_gamma": mape(p_est[held], y[held]),
-        "gamma_fit": "relative error (weights 1/measured^2)",
-        "gamma_plain_least_squares": g_plain,
-        "mape_all_plain_least_squares": mape(base + g_plain * x_abs, y),
-        "mape_all": mape(p_est, y), "max_err_all": float(np.max(np.abs(p_est - y) / y)),
-        "within_25pct_all": int(np.sum(np.abs(p_est - y) / y < 0.25)),
-        "loo_mape_all": loo_est, "loo_max_err_all": loo_est_max,
-        "mape_wide_inputs": mape(p_est[wide], y[wide]), "wide_input_points": int(wide.sum()),
-        "gamma_with_deeploy_tiles": g_dep, "mape_all_with_deeploy_tiles": mape(p_dep, y),
-        "max_err_all_with_deeploy_tiles": float(np.max(np.abs(p_dep - y) / y)),
-        "loo_mape_all_with_deeploy_tiles": loo_dep,
+        "heldout_narrow_mape_with_tiling": mape(p[held], y[held]),
+        "tiling_fit": "relative error (weights 1/measured^2), all points, alpha and beta fixed",
+        "mape_all": float(e.mean()), "max_err_all": float(e.max()), "within_25pct_all": int(np.sum(e < 0.25)),
+        "measured_over_model_min": float((y / p).min()), "measured_over_model_max": float((y / p).max()),
+        "loo_mape_all": float(loo.mean()), "loo_max_err_all": float(loo.max()),
+        "mape_wide_inputs": float(e[wide].mean()), "max_err_wide_inputs": float(e[wide].max()),
+        "wide_input_points": int(wide.sum()),
+        "tiler_emulation_matches_deeploy": f"{int((t_emu == t_dep).sum())}/{len(rows)}",
         "original_harp_mape_all": mape(p_orig, y),
         "original_harp_mape_stage1_points": mape(p_orig[fit1], y[fit1]),
+        "previous_form": {
+            "form": "alpha*GEMM(r') + beta*M(d_in+2 d_out) + gamma*(tiles_A-1) d_in, tiles_A estimated (half L1)",
+            "alpha": float(a0), "beta": float(b0), "gamma": g0,
+            "mape_all": float(e0.mean()), "max_err_all": float(e0.max()),
+            "within_25pct_all": int(np.sum(e0 < 0.25)),
+            "mape_wide_inputs": float(e0[wide].mean()), "max_err_wide_inputs": float(e0[wide].max()),
+        },
         "note": "every FP16 run reports one artifact mismatch at output index 0 (see README_FP16.md)",
     }
     json.dump(cal, open(os.path.join(DATA, "calibration_fp16.json"), "w"), indent=2)
@@ -320,9 +351,10 @@ def plot(rows, cal):
     order = [lb.index(x) for x in (LD, LH, LC)]
     fig.legend([hd[i] for i in order], [lb[i] for i in order], loc="upper center", ncol=3, fontsize=7,
                handlelength=2.2, bbox_to_anchor=(0.5, 1.0))
-    fig.text(0.5, 0.958, f"FP16 calibrated HARP = {cal['alpha']:.2f} × HARP GEMM(A, B; r' = max(r, 12)) + "
-             f"{cal['beta']:.2f} × M·(d_in + 2·d_out) + {cal['gamma']:.2f} × (tiles_A − 1)·d_in   [cycles]",
-             ha="center", fontsize=6.3, color=TEXT2)
+    fig.text(0.5, 0.962, f"FP16 calibrated HARP = {cal['alpha']:.2f} × HARP GEMM(A, B; r' = max(r, 12)) + "
+             f"{cal['beta']:.2f} × [M·(d_in + 2·d_out) + d_in·r + r·d_out]\n+ {cal['gamma']:.2f} × (tiles_A − 1)·d_in"
+             f" + {cal['gamma_x']:.2f} × (col_tiles_A − 1)·M·d_in   [cycles]   (tiling of A from Deeploy's tiler, emulated)",
+             ha="center", va="top", fontsize=6.0, color=TEXT2, linespacing=1.4)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(DATA, f"fig_fp16.{ext}"), dpi=300)
     print("wrote data/fig_fp16.pdf / .png")

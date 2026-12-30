@@ -68,10 +68,13 @@ def summarize(rows):
         "fp16_over_fp32_max": float(ratio.max()),
         "fp16_over_fp32_narrow_min": float(narrow.min()), "fp16_over_fp32_narrow_max": float(narrow.max()),
         "rank_sweeps": shapes,
-        "calibration": {k: {"alpha": c["alpha"], "beta": c["beta"], "gamma": c["gamma"]}
-                        for k, c in (("fp32", cal32), ("fp16", cal16))},
-        "alpha_fp32_over_fp16": cal32["alpha"] / cal16["alpha"],
-        "beta_fp16_over_fp32": cal16["beta"] / cal32["beta"],
+        # like for like: the FP16 fit in the FP32 form (calibration_fp16.json "previous_form"); the refined FP16
+        # form also charges the LoRA weights to beta and has an input-reload term, so its alpha is not comparable
+        "calibration_same_form": {k: {"alpha": c["alpha"], "beta": c["beta"], "gamma": c["gamma"]}
+                                  for k, c in (("fp32", cal32), ("fp16", cal16.get("previous_form", cal16)))},
+        "calibration_fp16_refined": {k: cal16[k] for k in ("alpha", "beta", "gamma", "gamma_x") if k in cal16},
+        "alpha_fp32_over_fp16": cal32["alpha"] / cal16.get("previous_form", cal16)["alpha"],
+        "beta_fp16_over_fp32": cal16.get("previous_form", cal16)["beta"] / cal32["beta"],
     }
     return s
 
