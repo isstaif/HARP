@@ -1,0 +1,49 @@
+From 30121ba0611ed62ea90787c6d3109f4865e48a61 Mon Sep 17 00:00:00 2001
+From: Al-Amjad Isstaif <isstaif@gmail.com>
+Date: Wed, 30 Dec 2026 15:18:46 +0000
+Subject: [PATCH] Use uint16_t for PULP MatMul tile-size replacements
+
+MatMulTileConstraint hoisted the per-tile M, N, O and batch sizes into
+int8_t tables, so any tile dimension above 127 overflowed. For example,
+an FP32 MatMul with O=512 split into tiles of 437 and 75 produced
+{437, 75} stored as {-75, 75}; the kernel then read -75 as a huge
+unsigned size and never finished on gvsoc.
+
+Use uint16_t, as GEMMTileConstraint already does for the same variables.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../PULPOpen/TileConstraints/MatMulTileConstraint.py   | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/Deeploy/Targets/PULPOpen/TileConstraints/MatMulTileConstraint.py b/Deeploy/Targets/PULPOpen/TileConstraints/MatMulTileConstraint.py
+index ee7e448..fb55dd5 100644
+--- a/Deeploy/Targets/PULPOpen/TileConstraints/MatMulTileConstraint.py
++++ b/Deeploy/Targets/PULPOpen/TileConstraints/MatMulTileConstraint.py
+@@ -6,7 +6,7 @@ import math
+ from typing import Dict, List, Tuple
+ 
+ from Deeploy.AbstractDataTypes import PointerClass
+-from Deeploy.CommonExtensions.DataTypes import int8_t
++from Deeploy.CommonExtensions.DataTypes import uint16_t
+ from Deeploy.DeeployTypes import NetworkContext, OperatorRepresentation
+ from Deeploy.TilingExtension.MemoryConstraints import NodeMemoryConstraint
+ from Deeploy.TilingExtension.TileConstraint import TileConstraint
+@@ -209,10 +209,10 @@ class MatMulTileConstraint(TileConstraint):
+         replacements["N"] = [NSize] * len(outputCubes)
+ 
+         replacementTypes = {
+-            "M": PointerClass(int8_t),
+-            "N": PointerClass(int8_t),
+-            "O": PointerClass(int8_t),
+-            "batch": PointerClass(int8_t)
++            "M": PointerClass(uint16_t),
++            "N": PointerClass(uint16_t),
++            "O": PointerClass(uint16_t),
++            "batch": PointerClass(uint16_t)
+         }
+ 
+         # Update load schedule lists
+-- 
+2.43.0
+

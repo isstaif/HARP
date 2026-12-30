@@ -1,0 +1,13 @@
+{
+  "alpha": 1.3037985480468208,
+  "beta": 0.4396864743802257,
+  "r_min": 12,
+  "d_in_max": 1000,
+  "fitted_on": "results_sample.csv",
+  "n_points": 20,
+  "fit_mape": 0.04465873514878863,
+  "fit_max_abs_err": 0.11042996010915812,
+  "loo_mape": 0.0501561585053041,
+  "loo_max_abs_err": 0.11072782630507896,
+  "effective_bandwidth_B_per_cycle": 9.097391512073074
+}
